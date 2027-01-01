@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="384" height="384">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="68%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#FBEEDB"/>
+    </radialGradient>
+  </defs>
+  <rect width="256" height="256" fill="url(#bg)"/>
+  <ellipse cx="128" cy="214" rx="76" ry="11" fill="#E6D2B8" opacity="0.6"/>
+  <g stroke="#5D3A24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<polygon points="36,200 108,84 148,84 220,200" fill="#635550"/>
+    <path d="M108 84 L120 124 L134 102 L146 138 L148 84 Z" fill="#F97316"/>
+    <circle cx="116" cy="62" r="18" fill="#64748B"/>
+    <circle cx="144" cy="52" r="22" fill="#475569"/>
+    <circle cx="96" cy="48" r="14" fill="#94A3B8"/>
+    <polygon points="184,54 166,94 182,94 170,128 206,82 188,82" fill="#FACC15"/>
+  </g>
+</svg>

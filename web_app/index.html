@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中＋高中英文單字領土大地圖 × 跨裝置雙龍對戰 × 40人爬梯混戰 v7</title>
+  <meta name="description" content="國中 14+1 與高中 16+1 星界領土大地圖（6,167 全例句詞庫＋255 張插圖），支援跨裝置雙人對戰、35–40 人教室爬梯混戰與同義／易混淆／高中字源辨析實驗室。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Navigation Bar (5 Clean Tabs) -->
+    <header class="topbar" id="main-topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="nav-brand" type="button" aria-label="回到領土大地圖">
+          <span class="brand-badge" aria-hidden="true">🗺️</span>
+          <span class="brand-text">
+            <strong>單字領土大地圖 × 多人對戰</strong>
+            <small>國中 2005 + 高中 4162 詞庫 v7</small>
+          </span>
+        </button>
+
+        <nav class="nav-tabs" aria-label="主導覽">
+          <button class="nav-tab active" data-view="ladder" id="tab-ladder" type="button">
+            <span class="tab-ico">🗺️</span><span>領土大地圖</span>
+          </button>
+          <button class="nav-tab" data-view="battle" id="tab-battle" type="button">
+            <span class="tab-ico">⚔️</span><span>雙人對戰</span>
+          </button>
+          <button class="nav-tab" data-view="royale" id="tab-royale" type="button">
+            <span class="tab-ico">🏆</span><span>40人混戰</span>
+          </button>
+          <button class="nav-tab" data-view="lab" id="tab-lab" type="button">
+            <span class="tab-ico">📖</span><span>辨析字源</span>
+          </button>
+          <button class="nav-tab" data-view="manager" id="tab-manager" type="button">
+            <span class="tab-ico">🗂️</span><span>單字庫</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="floor-pill" id="header-floor-pill" title="已佔領領土">
+            🏰 <strong id="hdr-floor">1 / 15 領土</strong>
+          </div>
+          <div class="level-pill" id="header-level-pill" title="個人等級與經驗值">
+            <span class="lvl-tag">Lv.<strong id="hdr-level">1</strong></span>
+            <span class="xp-text"><span id="hdr-xp">0</span> XP</span>
+          </div>
+          <button class="icon-btn" id="btn-sound-toggle" type="button" title="切換音效" aria-label="切換音效">🔊</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <main class="main-container">
+      <!-- ================================================================
+           VIEW 1: SINGLE-PLAYER PIXEL TERRITORY WORLD MAP & BOSS DUEL (v7)
+           ================================================================ -->
+      <section id="view-ladder" class="view active">
+        <!-- Daily Inactivity Decay Banner -->
+        <div id="decay-banner" class="decay-banner hidden" role="alert">
+          <div class="decay-text" id="decay-banner-text"></div>
+          <button class="btn btn-ghost btn-xs" id="btn-dismiss-decay" type="button">知道了</button>
+        </div>
+
+        <!-- SUB-VIEW A: CLEAN PIXEL TERRITORY WORLD MAP ENTRY -->
+        <div id="ladder-hub">
+          <!-- 1. Top Territory Occupation Bar + High-School 16+1 Realm Toggle -->
+          <div class="territory-hud-bar">
+            <div class="territory-bar-wrap">
+              <div class="territory-bar-labels">
+                <span class="ter-side blue">🔵 我方領土 <strong id="ter-player-cnt">1 / 15</strong></span>
+                <span class="ter-title-mid" id="ter-realm-title">🗺️ 國中 14 主題城鎮 ＋ 錯題黑堡</span>
+                <span class="ter-side red">🔴 魔王紅方 <strong id="ter-boss-cnt">14 / 15</strong></span>
+              </div>
+              <div class="territory-track">
+                <div class="territory-fill-blue" id="ter-blue-fill" style="width: 7%"></div>
+                <div class="territory-seam" id="ter-seam" style="left: 7%">⚔️</div>
+                <div class="territory-fill-red" id="ter-red-fill" style="width: 93%"></div>
+              </div>
+            </div>
+            <button class="btn btn-realm-toggle" id="btn-toggle-realm" type="button">🌌 切換星界高中 16+1 鎮 (1/17)</button>
+          </div>
+
+          <!-- 2. Center Unified 16-bit Pixel-Art World Map -->
+          <div class="pixel-world-card" id="pixel-world-card">
+            <div class="pixel-map-viewport" id="pixel-map-viewport">
+              <canvas id="territory-map-canvas" class="territory-map-canvas" width="640" height="380" aria-label="16-bit 像素領土佔領大地圖"></canvas>
+              <div id="map-pins-layer" class="map-pins-layer"></div>
+              <div class="map-corner-legend">
+                <span><i class="lg-dot blue"></i>我方佔領</span>
+                <span><i class="lg-dot red"></i>魔王紅方</span>
+                <span id="map-boss-tier-badge" class="map-boss-tier-pill">👿 魔王強度 Lv.1</span>
+              </div>
+            </div>
+
+            <!-- Compact Selected Town Action Dock -->
+            <div class="map-focus-dock" id="map-focus-dock">
+              <div class="mfd-info">
+                <div class="mfd-top-line">
+                  <span class="mfd-faction-pill red" id="mfd-faction-pill">🔴 魔王紅方佔領</span>
+                  <strong class="mfd-town-name" id="mfd-town-name">🍖 豐收食鎮（飲食與餐具）</strong>
+                  <span class="mfd-meta-tag" id="mfd-meta-tag">125 字 · 掌握 0%</span>
+                </div>
+                <p class="mfd-desc" id="mfd-desc">點擊地圖上任一座像素城鎮切換出征目標；擊敗駐守魔王即可將領土翻轉為我方藍色！</p>
+                <div class="mfd-hs-level-row hidden" id="mfd-hs-level-row">
+                  <span class="mfd-lv-lbl">🎚️ 高中級別篩選：</span>
+                  <button class="hs-lv-chip active" data-hslv="all" type="button">全部 Lv1–6</button>
+                  <button class="hs-lv-chip" data-hslv="1-3" type="button">基礎 Lv1–3</button>
+                  <button class="hs-lv-chip" data-hslv="4" type="button">核心 Lv4</button>
+                  <button class="hs-lv-chip" data-hslv="5-6" type="button">進階 Lv5–6</button>
+                </div>
+              </div>
+              <div class="mfd-actions">
+                <button class="btn btn-primary btn-lg" id="btn-start-ladder" type="button">⚔️ 討伐此城鎮</button>
+                <button class="btn btn-soft" id="btn-open-fc" type="button">🃏 單字卡</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Bottom Compact Stats Strip & Insights Drawer Toggle -->
+          <div class="compact-stats-bar">
+            <div class="csb-metrics">
+              <div class="csb-item blue">
+                <span class="csb-val" id="stat-conquered">0 / 14</span>
+                <span class="csb-lbl">國中城鎮</span>
+              </div>
+              <div class="csb-item purple">
+                <span class="csb-val" id="stat-hs-conquered">0 / 16</span>
+                <span class="csb-lbl">高中星界</span>
+              </div>
+              <div class="csb-item">
+                <span class="csb-val" id="stat-wrong-citadel">雙堡淨化 🔵</span>
+                <span class="csb-lbl">國／高錯題堡</span>
+              </div>
+              <div class="csb-item">
+                <span class="csb-val" id="stat-mastered">0</span>
+                <span class="csb-lbl">已掌握字</span>
+              </div>
+              <div class="csb-item">
+                <span class="csb-val" id="stat-streak-days">0 天</span>
+                <span class="csb-lbl">連續保級</span>
+              </div>
+              <div class="csb-item">
+                <span class="csb-val" id="stat-badges">0/14</span>
+                <span class="csb-lbl">成就徽章</span>
+              </div>
+            </div>
+            <div class="csb-tools">
+              <button class="btn btn-ghost btn-sm" id="btn-toggle-insights" type="button">📊 成就與詳細統計</button>
+              <button class="btn btn-ghost btn-sm" id="btn-export-progress" type="button">💾 備份</button>
+              <label class="btn btn-ghost btn-sm file-label">
+                📂 還原
+                <input type="file" id="input-import-progress" accept=".json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <!-- Collapsible 14 Themes + Dual Wrong Books + Badges Drawer -->
+          <div id="insights-drawer" class="insights-drawer hidden">
+            <div class="panel" style="margin-bottom: 1.1rem;">
+              <div class="profile-rank-row" style="margin-bottom:0.8rem;">
+                <div class="rank-avatar" id="profile-avatar">🛡️</div>
+                <div class="rank-info">
+                  <div class="rank-title-line">
+                    <span class="rank-name" id="profile-rank-name">見習領主</span>
+                    <span class="rank-lvl">Lv.<span id="profile-level">1</span></span>
+                    <span class="pill pill-green" id="chip-checkin" style="margin-left:auto;">⚠️ 今日尚未出征保級</span>
+                  </div>
+                  <div class="xp-bar-track"><div class="xp-bar-fill" id="profile-xp-fill" style="width: 0%"></div></div>
+                  <div class="xp-bar-caption" id="profile-xp-caption">0 / 200 XP 升至 Lv.2</div>
+                </div>
+              </div>
+              <div class="wrong-book-head">
+                <h3>⚔️ 國中＆星界錯題黑堡（自動分流 · 連對 3 次畢業翻藍！）</h3>
+                <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                  <button class="btn btn-orange btn-xs" id="btn-start-wrong-train" type="button">🎯 清剿國中黑堡 (<span id="hub-wrong-count">0</span>)</button>
+                  <button class="btn btn-soft btn-xs" id="btn-start-hs-wrong-train" type="button">🌌 清剿星界黑堡 (<span id="hub-hs-wrong-count">0</span>)</button>
+                </div>
+              </div>
+              <span class="muted-text" id="wrong-book-summary" style="display:block;margin-bottom:0.5rem;">目前沒有錯題</span>
+              <div id="wrong-book-list" class="wrong-chips-wrap"></div>
+            </div>
+
+            <div class="section-header">
+              <div>
+                <h2>14 大國中主題熟練度進度條</h2>
+                <p class="section-sub">國中 2,005 字全數附例句，區分「初階（會考常考 1,093 字）」與「進階（912 字）」掌握狀況</p>
+              </div>
+            </div>
+            <div class="themes-grid" id="themes-grid"></div>
+
+            <div class="section-header" style="margin-top: 1.6rem;">
+              <div>
+                <h2>個人成就徽章（14 項）</h2>
+                <p class="section-sub">佔領領土、淨化國中與星界錯題黑堡、攻克高中 16 鎮與雙龍／40人對戰皆可解鎖</p>
+              </div>
+            </div>
+            <div class="badges-grid" id="badges-grid"></div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW B: INTEGRATED FLASHCARD PREVIEW -->
+        <div id="ladder-flashcards" class="hidden">
+          <div class="subview-bar">
+            <button class="btn btn-ghost btn-sm" id="btn-fc-back" type="button">← 返回領土大地圖</button>
+            <h2 style="margin:0;font-size:1.2rem;">🃏 單字卡預習（255 張插圖＋自動連動同義／易混淆／字源解析）</h2>
+          </div>
+
+          <div class="panel filter-panel">
+            <div class="filter-row">
+              <div class="field-group">
+                <label for="fc-floor">城鎮／高中級別</label>
+                <select id="fc-floor"></select>
+              </div>
+              <div class="field-group">
+                <label for="fc-theme">主題分類（國中 14＋高中 16）</label>
+                <select id="fc-theme"></select>
+              </div>
+              <div class="field-group">
+                <label for="fc-filter">精選篩選</label>
+                <select id="fc-filter">
+                  <option value="priority">優先顯示有插圖與精修例句</option>
+                  <option value="images_only">只看有插圖單字（共 255 張）</option>
+                  <option value="curated_only">只看精修例句單字</option>
+                  <option value="wrong_only">只看國中錯題黑堡</option>
+                  <option value="hs_wrong_only">只看高中星界錯題黑堡</option>
+                  <option value="all_wrong">全部錯題（國中＋高中）</option>
+                  <option value="all">全部單字</option>
+                </select>
+              </div>
+              <div class="field-group grow">
+                <label for="fc-search">快速搜尋</label>
+                <input id="fc-search" type="search" placeholder="輸入英文或中文..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-stage-wrap">
+            <div class="fc-meta-bar">
+              <span id="fc-counter" class="pill pill-muted">1 / 100</span>
+              <div class="fc-meta-right">
+                <button class="btn btn-ghost btn-sm" id="fc-shuffle" type="button">🔀 隨機洗牌</button>
+                <span class="kbd-hint">空白鍵翻面 · ←/→ 切換 · S 發音</span>
+              </div>
+            </div>
+
+            <div class="flashcard-scene" id="fc-scene" tabindex="0" role="button" aria-label="點擊翻轉單字卡">
+              <div class="flashcard" id="fc-card">
+                <div class="fc-face fc-front">
+                  <div class="fc-top-badges">
+                    <span class="pill pill-green" id="fc-floor-badge">1 鎮</span>
+                    <span class="pill pill-theme" id="fc-theme-badge">飲食與餐具</span>
+                    <span class="pill pill-freq" id="fc-freq-badge">會考 12 次</span>
+                  </div>
+                  <div class="fc-visual-box" id="fc-visual-box">
+                    <img id="fc-img" src="" alt="" />
+                  </div>
+                  <div class="fc-word-block">
+                    <div class="fc-word" id="fc-word">apple</div>
+                    <div class="fc-pos" id="fc-pos">n.</div>
+                  </div>
+                  <div class="fc-audio-row">
+                    <button class="btn btn-soft" id="fc-speak-word" type="button">🔊 唸出單字</button>
+                  </div>
+                  <div class="fc-flip-tip">點擊卡片或按空白鍵翻面看中文、例句與字源辨析 ↻</div>
+                </div>
+
+                <div class="fc-face fc-back">
+                  <div class="fc-top-badges">
+                    <span class="pill pill-green" id="fc-back-floor">1 鎮</span>
+                    <span class="pill pill-theme" id="fc-back-word-mini">apple (n.)</span>
+                    <span class="pill pill-muted" id="fc-mastery-pill">學習中</span>
+                  </div>
+                  <div class="fc-zh-meaning" id="fc-zh">蘋果</div>
+                  <div class="fc-collocation" id="fc-collocation"></div>
+                  <div class="fc-example-box" id="fc-example-box">
+                    <div class="fc-example-label">
+                      <span>常用例句</span>
+                      <button class="btn btn-ghost btn-xs" id="fc-speak-example" type="button">🔊 唸例句</button>
+                    </div>
+                    <p class="fc-example-en" id="fc-example-en"></p>
+                    <p class="fc-example-zh" id="fc-example-zh"></p>
+                  </div>
+                  <div id="fc-knowledge-panel" class="fc-knowledge-panel hidden"></div>
+                  <div class="fc-flip-tip">再次點擊翻回正面 ↺</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fc-controls">
+              <button class="btn btn-ghost btn-lg" id="fc-prev" type="button">← 上一張</button>
+              <button class="btn btn-danger-soft btn-lg" id="fc-add-wrong" type="button">📌 加入錯題庫</button>
+              <button class="btn btn-primary btn-lg" id="fc-mark-mastered" type="button">✅ 我記熟了！</button>
+              <button class="btn btn-ghost btn-lg" id="fc-next" type="button">下一張 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW C: SINGLE-PLAYER REAL-TIME PIXEL BOSS BATTLE -->
+        <div id="boss-play" class="boss-arena hidden">
+          <div class="battle-topbar">
+            <button class="btn btn-ghost btn-sm" id="btn-quit-boss" type="button">✕ 撤退回地圖</button>
+            <div class="battle-round-info">
+              <span class="pill pill-green" id="sb-town-pill">🌿 第 1 鎮・晨曦村</span>
+              <span class="pill pill-blue" id="sb-qtype-pill">📝 純英克漏字</span>
+              <span class="pill pill-muted" id="sb-acc-pill">正確率 100%</span>
+            </div>
+            <span class="combo-badge hidden" id="sb-combo-badge">🔥 2 連擊</span>
+          </div>
+
+          <!-- 16-bit Pixel Hero vs Evolving Boss Stage Banner -->
+          <div class="clash-arena-banner" id="sb-arena-banner">
+            <div class="hp-row">
+              <div class="hp-side p1">
+                <div class="hp-meta">
+                  <strong>🛡️ 單字勇者</strong>
+                  <span class="hp-nums"><strong id="sb-hero-hp">500</strong> / <span id="sb-hero-hp-max">500</span> HP</span>
+                </div>
+                <div class="hp-track"><div class="hp-fill p1" id="sb-hero-hp-fill" style="width:100%"></div></div>
+              </div>
+              <div class="clash-emblem">⚔️</div>
+              <div class="hp-side p2">
+                <div class="hp-meta">
+                  <span class="hp-nums"><strong id="sb-boss-hp">500</strong> / <span id="sb-boss-hp-max">500</span> HP</span>
+                  <strong id="sb-boss-name">👿 暗影魔將</strong>
+                </div>
+                <div class="hp-track"><div class="hp-fill boss" id="sb-boss-hp-fill" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <!-- Boss Fixed-Interval Attack Countdown Bar + Guard Status -->
+            <div class="boss-atk-bar-row">
+              <span class="boss-atk-lbl" id="sb-boss-atk-lbl">⏱️ 魔王攻擊倒數：10.0s</span>
+              <div class="boss-atk-track"><div class="boss-atk-fill" id="sb-boss-atk-fill" style="width:0%"></div></div>
+              <span class="boss-guard-pill hidden" id="sb-boss-guard-pill">🛡️ 拉鋸格擋警戒！</span>
+            </div>
+
+            <div class="dragon-canvas-wrap">
+              <canvas id="boss-canvas" class="dragon-canvas" width="360" height="126" aria-label="像素勇士對決大魔王動畫畫布"></canvas>
+            </div>
+
+            <div class="battle-feed" id="sb-feed">答對 +25% 能量並擊退魔王攻擊條！滿 100% 按 [E] 烈焰斬擊，存滿 200% 按 [Q] 必中破盾大招！</div>
+          </div>
+
+          <!-- Hero Energy Bar + Attack Buttons + Question Card -->
+          <div class="quiz-card sb-quiz-card" id="sb-quiz-card">
+            <div class="energy-hud sb-energy-hud">
+              <div class="energy-bar-wrap">
+                <div class="energy-bar-labels">
+                  <span>⚔️ 勇者集氣能量（4 題滿 100% · 8 題滿 200% 必中破盾）</span>
+                  <strong id="sb-energy-txt">0% / 200%</strong>
+                </div>
+                <div class="energy-track">
+                  <div class="energy-mid-mark" title="100% 可發動烈焰斬擊"></div>
+                  <div class="energy-fill p1" id="sb-energy-fill" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="attack-btn-row">
+                <button class="btn-attack fire" id="sb-slash-btn" type="button" disabled>⚔️ 烈焰斬擊 [E] (100%)</button>
+                <button class="btn-attack ult" id="sb-ult-btn" type="button" disabled>☄️ 破盾聖劍 [Q] (200% 必中)</button>
+              </div>
+            </div>
+
+            <div id="sb-wrong-streak-bar" class="wrong-streak-banner hidden"></div>
+            <div class="quiz-prompt-area" id="sb-prompt-area"></div>
+            <div class="quiz-options-grid" id="sb-options-grid"></div>
+            <div class="bp-status" id="sb-status" style="margin-top:0.75rem;">按鍵 1–4 或 A–D 作答 ｜ E 烈焰斬擊 ｜ Q 必中破盾大招</div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW D: WRONG-BOOK QUICK DRILL (3-Streak Auto-Graduate) -->
+        <div id="ladder-play" class="quiz-arena hidden">
+          <div class="quiz-hud">
+            <div class="hud-left">
+              <button class="btn btn-ghost btn-sm" id="btn-quit-quiz" type="button">✕ 結束特訓</button>
+              <span class="pill pill-orange" id="quiz-stage-badge">🎯 錯題庫特訓</span>
+              <span class="pill pill-muted" id="quiz-progress-text">第 1 / 10 題</span>
+              <span class="pill pill-blue" id="quiz-type-badge">📝 純英克漏字</span>
+            </div>
+            <div class="hud-right">
+              <span class="combo-badge hidden" id="quiz-combo-badge">🔥 2 連擊</span>
+              <div class="score-box">
+                <small>分數</small>
+                <strong id="quiz-score">0</strong>
+                <span class="score-delta" id="quiz-score-delta"></span>
+              </div>
+            </div>
+          </div>
+          <div class="timer-track">
+            <div class="timer-fill" id="quiz-timer-fill" style="width: 100%"></div>
+            <span class="timer-label" id="quiz-timer-label">15.0s</span>
+          </div>
+          <div class="quiz-card" id="quiz-card">
+            <div id="quiz-wrong-streak-bar" class="wrong-streak-banner hidden"></div>
+            <div class="quiz-prompt-area" id="quiz-prompt-area"></div>
+            <div class="quiz-options-grid" id="quiz-options-grid"></div>
+            <div class="quiz-feedback hidden" id="quiz-feedback">
+              <div class="fb-main" id="quiz-fb-main"></div>
+              <div class="fb-extra" id="quiz-fb-extra"></div>
+              <button class="btn btn-primary" id="btn-quiz-next" type="button">下一題 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW E: LIBERATION / BOSS BATTLE RESULT -->
+        <div id="ladder-result" class="result-shell hidden">
+          <div class="result-card">
+            <div class="result-trophy" id="res-trophy">🏆</div>
+            <h2 id="res-title">城鎮解放成功！</h2>
+            <div class="floor-movement-banner" id="res-floor-move">🏰 晨曦村已解放！勇士前進至第 2 鎮！</div>
+            <div class="boss-retreat-dialogue hidden" id="res-boss-dialogue"></div>
+            <p class="result-sub" id="res-subtitle"></p>
+
+            <div class="result-metrics">
+              <div class="metric-box">
+                <span class="metric-val" id="res-acc">0%</span>
+                <span class="metric-lbl">答對率</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val" id="res-score">0</span>
+                <span class="metric-lbl">答對／總題</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val" id="res-speed">0s</span>
+                <span class="metric-lbl">戰鬥耗時</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val" id="res-xp">+0</span>
+                <span class="metric-lbl">獲得 XP</span>
+              </div>
+            </div>
+
+            <div id="res-graduated-box" class="graduated-box hidden"></div>
+            <div id="res-review-list" class="review-list"></div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary btn-lg" id="btn-ladder-next-run" type="button">⚔️ 追擊下一座城鎮魔王</button>
+              <button class="btn btn-orange btn-lg hidden" id="btn-quiz-review-wrong" type="button">🎯 特訓錯題庫</button>
+              <button class="btn btn-ghost btn-lg" id="btn-ladder-back-hub" type="button">🗺️ 返回冒險地圖</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2: TWO-PLAYER 16-BIT PIXEL DRAGON DUEL (SAME-DEVICE + CROSS-DEVICE!)
+           ================================================================ -->
+      <section id="view-battle" class="view">
+        <div id="battle-setup" class="setup-shell">
+          <div class="setup-header">
+            <h2>雙人獨立刷題 × 16-bit 像素雙龍對噴決鬥</h2>
+            <p>支援「同機雙人」與「🌐 跨裝置連線」！答對集滿能量噴火扣血（隨機啞火／格擋），存滿 200% 轟出必中超級烈焰！</p>
+          </div>
+
+          <div class="panel battle-config-card">
+            <!-- Mode Switcher: Same-Device vs Cross-Device -->
+            <div class="mode-switch-bar">
+              <button class="mode-switch-btn active" id="btn-bmode-local" type="button">💻 同機雙人對戰（一台電腦／平板）</button>
+              <button class="mode-switch-btn" id="btn-bmode-online" type="button">🌐 跨裝置雙人連線（手機／平板各自答題）</button>
+            </div>
+
+            <div class="players-name-row" id="battle-local-players">
+              <div class="player-input-box p1-box">
+                <label for="b-p1-name">🔥 玩家 1（赤焰火龍）</label>
+                <input id="b-p1-name" type="text" value="赤焰戰士" maxlength="14" />
+                <small class="key-guide">作答：<code>A</code> <code>S</code> <code>D</code> <code>F</code> ｜ 噴火：<code>E</code> ｜ 200%大招：<code>Q</code></small>
+              </div>
+              <div class="vs-circle">VS</div>
+              <div class="player-input-box p2-box">
+                <label for="b-p2-name">⚡ 玩家 2（蒼穹雷龍）</label>
+                <input id="b-p2-name" type="text" value="蒼穹龍騎" maxlength="14" />
+                <small class="key-guide">作答：<code>J</code> <code>K</code> <code>L</code> <code>;</code> ｜ 噴火：<code>I</code> ｜ 200%大招：<code>O</code></small>
+              </div>
+            </div>
+
+            <!-- Cross-Device 2P Room Lobby Panel -->
+            <div id="battle-online-box" class="online-lobby-box hidden">
+              <div class="field-group" style="max-width:300px;margin-bottom:0.85rem;">
+                <label for="b-online-nick">你的龍騎士暱稱</label>
+                <input id="b-online-nick" type="text" value="赤焰龍騎" maxlength="14" placeholder="輸入顯示名稱…" />
+              </div>
+
+              <div id="b2p-lobby-actions" class="online-two-col">
+                <div class="online-action-card host-card">
+                  <h4>🔥 建立房間（當房主 P1）</h4>
+                  <p class="muted-text">以底下選定的題庫與血量建立 6 碼房號與 QR Code，對手掃碼立即開打！</p>
+                  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="btn-b2p-create" type="button">🌐 建立連線房間</button>
+                    <button class="btn btn-soft btn-sm" id="btn-b2p-sim-ai" type="button">🤖 AI 模擬跨裝置體驗</button>
+                  </div>
+                </div>
+                <div class="online-action-card guest-card">
+                  <h4>⚡ 加入對手房間（當挑戰者 P2）</h4>
+                  <p class="muted-text">輸入房主畫面上的 6 碼房號（或直接掃描對方的 QR Code）。</p>
+                  <div class="join-input-row">
+                    <input id="b2p-join-code" type="text" maxlength="8" placeholder="輸入 6 碼房號…" style="text-transform:uppercase;" />
+                    <button class="btn btn-blue" id="btn-b2p-join" type="button">🔗 加入房間</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="b2p-room-live" class="room-live-card hidden">
+                <div class="room-live-grid">
+                  <div class="qr-box-wrap" id="b2p-qr-wrap"></div>
+                  <div class="room-live-meta">
+                    <div class="room-code-line">房間代碼：<strong id="b2p-code-display" class="room-code-badge">------</strong></div>
+                    <div id="b2p-conn-status" class="net-status-pill info">準備中…</div>
+                    <div class="share-link-row">
+                      <input id="b2p-share-link" type="text" readonly />
+                      <button class="btn btn-soft btn-sm" id="btn-b2p-copy-link" type="button">📋 複製邀請連結</button>
+                    </div>
+                    <div class="room-live-btns">
+                      <button class="btn btn-primary btn-lg" id="btn-b2p-host-start" type="button" disabled>⚔️ 等待對手加入…</button>
+                      <button class="btn btn-ghost btn-sm" id="btn-b2p-leave-room" type="button">取消房間</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-row" style="margin-top: 1.25rem;">
+              <div class="field-group">
+                <label for="b-scope-type">① 對戰題庫領域</label>
+                <select id="b-scope-type">
+                  <option value="jh_all">📘 國中全範圍（2,005 字）</option>
+                  <option value="jh_theme">🏘️ 指定國中主題（14 主題任選）</option>
+                  <option value="hs_all">🌌 高中全範圍（4,162 字）</option>
+                  <option value="hs_level">🎚️ 指定高中 Level（Lv1–Lv6 任選）</option>
+                  <option value="hs_theme">🏰 指定高中主題（16 主題任選）</option>
+                  <option value="all_mix">🔥 國高中大亂鬥（6,167 字全混）</option>
+                </select>
+              </div>
+              <div class="field-group hidden" id="b-scope-detail-wrap">
+                <label for="b-scope-detail" id="b-scope-detail-lbl">細項選擇</label>
+                <select id="b-scope-detail"></select>
+              </div>
+              <div class="field-group">
+                <label for="b-difficulty">② 出題模式</label>
+                <select id="b-difficulty">
+                  <option value="basic">🟢 初階（中英＋插圖＋30% 輕量克漏）</option>
+                  <option value="advanced" selected>🔥 進階（75% 高比例克漏＋插圖）</option>
+                  <option value="pure_cloze">🐉 魔鬼純英（100% 無中文提示克漏＋插圖）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="filter-row" style="margin-top: 0.75rem;">
+              <div class="field-group">
+                <label for="b-hp-preset">血量與對戰時長</label>
+                <select id="b-hp-preset">
+                  <option value="1500" selected>🔥 標準史詩戰（1,500 HP｜約 10–15 分鐘）</option>
+                  <option value="400">⚡ 課間快戰（400 HP｜約 3–5 分鐘）</option>
+                  <option value="2000">👑 耐力王者戰（2,000 HP｜約 15–20 分鐘）</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="b-visual-style">對決視覺主題</label>
+                <select id="b-visual-style">
+                  <option value="fire">🔥 雙龍噴火能量對轟</option>
+                  <option value="tug">🪢 拔河拉鋸能量戰</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="b-layout">裝置操作版面</label>
+                <select id="b-layout">
+                  <option value="desktop">💻 電腦左右分割（鍵盤／滑鼠）</option>
+                  <option value="tablet">📱 平板上下對向（上方旋轉 180°）</option>
+                </select>
+              </div>
+            </div>
+            <div class="battle-scope-summary" id="b-scope-summary">📚 目前題庫：國中全範圍（共 2,005 字・含 90 張插圖）</div>
+
+            <div class="combat-rules-box">
+              <div class="cr-item"><strong>⚡ 獨立無限刷題</strong><span>答對 +20% 能量（5 題滿 100%）；答錯 -20% 且過熱冷卻 1.2 秒</span></div>
+              <div class="cr-item"><strong>🔥 普通噴火 (100%)</strong><span>傷害 120 HP（5連擊暴擊 160）｜65% 命中・15% 💨啞火・20% 🛡️格擋</span></div>
+              <div class="cr-item"><strong>☄️ 超級烈焰 (200%)</strong><span>忍住存滿 200% 施放！傷害 280 HP（暴擊 320），<strong>100% 必中無視格擋與啞火！</strong></span></div>
+            </div>
+
+            <div class="setup-footer" id="battle-local-footer">
+              <div class="rules-strip">
+                <span>🏆 對手血條歸零立即 K.O. 獲勝</span>
+                <span>🛡️ 答錯冷卻徹底防亂按</span>
+              </div>
+              <button class="btn btn-blue btn-xl" id="btn-start-battle" type="button">⚔️ 開啟雙龍對噴！</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="battle-play" class="battle-arena hidden">
+          <div class="battle-topbar">
+            <button class="btn btn-ghost btn-sm" id="btn-quit-battle" type="button">✕ 提前結束結算</button>
+            <div class="battle-round-info">
+              <span class="pill pill-blue" id="b-mode-pill">初階模式</span>
+              <span class="pill pill-muted" id="b-clock-pill">⏱️ 00:00</span>
+            </div>
+            <div class="battle-top-tools">
+              <button class="btn btn-ghost btn-sm" id="btn-toggle-visual" type="button">🪢 切換拔河視覺</button>
+              <button class="btn btn-ghost btn-sm" id="btn-toggle-battle-layout" type="button">🔄 切換電腦/平板版面</button>
+            </div>
+          </div>
+
+          <div class="clash-arena-banner" id="clash-arena-banner">
+            <div class="hp-row">
+              <div class="hp-side p1">
+                <div class="hp-meta">
+                  <strong id="b-hp-p1-name">🔥 赤焰戰士</strong>
+                  <span class="hp-nums"><strong id="b-hp-p1-val">1500</strong> / <span id="b-hp-p1-max">1500</span> HP</span>
+                </div>
+                <div class="hp-track"><div class="hp-fill p1" id="b-hp-p1-fill" style="width:100%"></div></div>
+              </div>
+              <div class="clash-emblem" id="clash-emblem">⚔️</div>
+              <div class="hp-side p2">
+                <div class="hp-meta">
+                  <span class="hp-nums"><strong id="b-hp-p2-val">1500</strong> / <span id="b-hp-p2-max">1500</span> HP</span>
+                  <strong id="b-hp-p2-name">⚡ 蒼穹龍騎</strong>
+                </div>
+                <div class="hp-track"><div class="hp-fill p2" id="b-hp-p2-fill" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <div class="dragon-canvas-wrap">
+              <canvas id="dragon-canvas" class="dragon-canvas" width="360" height="128" aria-label="像素雙龍對噴動畫舞台"></canvas>
+            </div>
+
+            <div class="clash-visual-track style-fire" id="clash-visual-track">
+              <div class="clash-beam-left" id="clash-beam-left" style="width:50%">
+                <span class="beam-label" id="b-p1-hits-lbl">答對 0 題</span>
+              </div>
+              <div class="clash-core" id="clash-core">🔥</div>
+              <div class="clash-beam-right" id="clash-beam-right" style="width:50%">
+                <span class="beam-label" id="b-p2-hits-lbl">答對 0 題</span>
+              </div>
+              <div class="fx-overlay" id="clash-fx-overlay"></div>
+            </div>
+
+            <div class="battle-feed" id="battle-feed">準備開戰！各自答對 5 題集滿 100% 就能噴火，或存到 200% 放必中超級烈焰！</div>
+          </div>
+
+          <!-- Compact Opponent Telemetry Strip for Cross-Device Single-Pane Mode -->
+          <div id="b-online-opp-bar" class="online-opp-bar hidden"></div>
+
+          <div id="battle-stage" class="battle-stage layout-desktop">
+            <div class="battle-player-pane p1-pane" id="b-p1-pane">
+              <div class="bp-head">
+                <div class="bp-identity">
+                  <span class="bp-dot p1"></span>
+                  <strong id="b-p1-label">赤焰戰士</strong>
+                  <span class="bp-combo hidden" id="b-p1-combo">🔥2</span>
+                </div>
+                <span class="pill pill-muted" id="b-p1-qtype">看英選中</span>
+              </div>
+              <div class="energy-hud">
+                <div class="energy-bar-wrap">
+                  <div class="energy-bar-labels">
+                    <span>🔥 噴火能量</span>
+                    <strong id="b-p1-energy-txt">0% / 200%</strong>
+                  </div>
+                  <div class="energy-track">
+                    <div class="energy-mid-mark" title="100% 可噴火"></div>
+                    <div class="energy-fill p1" id="b-p1-energy-fill" style="width:0%"></div>
+                  </div>
+                </div>
+                <div class="attack-btn-row">
+                  <button class="btn-attack fire" id="b-p1-fire-btn" type="button" disabled>🔥 噴火 [E]</button>
+                  <button class="btn-attack ult" id="b-p1-ult-btn" type="button" disabled>☄️ 超級烈焰 [Q]</button>
+                </div>
+              </div>
+              <div class="bp-question-box" id="b-p1-prompt"></div>
+              <div class="bp-options" id="b-p1-options"></div>
+              <div class="bp-status" id="b-p1-status">鍵盤 A / S / D / F 或點擊作答</div>
+            </div>
+
+            <div class="battle-player-pane p2-pane" id="b-p2-pane">
+              <div class="bp-head">
+                <div class="bp-identity">
+                  <span class="bp-dot p2"></span>
+                  <strong id="b-p2-label">蒼穹龍騎</strong>
+                  <span class="bp-combo hidden" id="b-p2-combo">🔥2</span>
+                </div>
+                <span class="pill pill-muted" id="b-p2-qtype">看英選中</span>
+              </div>
+              <div class="energy-hud">
+                <div class="energy-bar-wrap">
+                  <div class="energy-bar-labels">
+                    <span>⚡ 噴火能量</span>
+                    <strong id="b-p2-energy-txt">0% / 200%</strong>
+                  </div>
+                  <div class="energy-track">
+                    <div class="energy-mid-mark" title="100% 可噴火"></div>
+                    <div class="energy-fill p2" id="b-p2-energy-fill" style="width:0%"></div>
+                  </div>
+                </div>
+                <div class="attack-btn-row">
+                  <button class="btn-attack fire" id="b-p2-fire-btn" type="button" disabled>🔥 噴火 [I]</button>
+                  <button class="btn-attack ult" id="b-p2-ult-btn" type="button" disabled>☄️ 超級烈焰 [O]</button>
+                </div>
+              </div>
+              <div class="bp-question-box" id="b-p2-prompt"></div>
+              <div class="bp-options" id="b-p2-options"></div>
+              <div class="bp-status" id="b-p2-status">鍵盤 J / K / L / ; 或點擊作答</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="battle-result" class="result-shell hidden">
+          <div class="result-card battle-result-card">
+            <div class="result-trophy">👑</div>
+            <h2 id="br-winner-title">赤焰戰士 K.O. 獲勝！</h2>
+            <p class="result-sub" id="br-subtitle"></p>
+            <div class="br-compare-grid">
+              <div class="br-player-card p1" id="br-p1-card">
+                <h3 id="br-p1-name">🔥 赤焰戰士</h3>
+                <div class="br-big-score" id="br-p1-hp">0 HP</div>
+                <div class="br-sub-stats" id="br-p1-stats"></div>
+              </div>
+              <div class="br-player-card p2" id="br-p2-card">
+                <h3 id="br-p2-name">⚡ 蒼穹龍騎</h3>
+                <div class="br-big-score" id="br-p2-hp">0 HP</div>
+                <div class="br-sub-stats" id="br-p2-stats"></div>
+              </div>
+            </div>
+            <div id="br-review-list" class="review-list"></div>
+            <div class="result-actions">
+              <button class="btn btn-blue btn-lg" id="btn-battle-rematch" type="button">⚔️ 再戰一場</button>
+              <button class="btn btn-ghost btn-lg" id="btn-battle-back" type="button">調整對戰設定</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: 35–40 PLAYER CLIMBING LADDER BATTLE ROYALE (v7)
+           ================================================================ -->
+      <section id="view-royale" class="view">
+        <div id="royale-setup" class="setup-shell">
+          <div class="setup-header">
+            <h2>🏆 35–40 人教室爬梯大混戰（跨裝置即時排行）</h2>
+            <p>同題庫隨機指派，依「答題速度＋題目難度」加權爬梯！名次拉開後啟動「動態自適應配題」（上位高難克漏高分、下位速衝能量），集氣可 ⚡ 雷擊上位者、🛡️ 展開防禦護盾或 ☄️ 衝擊前三強！</p>
+          </div>
+
+          <div class="panel battle-config-card">
+            <div class="mode-switch-bar">
+              <button class="mode-switch-btn active" id="btn-rtab-host" type="button">👑 老師／房主開房（支援 40 人＋AI 補滿）</button>
+              <button class="mode-switch-btn" id="btn-rtab-guest" type="button">📱 學生／參賽者加入房間</button>
+            </div>
+
+            <!-- Host Setup Card -->
+            <div id="royale-host-card">
+              <div class="filter-row">
+                <div class="field-group">
+                  <label for="r-host-nick">房主暱稱</label>
+                  <input id="r-host-nick" type="text" value="勇者隊長" maxlength="14" />
+                </div>
+                <div class="field-group">
+                  <label for="r-host-role">房主角色</label>
+                  <select id="r-host-role">
+                    <option value="player">🎮 我也要一起爬梯參戰</option>
+                    <option value="spectator">🖥️ 老師大螢幕觀戰模式（全場天梯＋40人戰況）</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="r-scope">混戰題庫範圍</label>
+                  <select id="r-scope"></select>
+                </div>
+                <div class="field-group">
+                  <label for="r-goal">賽制目標</label>
+                  <select id="r-goal">
+                    <option value="time_180" selected>⏱️ 限時 3 分鐘衝刺賽</option>
+                    <option value="time_300">⏱️ 限時 5 分鐘標準賽</option>
+                    <option value="time_480">⏱️ 限時 8 分鐘耐力賽</option>
+                    <option value="race_400">🏁 搶先登頂 400 分制勝</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="combat-rules-box" style="margin-top:0.85rem;">
+                <div class="cr-item"><strong>📊 自適應難度＋速答加權</strong><span>中英配對 10–16 分 · 例句語境 18–26 分 · 純英克漏 26–38 分！上位 75% 高難克漏、下位 70% 基礎速衝能量</span></div>
+                <div class="cr-item"><strong>⚡ 100% 雷擊上位 / 🛡️ 防禦護盾</strong><span>答對 +25% 能量！100% 可雷擊高於自己 1–3 名的對手（-28分），或展開護盾擋下追兵攻擊</span></div>
+                <div class="cr-item"><strong>☄️ 200% 全場衝擊波</strong><span>存滿 200% 無視護盾重創全場前三強（各 -32 分），絕境逆轉超刺激！</span></div>
+              </div>
+
+              <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
+                <button class="btn btn-primary btn-lg" id="btn-royale-create" type="button">🌐 建立 40 人連線大廳</button>
+                <button class="btn btn-soft" id="btn-royale-fill-ai" type="button">🤖 一鍵補滿 40 人 AI 參戰</button>
+                <button class="btn btn-ghost btn-sm" id="btn-royale-fill-10" type="button">＋ 加入 10 位 AI</button>
+              </div>
+
+              <!-- Live Host Lobby -->
+              <div id="royale-host-lobby" class="room-live-card hidden" style="margin-top:1rem;">
+                <div class="room-live-grid">
+                  <div class="qr-box-wrap" id="royale-qr-wrap"></div>
+                  <div class="room-live-meta">
+                    <div class="room-code-line">大廳代碼：<strong id="royale-code-display" class="room-code-badge">------</strong> <span class="pill pill-blue" id="royale-roster-count">0 / 40 人</span></div>
+                    <div id="royale-conn-status" class="net-status-pill info">準備中…</div>
+                    <div class="share-link-row">
+                      <input id="royale-share-link" type="text" readonly />
+                      <button class="btn btn-soft btn-sm" id="btn-royale-copy-link" type="button">📋 複製連結</button>
+                    </div>
+                    <div class="room-live-btns">
+                      <button class="btn btn-blue btn-lg" id="btn-royale-start" type="button" disabled>🚀 全員開跑爬天梯！</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="royale-roster-wrap">
+                  <div class="muted-text" style="margin-bottom:0.35rem;font-size:0.82rem;">已集結參賽騎士（最多 40 人）：</div>
+                  <div id="royale-roster-list" class="roster-chips-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Student / Guest Join Card -->
+            <div id="royale-guest-card" class="hidden">
+              <div class="filter-row" style="max-width:620px;">
+                <div class="field-group">
+                  <label for="r-guest-nick">你的姓名／座號暱稱</label>
+                  <input id="r-guest-nick" type="text" value="801-王小明" maxlength="14" placeholder="例如：801-12 小明" />
+                </div>
+                <div class="field-group">
+                  <label for="r-join-code">6 碼大廳代碼</label>
+                  <input id="r-join-code" type="text" maxlength="8" placeholder="輸入大螢幕 6 碼代碼…" style="text-transform:uppercase;" />
+                </div>
+              </div>
+              <button class="btn btn-blue btn-lg" id="btn-royale-join" type="button" style="margin-top:0.8rem;">🔗 加入 40 人爬梯混戰</button>
+              <div id="royale-guest-wait" class="net-status-pill info hidden" style="margin-top:0.9rem;">
+                <span id="royale-guest-wait-text">等待連線…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE ROYALE ARENA -->
+        <div id="royale-play" class="royale-arena hidden">
+          <div class="battle-topbar">
+            <button class="btn btn-ghost btn-sm" id="btn-royale-quit" type="button">✕ 結束並結算排行</button>
+            <div class="battle-round-info">
+              <span class="pill pill-blue" id="r-mode-pill">40 人混戰</span>
+              <span class="pill pill-orange" id="r-clock-pill">⏱️ 剩餘 03:00</span>
+            </div>
+            <span class="pill pill-theme hidden" id="royale-spectator-banner">🖥️ 老師大螢幕觀戰模式</span>
+          </div>
+
+          <div id="royale-play-grid" class="royale-play-grid">
+            <!-- Left / Main: 16-bit Pixel Climbing Ladder + Ticker + Leaderboard -->
+            <div class="royale-tower-col">
+              <div class="royale-canvas-card">
+                <canvas id="royale-ladder-canvas" class="royale-ladder-canvas" width="520" height="330" aria-label="40人像素爬梯即時戰況舞台"></canvas>
+                <div id="r-live-ticker" class="royale-ticker"></div>
+              </div>
+              <div class="panel royale-lb-panel">
+                <div class="r-lb-head"><strong>🏆 即時爬梯排行榜</strong><span class="muted-text" style="font-size:0.78rem;">即時同步</span></div>
+                <div id="r-leaderboard-list" class="r-lb-list"></div>
+              </div>
+            </div>
+
+            <!-- Right: Player Question Card + Adaptive Zone + Energy Attack/Defense -->
+            <div id="royale-player-panel" class="royale-player-col">
+              <div class="panel royale-my-hud">
+                <div class="r-my-stats-row">
+                  <div class="r-stat-pill"><span>目前名次</span><strong id="r-my-rank">#1 / 40</strong></div>
+                  <div class="r-stat-pill"><span>爬梯總分</span><strong id="r-my-score">0 分</strong></div>
+                  <div class="r-stat-pill"><span>防禦護盾</span><strong id="r-my-shields">🛡️ ×0</strong></div>
+                </div>
+                <div class="r-zone-row">
+                  <span class="pill pill-theme" id="r-zone-pill">⚖️ 開局隨機混戰區</span>
+                  <span class="pill pill-blue" id="r-qtype-pill">配題中…</span>
+                </div>
+                <div class="energy-hud" style="margin-top:0.65rem;">
+                  <div class="energy-bar-wrap">
+                    <div class="energy-bar-labels">
+                      <span>⚡ 攻防能量（答對 +25%）</span>
+                      <strong id="r-energy-txt">0% / 200%</strong>
+                    </div>
+                    <div class="energy-track">
+                      <div class="energy-mid-mark" title="100% 雷擊/護盾"></div>
+                      <div class="energy-fill p1" id="r-energy-fill" style="width:0%"></div>
+                    </div>
+                  </div>
+                  <div class="royale-skill-row">
+                    <button class="btn-attack fire" id="btn-r-skill-lightning" type="button" disabled>⚡ 雷擊上位 [E] (100%)</button>
+                    <button class="btn-attack shield" id="btn-r-skill-shield" type="button" disabled>🛡️ 展開護盾 [R] (100%)</button>
+                    <button class="btn-attack ult" id="btn-r-skill-shockwave" type="button" disabled>☄️ 衝擊前三 [Q] (200%)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quiz-card" style="margin-top:0.8rem;">
+                <div class="quiz-prompt-area" id="r-prompt-area"></div>
+                <div class="quiz-options-grid" id="r-options-grid"></div>
+                <div class="bp-status" id="r-answer-status" style="margin-top:0.65rem;">點擊選項或按 A–D / 1–4 速答爬梯！[E]雷擊 · [R]護盾 · [Q]衝擊波</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROYALE RESULT PODIUM & 40-PLAYER SCOREBOARD -->
+        <div id="royale-result" class="result-shell hidden">
+          <div class="result-card battle-result-card">
+            <div class="result-trophy">🏆</div>
+            <h2>爬梯大混戰・最終戰報</h2>
+            <p class="result-sub" id="rr-subtitle"></p>
+            <div id="rr-podium" class="podium-grid"></div>
+            <div class="panel" style="text-align:left;margin-top:1rem;">
+              <h4 style="margin:0 0 0.6rem;">📋 完整排名榜（全場參賽者）</h4>
+              <div id="rr-full-board" class="r-lb-list full-board"></div>
+            </div>
+            <div id="rr-review-list" class="review-list" style="margin-top:1rem;"></div>
+            <div class="result-actions">
+              <button class="btn btn-primary btn-lg" id="btn-royale-again" type="button">🔄 回到大廳再戰一場</button>
+              <button class="btn btn-ghost btn-lg" id="btn-royale-back" type="button">重置房間設定</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 4: VOCABULARY KNOWLEDGE LAB (SYNONYMS / CONFUSABLES / HS ETYMOLOGY)
+           ================================================================ -->
+      <section id="view-lab" class="view">
+        <div id="lab-catalog-shell">
+          <div class="section-header">
+            <div>
+              <h2>📖 單字辨析與高中字源實驗室</h2>
+              <p class="section-sub">同義詞程度階梯（54 組）、易混淆拼字排雷（80 組）、精選透明可拆解高中字源（582 字），點擊任一單字皆可直接跳轉單字卡！</p>
+            </div>
+          </div>
+
+          <div class="mode-switch-bar lab-tabs-bar">
+            <button class="mode-switch-btn active" id="btn-lab-tab-syn" type="button">🎭 同義詞程度辨析（54 組）</button>
+            <button class="mode-switch-btn" id="btn-lab-tab-conf" type="button">🔎 易混淆拼字對照（80 組）</button>
+            <button class="mode-switch-btn" id="btn-lab-tab-etym" type="button">🧩 高中字根字源拆解（582 字）</button>
+          </div>
+
+          <!-- Panel 1: Synonyms -->
+          <div id="lab-panel-syn">
+            <div class="panel filter-panel">
+              <div class="filter-row">
+                <div class="field-group">
+                  <label for="lab-syn-cat">語意領域</label>
+                  <select id="lab-syn-cat"></select>
+                </div>
+                <div class="field-group grow">
+                  <label for="lab-syn-search">搜尋單字、情緒或差異說明</label>
+                  <input id="lab-syn-search" type="search" placeholder="例如：sad、悲傷、看、重要…" />
+                </div>
+                <div class="field-group" style="justify-content:flex-end;">
+                  <button class="btn btn-primary" id="btn-quiz-syn" type="button">🎯 開始同義辨析測驗</button>
+                </div>
+              </div>
+              <div id="lab-syn-count" class="muted-text" style="margin-top:0.45rem;font-size:0.84rem;"></div>
+            </div>
+            <div id="lab-syn-grid" class="lab-cards-grid"></div>
+          </div>
+
+          <!-- Panel 2: Confusables -->
+          <div id="lab-panel-conf" class="hidden">
+            <div class="panel filter-panel">
+              <div class="filter-row">
+                <div class="field-group">
+                  <label for="lab-conf-cat">混淆陷阱類型</label>
+                  <select id="lab-conf-cat"></select>
+                </div>
+                <div class="field-group grow">
+                  <label for="lab-conf-search">搜尋拼字或中文（如 advice / advise）</label>
+                  <input id="lab-conf-search" type="search" placeholder="例如：advice、affect、desert…" />
+                </div>
+                <div class="field-group" style="justify-content:flex-end;">
+                  <button class="btn btn-orange" id="btn-quiz-conf" type="button">🎯 開始易混淆排雷測驗</button>
+                </div>
+              </div>
+              <div id="lab-conf-count" class="muted-text" style="margin-top:0.45rem;font-size:0.84rem;"></div>
+            </div>
+            <div id="lab-conf-grid" class="lab-cards-grid two-col"></div>
+          </div>
+
+          <!-- Panel 3: Curated High-School Etymology -->
+          <div id="lab-panel-etym" class="hidden">
+            <div class="panel filter-panel">
+              <div class="filter-row">
+                <div class="field-group">
+                  <label for="lab-etym-fam">字根／構詞家族</label>
+                  <select id="lab-etym-fam"></select>
+                </div>
+                <div class="field-group">
+                  <label for="lab-etym-lv">高中級別</label>
+                  <select id="lab-etym-lv">
+                    <option value="all">全部 Lv1–Lv6</option>
+                    <option value="2">Level 2</option>
+                    <option value="3">Level 3</option>
+                    <option value="4">Level 4（學測核心）</option>
+                    <option value="5">Level 5（進階）</option>
+                    <option value="6">Level 6（高階）</option>
+                  </select>
+                </div>
+                <div class="field-group grow">
+                  <label for="lab-etym-search">搜尋高中字、字根或字源故事</label>
+                  <input id="lab-etym-search" type="search" placeholder="例如：predict、bio、trans、spect…" />
+                </div>
+                <div class="field-group" style="justify-content:flex-end;">
+                  <button class="btn btn-blue" id="btn-quiz-etym" type="button">🎯 開始字根解碼測驗</button>
+                </div>
+              </div>
+              <div class="table-meta-row" style="margin-top:0.55rem;">
+                <span id="lab-etym-count" class="muted-text" style="font-size:0.84rem;"></span>
+                <div class="pager">
+                  <button class="btn btn-ghost btn-xs" id="lab-etym-prev" type="button">← 上頁</button>
+                  <span id="lab-etym-page-info">1 / 20</span>
+                  <button class="btn btn-ghost btn-xs" id="lab-etym-next" type="button">下頁 →</button>
+                </div>
+              </div>
+            </div>
+            <div id="lab-etym-grid" class="lab-cards-grid two-col"></div>
+          </div>
+        </div>
+
+        <!-- Specialized Quiz Stage for Synonyms / Confusables / Etymology -->
+        <div id="lab-quiz-stage" class="quiz-arena hidden">
+          <div class="quiz-hud">
+            <div class="hud-left">
+              <button class="btn btn-ghost btn-sm" id="btn-lq-quit" type="button">← 返回辨析目錄</button>
+              <strong id="lq-title">專項測驗</strong>
+              <span class="pill pill-muted" id="lq-progress">第 1 / 10 題</span>
+            </div>
+            <div class="hud-right">
+              <span class="pill pill-green" id="lq-score">答對 0 題</span>
+            </div>
+          </div>
+          <div class="quiz-card">
+            <div style="margin-bottom:0.6rem;"><span class="pill pill-theme" id="lq-badge"></span></div>
+            <div id="lq-prompt" style="font-size:1.05rem;font-weight:700;margin-bottom:0.7rem;"></div>
+            <div id="lq-clue" class="lab-quiz-clue"></div>
+            <div id="lq-options" class="quiz-options-grid" style="margin-top:1rem;"></div>
+            <div id="lq-feedback" class="quiz-feedback hidden">
+              <div class="fb-main" id="lq-fb-main"></div>
+              <div class="fb-extra" id="lq-fb-extra"></div>
+              <button class="btn btn-primary" id="btn-lq-next" type="button">下一題 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 5: VOCABULARY DATABASE MANAGER
+           ================================================================ -->
+      <section id="view-manager" class="view">
+        <div class="section-header">
+          <div>
+            <h2>個人單字庫管理（國中 2,005 ＋ 高中 4,162＝6,167 全例句）</h2>
+            <p class="section-sub">支援直接新增／編輯單字、例句、主題與圖片，或匯入／匯出 <code>vocab_master.csv</code></p>
+          </div>
+          <div class="section-tools">
+            <button class="btn btn-primary btn-sm" id="mgr-add-btn" type="button">＋ 新增單字</button>
+            <label class="btn btn-soft btn-sm file-label">
+              📥 匯入 CSV
+              <input type="file" id="mgr-import-csv" accept=".csv" hidden />
+            </label>
+            <button class="btn btn-ghost btn-sm" id="mgr-export-csv" type="button">📤 匯出 CSV</button>
+            <button class="btn btn-ghost btn-sm" id="mgr-reset-db" type="button">↺ 還原內建字庫</button>
+          </div>
+        </div>
+
+        <div class="panel filter-panel">
+          <div class="filter-row">
+            <div class="field-group">
+              <label for="mgr-floor">城鎮／高中級別</label>
+              <select id="mgr-floor"></select>
+            </div>
+            <div class="field-group">
+              <label for="mgr-theme">主題</label>
+              <select id="mgr-theme"></select>
+            </div>
+            <div class="field-group">
+              <label for="mgr-img-filter">圖片與例句</label>
+              <select id="mgr-img-filter">
+                <option value="all">全部</option>
+                <option value="has_img">已有插圖（255 張）</option>
+                <option value="needs_img">具畫面待補圖</option>
+                <option value="curated">精修例句</option>
+              </select>
+            </div>
+            <div class="field-group grow">
+              <label for="mgr-search">搜尋單字、中文或例句</label>
+              <input id="mgr-search" type="search" placeholder="輸入關鍵字..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="table-meta-row">
+            <span id="mgr-count-info" class="muted-text">共 2,205 筆單字</span>
+            <div class="pager">
+              <button class="btn btn-ghost btn-xs" id="mgr-prev-page" type="button">← 上頁</button>
+              <span id="mgr-page-info">1 / 56</span>
+              <button class="btn btn-ghost btn-xs" id="mgr-next-page" type="button">下頁 →</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="vocab-table">
+              <thead>
+                <tr>
+                  <th>圖</th>
+                  <th>單字 / 詞性</th>
+                  <th>中文</th>
+                  <th>關卡 / 會考</th>
+                  <th>主題</th>
+                  <th>例句與搭配詞</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="mgr-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add/Edit Word Modal -->
+  <div id="word-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">新增單字</h3>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <form id="word-form" class="modal-form">
+        <input type="hidden" id="wf-id" />
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="wf-word">英文單字 *</label>
+            <input id="wf-word" required placeholder="例如：umbrella" />
+          </div>
+          <div class="field-group">
+            <label for="wf-pos">詞性</label>
+            <input id="wf-pos" placeholder="n. / v. / adj." value="n." />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="wf-zh">中文釋義 *</label>
+            <input id="wf-zh" required placeholder="例如：雨傘" />
+          </div>
+          <div class="field-group">
+            <label for="wf-theme">主題</label>
+            <select id="wf-theme"></select>
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="field-group">
+            <label for="wf-floor">城鎮關卡 (1-20)</label>
+            <input id="wf-floor" type="number" min="1" max="20" value="5" />
+          </div>
+          <div class="field-group">
+            <label for="wf-freq">會考次數</label>
+            <input id="wf-freq" type="number" min="0" value="0" />
+          </div>
+          <div class="field-group">
+            <label for="wf-needs-img">具具體畫面</label>
+            <select id="wf-needs-img">
+              <option value="Y">是（適合配圖）</option>
+              <option value="N">否</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="wf-example-en">英文例句</label>
+          <input id="wf-example-en" placeholder="Take an umbrella with you when it rains." />
+        </div>
+        <div class="field-group">
+          <label for="wf-example-zh">例句中文翻譯</label>
+          <input id="wf-example-zh" placeholder="下雨時記得隨身帶把傘。" />
+        </div>
+        <div class="field-group">
+          <label for="wf-collocation">重點搭配詞</label>
+          <input id="wf-collocation" placeholder="take an umbrella (帶傘)" />
+        </div>
+        <div class="field-group">
+          <label for="wf-image-file">圖片路徑或直接上傳圖片</label>
+          <div class="img-upload-row">
+            <input id="wf-image-file" placeholder="images/umbrella.png 或上傳圖片" />
+            <label class="btn btn-soft btn-sm file-label">
+              🖼️ 選擇圖檔
+              <input type="file" id="wf-image-upload" accept="image/*" hidden />
+            </label>
+          </div>
+          <div id="wf-img-preview" class="wf-img-preview hidden"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="wf-cancel" type="button">取消</button>
+          <button class="btn btn-primary" type="submit">💾 儲存單字</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script async src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="data/vocab_data.js?v=7"></script>
+  <script src="data/knowledge_data.js?v=7"></script>
+  <script src="pixel_map.js?v=7"></script>
+  <script src="pixel_boss.js?v=7"></script>
+  <script src="pixel_dragons.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+  <script src="vocab_lab.js?v=7"></script>
+  <script src="net_multiplayer.js?v=7"></script>
+  <script src="royale_ladder.js?v=7"></script>
+</body>
+</html>
