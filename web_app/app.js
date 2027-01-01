@@ -320,26 +320,41 @@
     if (moved) localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progress));
   }
 
-  function saveProgress() {
+  function saveProgress(skipSyncCallback = false) {
     localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progress));
+    if (!skipSyncCallback && window.SaveSync && typeof window.SaveSync.syncActiveSlot === "function") {
+      window.SaveSync.syncActiveSlot(progress);
+    }
     renderHeaderStats();
   }
 
+  function replaceProgress(newProg) {
+    const validHsIds = new Set(MAP_TOWNS_HS.filter((t) => !t.isWrongCitadel).map((t) => t.id));
+    progress = Object.assign(defaultProgress(), newProg || {});
+    if (!Array.isArray(progress.conqueredThemes)) progress.conqueredThemes = [];
+    if (!Array.isArray(progress.conqueredHS)) progress.conqueredHS = [];
+    progress.conqueredHS = progress.conqueredHS.filter((id) => validHsIds.has(id));
+    if (!progress.wrongBank || typeof progress.wrongBank !== "object") progress.wrongBank = {};
+    if (!progress.hsWrongBank || typeof progress.hsWrongBank !== "object") progress.hsWrongBank = {};
+    migrateWrongBanks();
+    saveProgress(true);
+    if (currentView === "ladder" && ladderSubView === "hub") renderMapHub();
+    else renderHeaderStats();
+  }
+
   function loadVocabDB() {
-    try {
-      const custom = localStorage.getItem(STORAGE_CUSTOM_DB_KEY);
-      if (custom) {
-        const parsed = JSON.parse(custom);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch {}
+    // v7.1 Read-only official dictionary: always load authoritative GitHub/CSV dataset
+    try { localStorage.removeItem(STORAGE_CUSTOM_DB_KEY); } catch {}
     return Array.isArray(window.VOCAB_DATA) ? window.VOCAB_DATA.map((x) => ({ ...x })) : [];
   }
 
-  function saveCustomDB() {
-    localStorage.setItem(STORAGE_CUSTOM_DB_KEY, JSON.stringify(vocabDB));
-    rebuildIndex();
-  }
+  // Double-guard auto-save on tab hide or window close
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveProgress();
+  });
+  window.addEventListener("beforeunload", () => {
+    try { localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progress)); } catch {}
+  });
 
   function rebuildIndex() {
     vocabById = new Map();
@@ -680,9 +695,6 @@
       const el = document.getElementById(id);
       if (el) el.innerHTML = themeOpts;
     });
-
-    const wfTheme = document.getElementById("wf-theme");
-    if (wfTheme) wfTheme.innerHTML = THEMES.map((t) => `<option value="${t.name}">${t.icon} ${t.name}</option>`).join("");
   }
 
   function renderHeaderStats() {
@@ -2153,9 +2165,12 @@
     showBattlePanel("result");
   }
 
-  // ---------- VOCABULARY MANAGER (2,005 JH + 4,162 HS Words & 255 Images!) ----------
+  // ---------- VOCABULARY DICTIONARY (READ-ONLY OFFICIAL 6,167 WORDS + ERROR REPORT) ----------
+  const REPORT_REPO = "jim50202/english-vocab-adventure";
+  const REPORT_EMAIL = "jim100312027@gmail.com";
   let mgrPage = 1;
   const MGR_PAGE_SIZE = 40;
+  let reportingWord = null;
 
   function getManagerFiltered() {
     const fl = document.getElementById("mgr-floor").value;
@@ -2180,103 +2195,84 @@
     if (mgrPage > totalPages) mgrPage = totalPages;
     const pageRows = rows.slice((mgrPage - 1) * MGR_PAGE_SIZE, mgrPage * MGR_PAGE_SIZE);
 
-    document.getElementById("mgr-count-info").textContent = `顯示 ${rows.length.toLocaleString()} 筆（國中 ${vocabDB.length.toLocaleString()} 字＋高中 ${hsExtraDB.length.toLocaleString()} 字＝共 ${(vocabDB.length + hsExtraDB.length).toLocaleString()} 字）`;
+    document.getElementById("mgr-count-info").textContent = `顯示 ${rows.length.toLocaleString()} 筆（國中 ${vocabDB.length.toLocaleString()} 字＋高中 ${hsExtraDB.length.toLocaleString()} 字＝共 ${(vocabDB.length + hsExtraDB.length).toLocaleString()} 字 · 官方唯讀）`;
     document.getElementById("mgr-page-info").textContent = `${mgrPage} / ${totalPages}`;
 
     const tbody = document.getElementById("mgr-tbody");
     tbody.innerHTML = pageRows.map((w) => {
       const imgCell = w.image_file
-        ? `<img class="tbl-thumb" src="${resolveImageUrl(w.image_file)}" alt="${w.word}" loading="lazy" />`
+        ? `<img class="tbl-thumb" src="${resolveImageUrl(w.image_file)}" alt="${escapeHtml(w.word)}" loading="lazy" />`
         : `<div class="tbl-no-img">${w.needs_image === "Y" ? "待補" : "—"}</div>`;
       const isHS = isHsWord(w);
       return `
         <tr>
           <td>${imgCell}</td>
-          <td><span class="tbl-word">${w.word}</span><span class="tbl-pos">${w.pos || ""}</span></td>
-          <td><strong>${w.zh}</strong></td>
+          <td><span class="tbl-word">${escapeHtml(w.word)}</span><span class="tbl-pos">${escapeHtml(w.pos || "")}</span></td>
+          <td><strong>${escapeHtml(w.zh)}</strong></td>
           <td>
             <span class="pill ${isHS ? "pill-theme" : w.floor <= 10 ? "pill-green" : "pill-blue"}">${isHS ? "高中 Lv." + w.hs_level : w.floor + "階"}</span>
             <div class="muted-text" style="font-size:0.74rem;margin-top:2px;">${isHS ? "星界高中" : "會考 " + (w.exam_freq || 0) + " 次"}</div>
           </td>
-          <td>${w.theme}</td>
-          <td class="tbl-example">${w.example_en ? `<div>${w.example_en}</div>` : `<span style="color:var(--ink-light)">尚無例句</span>`}${w.example_zh ? `<div style="color:var(--ink-light)">${w.example_zh}</div>` : ""}</td>
+          <td>${escapeHtml(w.theme)}</td>
+          <td class="tbl-example">${w.example_en ? `<div>${escapeHtml(w.example_en)}</div>` : `<span style="color:var(--ink-light)">尚無例句</span>`}${w.example_zh ? `<div style="color:var(--ink-light)">${escapeHtml(w.example_zh)}</div>` : ""}</td>
           <td>
             <div class="tbl-actions">
-              <button class="btn btn-ghost btn-xs" data-speak="${w.word.replace(/"/g, "&quot;")}" type="button">🔊</button>
-              ${isHS ? "" : `<button class="btn btn-soft btn-xs" data-edit="${w.id}" type="button">編輯</button><button class="btn btn-danger-soft btn-xs" data-del="${w.id}" type="button">刪除</button>`}
+              <button class="btn btn-ghost btn-xs" data-speak="${escapeHtml(w.word)}" type="button" title="朗讀發音">🔊</button>
+              <button class="btn btn-danger-soft btn-xs" data-report="${w.id}" type="button" title="回報單字錯誤">🐛 回報</button>
             </div>
           </td>
         </tr>`;
     }).join("");
 
     tbody.querySelectorAll("[data-speak]").forEach((b) => b.addEventListener("click", () => speakText(b.dataset.speak)));
-    tbody.querySelectorAll("[data-edit]").forEach((b) => b.addEventListener("click", () => openWordModal(vocabById.get(String(b.dataset.edit)))));
-    tbody.querySelectorAll("[data-del]").forEach((b) => {
-      b.addEventListener("click", () => {
-        const w = vocabById.get(String(b.dataset.del));
-        if (!w || !confirm(`確定要刪除單字「${w.word}（${w.zh}）」嗎？`)) return;
-        vocabDB = vocabDB.filter((x) => String(x.id) !== String(w.id));
-        saveCustomDB(); renderManagerTable(); showToast(`已刪除 ${w.word}`);
-      });
-    });
+    tbody.querySelectorAll("[data-report]").forEach((b) => b.addEventListener("click", () => openErrorReportModal(vocabById.get(String(b.dataset.report)))));
   }
 
-  function openWordModal(wordObj = null) {
-    document.getElementById("modal-title").textContent = wordObj ? `編輯單字：${wordObj.word}` : "新增單字";
-    document.getElementById("wf-id").value = wordObj ? wordObj.id : "";
-    document.getElementById("wf-word").value = wordObj ? wordObj.word : "";
-    document.getElementById("wf-pos").value = wordObj ? wordObj.pos || "n." : "n.";
-    document.getElementById("wf-zh").value = wordObj ? wordObj.zh : "";
-    document.getElementById("wf-theme").value = wordObj ? wordObj.theme : THEMES[0].name;
-    document.getElementById("wf-floor").value = wordObj ? wordObj.floor || 5 : 5;
-    document.getElementById("wf-freq").value = wordObj ? wordObj.exam_freq || 0 : 0;
-    document.getElementById("wf-needs-img").value = wordObj ? wordObj.needs_image || "N" : "Y";
-    document.getElementById("wf-example-en").value = wordObj ? wordObj.example_en || "" : "";
-    document.getElementById("wf-example-zh").value = wordObj ? wordObj.example_zh || "" : "";
-    document.getElementById("wf-collocation").value = wordObj ? wordObj.collocation || "" : "";
-    document.getElementById("wf-image-file").value = wordObj ? wordObj.image_file || "" : "";
-    updateModalImgPreview(wordObj ? wordObj.image_file : "");
-    document.getElementById("word-modal").classList.remove("hidden");
+  function openErrorReportModal(wordObj) {
+    if (!wordObj) return;
+    reportingWord = wordObj;
+    const isHS = isHsWord(wordObj);
+    const realmText = isHS ? `高中星界 Level ${wordObj.hs_level || ""}` : `國中第 ${wordObj.floor || 1} 階`;
+    document.getElementById("rep-word-summary").innerHTML = `
+      <div class="rep-ws-top">
+        <strong>${escapeHtml(wordObj.word)}</strong>
+        <span class="muted-text">(${escapeHtml(wordObj.pos || "")})</span>
+        <span>${escapeHtml(wordObj.zh)}</span>
+        <span class="pill ${isHS ? "pill-theme" : "pill-green"}" style="margin-left:auto;">${escapeHtml(realmText)}</span>
+      </div>
+      <div class="rep-ws-meta">編號 #${wordObj.id} · 主題：${escapeHtml(wordObj.theme || "")}</div>
+      ${wordObj.example_en ? `<div class="rep-ws-ex">例句：${escapeHtml(wordObj.example_en)}${wordObj.example_zh ? `<br/>翻譯：${escapeHtml(wordObj.example_zh)}` : ""}</div>` : ""}`;
+    document.getElementById("rep-type").value = "中文釋義有誤";
+    document.getElementById("rep-detail").value = "";
+    document.getElementById("report-modal").classList.remove("hidden");
   }
 
-  function updateModalImgPreview(src) {
-    const box = document.getElementById("wf-img-preview");
-    if (src) { box.innerHTML = `<img src="${resolveImageUrl(src)}" alt="預覽圖" />`; box.classList.remove("hidden"); }
-    else { box.innerHTML = ""; box.classList.add("hidden"); }
-  }
-
-  function parseCSVText(text) {
-    const rows = []; let cur = []; let val = ""; let inQ = false;
-    const clean = text.replace(/^\uFEFF/, "");
-    for (let i = 0; i < clean.length; i++) {
-      const ch = clean[i];
-      if (inQ) { if (ch === '"' && clean[i + 1] === '"') { val += '"'; i++; } else if (ch === '"') inQ = false; else val += ch; }
-      else {
-        if (ch === '"') inQ = true;
-        else if (ch === ",") { cur.push(val); val = ""; }
-        else if (ch === "\n" || ch === "\r") { if (ch === "\r" && clean[i + 1] === "\n") i++; cur.push(val); if (cur.some((c) => c.trim() !== "")) rows.push(cur); cur = []; val = ""; }
-        else val += ch;
-      }
-    }
-    if (val || cur.length) { cur.push(val); if (cur.some((c) => c.trim() !== "")) rows.push(cur); }
-    if (rows.length < 2) return [];
-    const headers = rows[0].map((h) => h.trim());
-    return rows.slice(1).map((r, idx) => {
-      const obj = {}; headers.forEach((h, i) => (obj[h] = (r[i] || "").trim()));
-      const word = obj.word || obj["英文"] || ""; const zh = obj.zh || obj["中文"] || "";
-      const freq = parseInt(obj.exam_freq || "0", 10) || 0;
-      const fl = Math.max(1, Math.min(20, parseInt(obj.floor || (freq >= 1 ? "5" : "15"), 10) || 5));
-      return {
-        id: parseInt(obj.id || String(idx + 1), 10) || idx + 1, word,
-        slug: word.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""),
-        pos: obj.pos || "n.", zh, tier: obj.tier || (freq >= 1 ? "初階" : "進階"),
-        floor: fl, curriculum_level: obj.curriculum_level || "基本", theme: obj.theme || "常用名詞",
-        sub_topic: obj.sub_topic || "", exam_freq: freq,
-        needs_image: (obj.needs_image || (obj.image_file ? "Y" : "N")).toUpperCase(),
-        image_file: obj.image_file || "", example_en: obj.example_en || "", example_zh: obj.example_zh || "",
-        collocation: obj.collocation || "", example_source: obj.example_source || (obj.example_en ? "自訂" : "待補"), image_prompt: obj.image_prompt || "",
-      };
-    }).filter((x) => x.word && x.zh);
+  function buildErrorReportPayload() {
+    const w = reportingWord;
+    if (!w) return null;
+    const type = document.getElementById("rep-type")?.value || "其他錯誤";
+    const detail = document.getElementById("rep-detail")?.value.trim() || "（尚未填寫補充說明）";
+    const reporter = document.getElementById("rep-reporter")?.value.trim() || "匿名使用者";
+    const isHS = isHsWord(w);
+    const realmText = isHS ? `高中 Level ${w.hs_level || ""}` : `國中（會考 ${w.exam_freq || 0} 次）`;
+    const title = `[單字錯誤回報] ${w.word}（#${w.id}）－${type}`;
+    const body = [
+      `### 單字基本資訊`,
+      `- **編號**：#${w.id}`,
+      `- **英文**：${w.word} (${w.pos || ""})`,
+      `- **目前中文**：${w.zh}`,
+      `- **領域／主題**：${realmText} / ${w.theme || ""}`,
+      `- **目前例句**：${w.example_en || "無"}`,
+      `- **目前翻譯**：${w.example_zh || "無"}`,
+      `- **目前圖片**：${w.image_file || "無"}`,
+      ``,
+      `### 回報內容`,
+      `- **錯誤類型**：${type}`,
+      `- **說明與建議修正**：${detail}`,
+      `- **回報者**：${reporter}`,
+      `- **來源頁面**：${window.location.href.split("?")[0]}`,
+    ].join("\n");
+    return { title, body };
   }
 
   function exportVocabCSV() {
@@ -2285,7 +2281,7 @@
     const lines = [fields.join(","), ...vocabDB.map((w) => fields.map((f) => esc(w[f])).join(","))];
     const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vocab_master.csv"; a.click();
-    showToast("已匯出 vocab_master.csv", "success");
+    showToast("已匯出 vocab_master.csv 參考檔", "success");
   }
 
   // ---------- Keyboard Shortcuts ----------
@@ -2388,13 +2384,23 @@
 
     document.getElementById("btn-export-progress").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vocab_adventure_progress_v7.json"; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vocab_adventure_progress_v71.json"; a.click();
       showToast("已下載進度備份檔", "success");
     });
     document.getElementById("input-import-progress").addEventListener("change", (e) => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { try { progress = Object.assign(defaultProgress(), JSON.parse(r.result)); migrateWrongBanks(); saveProgress(); renderMapHub(); showToast("進度還原成功！", "success"); } catch { showToast("備份檔格式錯誤"); } };
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (window.SaveSync && typeof window.SaveSync.handleImportedProgress === "function") {
+            window.SaveSync.handleImportedProgress("匯入 JSON 備份", parsed);
+          } else {
+            replaceProgress(parsed);
+            showToast("進度還原成功！", "success");
+          }
+        } catch { showToast("備份檔格式錯誤"); }
+      };
       r.readAsText(f); e.target.value = "";
     });
 
@@ -2429,6 +2435,7 @@
     document.getElementById("fc-scene").addEventListener("click", (e) => { if (!e.target.closest("button")) flipFlashcard(); });
     document.getElementById("fc-speak-word").addEventListener("click", (e) => { e.stopPropagation(); if (fcDeck[fcIdx]) speakText(fcDeck[fcIdx].word); });
     document.getElementById("fc-speak-example").addEventListener("click", (e) => { e.stopPropagation(); if (fcDeck[fcIdx]?.example_en) speakText(fcDeck[fcIdx].example_en); });
+    document.getElementById("fc-report-word")?.addEventListener("click", (e) => { e.stopPropagation(); if (fcDeck[fcIdx]) openErrorReportModal(fcDeck[fcIdx]); });
     document.getElementById("fc-prev").addEventListener("click", () => { if (!fcDeck.length) return; fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderCurrentFlashcard(); });
     document.getElementById("fc-next").addEventListener("click", () => { if (!fcDeck.length) return; fcIdx = (fcIdx + 1) % fcDeck.length; renderCurrentFlashcard(); });
     document.getElementById("fc-mark-mastered").addEventListener("click", () => {
@@ -2478,52 +2485,32 @@
       updateBattleScopeUI();
     });
 
-    // Manager
+    // Read-Only Dictionary Manager
     ["mgr-floor", "mgr-theme", "mgr-img-filter"].forEach((id) => document.getElementById(id).addEventListener("change", () => { mgrPage = 1; renderManagerTable(); }));
     document.getElementById("mgr-search").addEventListener("input", () => { mgrPage = 1; renderManagerTable(); });
     document.getElementById("mgr-prev-page").addEventListener("click", () => { if (mgrPage > 1) { mgrPage--; renderManagerTable(); } });
     document.getElementById("mgr-next-page").addEventListener("click", () => { mgrPage++; renderManagerTable(); });
-    document.getElementById("mgr-add-btn").addEventListener("click", () => openWordModal(null));
-    document.getElementById("mgr-export-csv").addEventListener("click", exportVocabCSV);
-    document.getElementById("mgr-import-csv").addEventListener("change", (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { const p = parseCSVText(r.result); if (!p.length) { showToast("CSV 格式不符"); return; } vocabDB = p; saveCustomDB(); mgrPage = 1; renderManagerTable(); showToast(`✅ 成功匯入 ${p.length} 筆！`, "success"); };
-      r.readAsText(f); e.target.value = "";
-    });
-    document.getElementById("mgr-reset-db").addEventListener("click", () => {
-      if (!confirm("要還原成專案內建的 2,005 國中單字庫嗎？（不影響冒險進度）")) return;
-      localStorage.removeItem(STORAGE_CUSTOM_DB_KEY); vocabDB = loadVocabDB(); rebuildIndex(); renderManagerTable(); showToast("已還原內建單字庫");
-    });
+    document.getElementById("mgr-export-csv")?.addEventListener("click", exportVocabCSV);
 
-    // Modal
-    document.getElementById("modal-close").addEventListener("click", () => document.getElementById("word-modal").classList.add("hidden"));
-    document.getElementById("wf-cancel").addEventListener("click", () => document.getElementById("word-modal").classList.add("hidden"));
-    document.getElementById("wf-image-file").addEventListener("input", (e) => updateModalImgPreview(e.target.value.trim()));
-    document.getElementById("wf-image-upload").addEventListener("change", (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { document.getElementById("wf-image-file").value = r.result; updateModalImgPreview(r.result); }; r.readAsDataURL(f); e.target.value = "";
+    // Error Report Modal (GitHub Issue + Email fallback)
+    const closeReport = () => document.getElementById("report-modal")?.classList.add("hidden");
+    document.getElementById("rep-modal-close")?.addEventListener("click", closeReport);
+    document.getElementById("rep-cancel")?.addEventListener("click", closeReport);
+    document.getElementById("rep-submit-gh")?.addEventListener("click", () => {
+      const p = buildErrorReportPayload();
+      if (!p) return;
+      const url = `https://github.com/${REPORT_REPO}/issues/new?labels=vocab-bug&title=${encodeURIComponent(p.title)}&body=${encodeURIComponent(p.body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      closeReport();
+      showToast("🐙 已開啟預填好的 GitHub Issue 回報頁！送出後將自動通知作者信箱", "success");
     });
-    document.getElementById("word-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("wf-id").value;
-      const word = document.getElementById("wf-word").value.trim(); const zh = document.getElementById("wf-zh").value.trim();
-      if (!word || !zh) return;
-      const fl = Math.max(1, Math.min(20, parseInt(document.getElementById("wf-floor").value, 10) || 5));
-      const freq = parseInt(document.getElementById("wf-freq").value, 10) || 0;
-      const entry = {
-        id: editId ? parseInt(editId, 10) : Math.max(0, ...vocabDB.map((w) => Number(w.id) || 0)) + 1,
-        word, slug: word.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""),
-        pos: document.getElementById("wf-pos").value.trim() || "n.", zh,
-        tier: freq >= 1 ? "初階" : "進階", floor: fl, curriculum_level: "自訂",
-        theme: document.getElementById("wf-theme").value, sub_topic: "", exam_freq: freq,
-        needs_image: document.getElementById("wf-needs-img").value, image_file: document.getElementById("wf-image-file").value.trim(),
-        example_en: document.getElementById("wf-example-en").value.trim(), example_zh: document.getElementById("wf-example-zh").value.trim(),
-        collocation: document.getElementById("wf-collocation").value.trim(), example_source: document.getElementById("wf-example-en").value.trim() ? "自訂" : "待補", image_prompt: "",
-      };
-      if (editId) { const idx = vocabDB.findIndex((w) => String(w.id) === String(editId)); if (idx >= 0) vocabDB[idx] = { ...vocabDB[idx], ...entry }; }
-      else vocabDB.unshift(entry);
-      saveCustomDB(); document.getElementById("word-modal").classList.add("hidden"); renderManagerTable(); showToast(`💾 已儲存單字「${word}」`, "success");
+    document.getElementById("rep-submit-email")?.addEventListener("click", () => {
+      const p = buildErrorReportPayload();
+      if (!p) return;
+      const mailUrl = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(p.title)}&body=${encodeURIComponent(p.body)}`;
+      window.location.href = mailUrl;
+      closeReport();
+      showToast(`📧 已為您準備好回報信件（收件人：${REPORT_EMAIL}）`, "success");
     });
   }
 
@@ -2545,13 +2532,17 @@
     if (idx >= 0) { fcIdx = idx; renderCurrentFlashcard(); }
   }
 
-  // ---------- Expose Shared Bridge for v7 Modules ----------
+  // ---------- Expose Shared Bridge for v7 / v7.1 Modules ----------
   window.VocabEngine = {
     getVocabDB: () => vocabDB,
     getHsExtraDB: () => hsExtraDB,
     getAllWords: () => [...vocabDB, ...hsExtraDB],
     getWordById: (id) => vocabById.get(String(id)),
     getProgress: () => progress,
+    defaultProgress,
+    replaceProgress,
+    xpToLevel,
+    BADGES,
     THEMES,
     HS_THEMES,
     MAP_TOWNS_JH,
@@ -2583,6 +2574,7 @@
     renderMapHub,
     switchView,
     openFlashcardForWord,
+    openErrorReportModal,
     SFX,
     speakText,
     showToast,

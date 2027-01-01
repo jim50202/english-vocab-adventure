@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國中＋高中英文單字領土大地圖 × 跨裝置雙龍對戰 × 40人爬梯混戰 v7</title>
-  <meta name="description" content="國中 14+1 與高中 16+1 星界領土大地圖（6,167 全例句詞庫＋255 張插圖），支援跨裝置雙人對戰、35–40 人教室爬梯混戰與同義／易混淆／高中字源辨析實驗室。" />
+  <title>國中＋高中英文單字領土大地圖 × 跨裝置雙龍對戰 × 40人爬梯混戰 v7.1</title>
+  <meta name="description" content="國中 14+1 與高中 16+1 星界領土大地圖（6,167 全例句詞庫＋255 張插圖），支援多角色存檔與跨裝置進度接續、跨裝置雙龍對戰、35–40 人教室爬梯混戰與同義／易混淆／高中字源實驗室。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=7.1" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -20,7 +20,7 @@
           <span class="brand-badge" aria-hidden="true">🗺️</span>
           <span class="brand-text">
             <strong>單字領土大地圖 × 多人對戰</strong>
-            <small>國中 2005 + 高中 4162 詞庫 v7</small>
+            <small>國中 2005 + 高中 4162 詞庫 v7.1</small>
           </span>
         </button>
 
@@ -43,6 +43,9 @@
         </nav>
 
         <div class="topbar-actions">
+          <button class="profile-save-pill" id="btn-open-save-modal" type="button" title="切換角色存檔槽・跨裝置 QR／連結接續進度">
+            👤 <strong id="hdr-profile-name">預設勇者</strong><span class="save-pill-tag">💾接續</span>
+          </button>
           <div class="floor-pill" id="header-floor-pill" title="已佔領領土">
             🏰 <strong id="hdr-floor">1 / 15 領土</strong>
           </div>
@@ -59,7 +62,7 @@
 
     <main class="main-container">
       <!-- ================================================================
-           VIEW 1: SINGLE-PLAYER PIXEL TERRITORY WORLD MAP & BOSS DUEL (v7)
+           VIEW 1: SINGLE-PLAYER PIXEL TERRITORY WORLD MAP & BOSS DUEL (v7.1)
            ================================================================ -->
       <section id="view-ladder" class="view active">
         <!-- Daily Inactivity Decay Banner -->
@@ -152,6 +155,7 @@
               </div>
             </div>
             <div class="csb-tools">
+              <button class="btn btn-soft btn-sm" id="btn-open-save-from-bar" type="button">📲 跨裝置接續進度</button>
               <button class="btn btn-ghost btn-sm" id="btn-toggle-insights" type="button">📊 成就與詳細統計</button>
               <button class="btn btn-ghost btn-sm" id="btn-export-progress" type="button">💾 備份</button>
               <label class="btn btn-ghost btn-sm file-label">
@@ -276,6 +280,7 @@
                     <span class="pill pill-green" id="fc-back-floor">1 鎮</span>
                     <span class="pill pill-theme" id="fc-back-word-mini">apple (n.)</span>
                     <span class="pill pill-muted" id="fc-mastery-pill">學習中</span>
+                    <button class="btn btn-danger-soft btn-xs" id="fc-report-word" type="button" style="margin-left:auto;" title="回報此單字錯誤">🐛 回報錯誤</button>
                   </div>
                   <div class="fc-zh-meaning" id="fc-zh">蘋果</div>
                   <div class="fc-collocation" id="fc-collocation"></div>
@@ -1045,22 +1050,17 @@
       </section>
 
       <!-- ================================================================
-           VIEW 5: VOCABULARY DATABASE MANAGER
+           VIEW 5: OFFICIAL READ-ONLY VOCABULARY DICTIONARY + ERROR REPORT (v7.1)
            ================================================================ -->
       <section id="view-manager" class="view">
         <div class="section-header">
           <div>
-            <h2>個人單字庫管理（國中 2,005 ＋ 高中 4,162＝6,167 全例句）</h2>
-            <p class="section-sub">支援直接新增／編輯單字、例句、主題與圖片，或匯入／匯出 <code>vocab_master.csv</code></p>
+            <h2>官方單字庫字典（國中 2,005 ＋ 高中 4,162＝6,167 全例句）</h2>
+            <p class="section-sub">🔒 本頁為純檢索與發音字典（不開放直接編修或刪除，確保不會影響 GitHub 公開資料庫）；若發現勘誤請點「🐛 回報」通知作者修正！</p>
           </div>
           <div class="section-tools">
-            <button class="btn btn-primary btn-sm" id="mgr-add-btn" type="button">＋ 新增單字</button>
-            <label class="btn btn-soft btn-sm file-label">
-              📥 匯入 CSV
-              <input type="file" id="mgr-import-csv" accept=".csv" hidden />
-            </label>
-            <button class="btn btn-ghost btn-sm" id="mgr-export-csv" type="button">📤 匯出 CSV</button>
-            <button class="btn btn-ghost btn-sm" id="mgr-reset-db" type="button">↺ 還原內建字庫</button>
+            <span class="pill pill-green">🔒 官方唯讀詞庫</span>
+            <button class="btn btn-ghost btn-sm" id="mgr-export-csv" type="button">📤 匯出 CSV 參考</button>
           </div>
         </div>
 
@@ -1092,10 +1092,10 @@
 
         <div class="panel table-panel">
           <div class="table-meta-row">
-            <span id="mgr-count-info" class="muted-text">共 2,205 筆單字</span>
+            <span id="mgr-count-info" class="muted-text">共 6,167 筆單字 · 官方唯讀</span>
             <div class="pager">
               <button class="btn btn-ghost btn-xs" id="mgr-prev-page" type="button">← 上頁</button>
-              <span id="mgr-page-info">1 / 56</span>
+              <span id="mgr-page-info">1 / 155</span>
               <button class="btn btn-ghost btn-xs" id="mgr-next-page" type="button">下頁 →</button>
             </div>
           </div>
@@ -1109,7 +1109,7 @@
                   <th>關卡 / 會考</th>
                   <th>主題</th>
                   <th>例句與搭配詞</th>
-                  <th>操作</th>
+                  <th>發音 / 回報</th>
                 </tr>
               </thead>
               <tbody id="mgr-tbody"></tbody>
@@ -1120,92 +1120,136 @@
     </main>
   </div>
 
-  <!-- Add/Edit Word Modal -->
-  <div id="word-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- Error Report Modal (GitHub Issue + Email Fallback) -->
+  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rep-modal-title">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modal-title">新增單字</h3>
-        <button class="icon-btn" id="modal-close" type="button" aria-label="關閉">✕</button>
+        <h3 id="rep-modal-title">🐛 回報單字錯誤</h3>
+        <button class="icon-btn" id="rep-modal-close" type="button" aria-label="關閉">✕</button>
       </div>
-      <form id="word-form" class="modal-form">
-        <input type="hidden" id="wf-id" />
-        <div class="form-grid-2">
-          <div class="field-group">
-            <label for="wf-word">英文單字 *</label>
-            <input id="wf-word" required placeholder="例如：umbrella" />
-          </div>
-          <div class="field-group">
-            <label for="wf-pos">詞性</label>
-            <input id="wf-pos" placeholder="n. / v. / adj." value="n." />
-          </div>
-        </div>
-        <div class="form-grid-2">
-          <div class="field-group">
-            <label for="wf-zh">中文釋義 *</label>
-            <input id="wf-zh" required placeholder="例如：雨傘" />
-          </div>
-          <div class="field-group">
-            <label for="wf-theme">主題</label>
-            <select id="wf-theme"></select>
-          </div>
-        </div>
-        <div class="form-grid-3">
-          <div class="field-group">
-            <label for="wf-floor">城鎮關卡 (1-20)</label>
-            <input id="wf-floor" type="number" min="1" max="20" value="5" />
-          </div>
-          <div class="field-group">
-            <label for="wf-freq">會考次數</label>
-            <input id="wf-freq" type="number" min="0" value="0" />
-          </div>
-          <div class="field-group">
-            <label for="wf-needs-img">具具體畫面</label>
-            <select id="wf-needs-img">
-              <option value="Y">是（適合配圖）</option>
-              <option value="N">否</option>
-            </select>
-          </div>
+      <div class="modal-form">
+        <div id="rep-word-summary" class="rep-word-summary"></div>
+        <div class="field-group">
+          <label for="rep-type">錯誤類型</label>
+          <select id="rep-type">
+            <option value="中文釋義有誤">中文釋義有誤或不完整</option>
+            <option value="英文拼字或詞性錯誤">英文拼字或詞性錯誤</option>
+            <option value="例句或中文翻譯不自然">例句或中文翻譯不自然</option>
+            <option value="插圖與單字不符">插圖與單字不符</option>
+            <option value="字源／同義／易混淆補充建議">字源／同義／易混淆補充建議</option>
+            <option value="其他問題">其他問題</option>
+          </select>
         </div>
         <div class="field-group">
-          <label for="wf-example-en">英文例句</label>
-          <input id="wf-example-en" placeholder="Take an umbrella with you when it rains." />
+          <label for="rep-detail">錯誤說明與建議修正內容</label>
+          <textarea id="rep-detail" rows="3" placeholder="例如：例句翻譯漏字、建議中文改為…"></textarea>
         </div>
         <div class="field-group">
-          <label for="wf-example-zh">例句中文翻譯</label>
-          <input id="wf-example-zh" placeholder="下雨時記得隨身帶把傘。" />
+          <label for="rep-reporter">回報者暱稱（選填）</label>
+          <input id="rep-reporter" type="text" maxlength="20" placeholder="例如：801-小明 或 老師" />
         </div>
-        <div class="field-group">
-          <label for="wf-collocation">重點搭配詞</label>
-          <input id="wf-collocation" placeholder="take an umbrella (帶傘)" />
+        <p class="muted-text" style="font-size:0.8rem;margin:0;">送出 GitHub Issue 後，GitHub 會自動通知專案管理員審核並統一更新至資料庫（不會直接更動他人頁面）。</p>
+        <div class="modal-actions rep-modal-actions">
+          <button class="btn btn-primary" id="rep-submit-gh" type="button">🐙 開啟 GitHub Issue 送出（推薦）</button>
+          <button class="btn btn-soft btn-sm" id="rep-submit-email" type="button">📧 沒 GitHub 帳號？改用 Email 寄給作者</button>
+          <button class="btn btn-ghost btn-sm" id="rep-cancel" type="button">取消</button>
         </div>
-        <div class="field-group">
-          <label for="wf-image-file">圖片路徑或直接上傳圖片</label>
-          <div class="img-upload-row">
-            <input id="wf-image-file" placeholder="images/umbrella.png 或上傳圖片" />
-            <label class="btn btn-soft btn-sm file-label">
-              🖼️ 選擇圖檔
-              <input type="file" id="wf-image-upload" accept="image/*" hidden />
-            </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-Slot Local Save & Cross-Device Resume Modal -->
+  <div id="save-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div class="modal-card save-modal-card">
+      <div class="modal-head">
+        <h3 id="save-modal-title">💾 個人存檔槽 × 跨裝置／跨瀏覽器接續進度</h3>
+        <button class="icon-btn" id="save-modal-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-form">
+        <div class="save-section">
+          <div class="save-sec-head">
+            <h4>① 本機多角色存檔槽（網頁關閉重開會自動接續目前角色）</h4>
+            <button class="btn btn-soft btn-xs" id="btn-save-add-slot" type="button">＋ 新增角色存檔槽</button>
           </div>
-          <div id="wf-img-preview" class="wf-img-preview hidden"></div>
+          <div id="save-slots-list" class="save-slots-list"></div>
         </div>
-        <div class="modal-actions">
-          <button class="btn btn-ghost" id="wf-cancel" type="button">取消</button>
-          <button class="btn btn-primary" type="submit">💾 儲存單字</button>
+
+        <div class="save-section">
+          <h4>② 換裝置／換瀏覽器帶走目前進度（免登入・純靜態）</h4>
+          <div class="save-transfer-grid">
+            <div class="save-qr-col">
+              <div id="save-qr-wrap" class="qr-box-wrap"></div>
+              <small id="save-qr-note" class="muted-text" style="display:block;margin-top:0.35rem;font-size:0.76rem;text-align:center;">手機掃描即可直接開啟接續！</small>
+            </div>
+            <div class="save-links-col">
+              <div class="field-group">
+                <label for="save-link-input">🔗 專屬續玩連結（傳到 LINE 或加書籤，跨瀏覽器一點即續）</label>
+                <div class="share-link-row">
+                  <input id="save-link-input" type="text" readonly />
+                  <button class="btn btn-primary btn-sm" id="btn-save-copy-link" type="button">📋 複製連結</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="save-code-input">🔑 進度繼承碼（<code>AG7.</code> 開頭精簡代碼）</label>
+                <div class="share-link-row">
+                  <input id="save-code-input" type="text" readonly />
+                  <button class="btn btn-soft btn-sm" id="btn-save-copy-code" type="button">📋 複製繼承碼</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.2rem;">
+                <button class="btn btn-ghost btn-xs" id="btn-save-json-export" type="button">💾 下載完整 JSON 備份檔</button>
+                <label class="btn btn-ghost btn-xs file-label">
+                  📂 匯入 JSON 備份檔
+                  <input type="file" id="input-save-json-import" accept=".json" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
         </div>
-      </form>
+
+        <div class="save-section">
+          <h4>③ 貼上「進度繼承碼」或「專屬續玩連結」接續進度</h4>
+          <div class="share-link-row">
+            <input id="save-import-input" type="text" placeholder="貼上 AG7.xxx 繼承碼或整段 ?save=... 連結" />
+            <button class="btn btn-blue btn-sm" id="btn-save-load-code" type="button">📥 讀取並比對進度</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Conflict / Comparison Modal -->
+  <div id="save-compare-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cmp-modal-title">
+    <div class="modal-card save-modal-card">
+      <div class="modal-head">
+        <h3 id="cmp-modal-title">🔄 偵測到繼承進度・請確認套用方式</h3>
+        <button class="icon-btn" id="cmp-modal-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-form">
+        <p class="muted-text" style="margin:0;font-size:0.86rem;">請核對以下兩邊的進度摘要，你可以選擇「覆蓋目前角色」或「另存成新角色槽」讓兩邊進度都完整保留！</p>
+        <div class="save-compare-grid">
+          <div id="cmp-incoming-card" class="cmp-card incoming"></div>
+          <div id="cmp-local-card" class="cmp-card local"></div>
+        </div>
+        <div class="modal-actions rep-modal-actions">
+          <button class="btn btn-primary" id="btn-cmp-overwrite" type="button">🔄 覆蓋目前存檔並接續</button>
+          <button class="btn btn-blue" id="btn-cmp-new-slot" type="button">➕ 另存成新角色槽（兩邊都保留）</button>
+          <button class="btn btn-ghost btn-sm" id="btn-cmp-cancel" type="button">取消</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script async src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="data/vocab_data.js?v=7"></script>
-  <script src="data/knowledge_data.js?v=7"></script>
-  <script src="pixel_map.js?v=7"></script>
-  <script src="pixel_boss.js?v=7"></script>
-  <script src="pixel_dragons.js?v=7"></script>
-  <script src="app.js?v=7"></script>
-  <script src="vocab_lab.js?v=7"></script>
-  <script src="net_multiplayer.js?v=7"></script>
-  <script src="royale_ladder.js?v=7"></script>
+  <script src="data/vocab_data.js?v=7.1"></script>
+  <script src="data/knowledge_data.js?v=7.1"></script>
+  <script src="pixel_map.js?v=7.1"></script>
+  <script src="pixel_boss.js?v=7.1"></script>
+  <script src="pixel_dragons.js?v=7.1"></script>
+  <script src="app.js?v=7.1"></script>
+  <script src="vocab_lab.js?v=7.1"></script>
+  <script src="net_multiplayer.js?v=7.1"></script>
+  <script src="royale_ladder.js?v=7.1"></script>
+  <script src="save_sync.js?v=7.1"></script>
 </body>
 </html>

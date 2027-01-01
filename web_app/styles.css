@@ -2308,3 +2308,160 @@ body {
   .mode-switch-btn { flex: 1 1 100%; font-size: 0.84rem; padding: 0.52rem 0.7rem; }
   .room-code-badge { font-size: 1.2rem; }
 }
+
+/* ==========================================================================
+   v7.1 STYLES: Profile Save Pill, Multi-Slot & Cross-Device Save Modals,
+                Conflict Comparison Cards & Error Report Modal
+   ========================================================================== */
+.profile-save-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1.5px solid #93C5FD;
+  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  color: #1E3A8A;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.profile-save-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+}
+.save-pill-tag {
+  font-size: 0.68rem;
+  background: #2563EB;
+  color: #FFFFFF;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.save-modal-card { max-width: 720px; width: 100%; }
+.save-section {
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 0.8rem 0.9rem;
+}
+.save-section h4 { margin: 0 0 0.55rem; font-size: 0.92rem; color: #0F172A; }
+.save-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+.save-sec-head h4 { margin: 0; }
+
+.save-slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 190px;
+  overflow-y: auto;
+}
+.save-slot-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 0.75rem;
+  border-radius: 11px;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+}
+.save-slot-card.is-active {
+  border-color: #2563EB;
+  background: #EFF6FF;
+}
+.save-slot-title { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.save-slot-meta { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.15rem; }
+.save-slot-btns { display: flex; align-items: center; gap: 0.35rem; }
+
+.save-transfer-grid {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.save-qr-col { width: 184px; flex-shrink: 0; margin: 0 auto; }
+.save-links-col {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.save-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.cmp-card {
+  border-radius: 14px;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid #E2E8F0;
+  background: #F8FAFC;
+}
+.cmp-card.incoming { border-color: #3B82F6; background: #EFF6FF; }
+.cmp-card.local { border-color: #94A3B8; background: #F8FAFC; }
+.cmp-card h4 { margin: 0 0 0.35rem; font-size: 0.9rem; }
+.cmp-name { font-weight: 900; font-size: 1rem; margin-bottom: 0.55rem; color: #0F172A; }
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.cmp-grid > div {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 0.32rem 0.48rem;
+}
+.cmp-grid span { display: block; font-size: 0.7rem; color: var(--ink-muted); }
+.cmp-grid strong { font-size: 0.84rem; color: #0F172A; }
+
+/* Error Report Modal */
+.rep-word-summary {
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+}
+.rep-ws-top { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; font-size: 1rem; }
+.rep-ws-meta { font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.25rem; }
+.rep-ws-ex {
+  font-size: 0.82rem;
+  color: #334155;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed #CBD5E1;
+}
+.modal-form textarea {
+  width: 100%;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  resize: vertical;
+}
+.rep-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 680px) {
+  .save-compare-grid { grid-template-columns: 1fr; }
+  .save-pill-tag { display: none; }
+  .profile-save-pill { padding: 0.24rem 0.5rem; font-size: 0.74rem; }
+}
