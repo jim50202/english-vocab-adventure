@@ -113,7 +113,7 @@
       ctx.fillStyle = "#FEF3C7";
       ctx.font = "bold 11px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(`👑 登頂目標 ${this.goalScore} 分`, W / 2, topY - 10);
+      ctx.fillText(`目標 ${this.goalScore} 分`, W / 2, topY - 10);
 
       // Draw 6 vertical pixel ladders (lanes)
       const laneCount = 6;
@@ -221,7 +221,7 @@
           ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
           ctx.font = "bold 13px sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(fx.label || "☄️ 全場衝擊波命中前三強！", W / 2, topY + 38 - fx.life * 0.3);
+          ctx.fillText(fx.label || "衝擊波命中前三", W / 2, topY + 38 - fx.life * 0.3);
         } else {
           const pt = coordsByRank.get(fx.targetRankIdx) || { x: W / 2, y: topY + 60 };
           if (fx.kind === "lightning") {
@@ -236,7 +236,7 @@
             ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
             ctx.font = "bold 11px sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(fx.label || "⚡ -28", pt.x, pt.y - 22 - fx.life * 0.4);
+            ctx.fillText(fx.label || "雷擊 -28", pt.x, pt.y - 22 - fx.life * 0.4);
           } else if (fx.kind === "shield") {
             ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
             ctx.lineWidth = 3;
@@ -244,7 +244,7 @@
             ctx.fillStyle = `rgba(186, 230, 253, ${alpha})`;
             ctx.font = "bold 11px sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(fx.label || "🛡️ 護盾展開", pt.x, pt.y - 22 - fx.life * 0.3);
+            ctx.fillText(fx.label || "護盾展開", pt.x, pt.y - 22 - fx.life * 0.3);
           }
         }
         if (fx.life >= fx.maxLife) this.fxList.splice(i, 1);
@@ -321,19 +321,19 @@
     const sel = document.getElementById("r-scope");
     if (!sel || sel.options.length > 0) return;
     const opts = [
-      `<option value="jh_all">📘 國中全範圍（2,005 字）</option>`,
-      `<option value="hs_all">🌌 高中全範圍（4,162 字）</option>`,
-      `<option value="all_mix">🔥 國高中全混大亂鬥（6,167 字）</option>`,
-      `<optgroup label="🎚️ 高中分級">`,
-      `<option value="hs_lv:1-3">🟢 高中 Lv1–Lv3 基礎</option>`,
-      `<option value="hs_lv:4">⚡ 高中 Level 4 核心</option>`,
-      `<option value="hs_lv:5-6">🔥 高中 Lv5–Lv6 進階</option>`,
+      `<option value="jh_all">國中全範圍（2,005 字）</option>`,
+      `<option value="hs_all">高中全範圍（4,162 字）</option>`,
+      `<option value="all_mix">國高中混合（6,167 字）</option>`,
+      `<optgroup label="高中分級">`,
+      `<option value="hs_lv:1-3">高中 Lv1–Lv3 基礎</option>`,
+      `<option value="hs_lv:4">高中 Level 4 核心</option>`,
+      `<option value="hs_lv:5-6">高中 Lv5–Lv6 進階</option>`,
       `</optgroup>`,
-      `<optgroup label="🏘️ 國中 14 主題">`,
-      ...E().THEMES.map((t) => `<option value="jh_th:${t.name}">${t.icon} 國中・${t.name}</option>`),
+      `<optgroup label="國中 14 主題">`,
+      ...E().THEMES.map((t) => `<option value="jh_th:${t.name}">國中・${t.name}</option>`),
       `</optgroup>`,
-      `<optgroup label="🏰 高中 16 主題">`,
-      ...E().HS_THEMES.map((t) => `<option value="hs_th:${t.name}">${t.icon} 高中・${t.townName}（${t.name}）</option>`),
+      `<optgroup label="高中 16 主題">`,
+      ...E().HS_THEMES.map((t) => `<option value="hs_th:${t.name}">高中・${t.townName}（${t.name}）</option>`),
       `</optgroup>`,
     ];
     sel.innerHTML = opts.join("");
@@ -342,25 +342,25 @@
   function getRoyalePool(scopeVal) {
     const vocabDB = E().getVocabDB();
     const hsDB = E().getHsExtraDB();
-    if (scopeVal === "hs_all") return { pool: hsDB, dPool: hsDB, label: "🌌 高中全範圍" };
-    if (scopeVal === "all_mix") { const mix = [...vocabDB, ...hsDB]; return { pool: mix, dPool: mix, label: "🔥 國高中全混" }; }
+    if (scopeVal === "hs_all") return { pool: hsDB, dPool: hsDB, label: "高中全範圍" };
+    if (scopeVal === "all_mix") { const mix = [...vocabDB, ...hsDB]; return { pool: mix, dPool: mix, label: "國高中混合" }; }
     if (scopeVal.startsWith("hs_lv:")) {
       const lv = scopeVal.slice(6);
       let p = hsDB;
       if (lv === "1-3") p = hsDB.filter((w) => w.hs_level >= 1 && w.hs_level <= 3);
       else if (lv === "4") p = hsDB.filter((w) => Number(w.hs_level) === 4);
       else if (lv === "5-6") p = hsDB.filter((w) => w.hs_level >= 5 && w.hs_level <= 6);
-      return { pool: p.length >= 8 ? p : hsDB, dPool: hsDB, label: `🎚️ 高中 Lv${lv}` };
+      return { pool: p.length >= 8 ? p : hsDB, dPool: hsDB, label: `高中 Lv${lv}` };
     }
     if (scopeVal.startsWith("jh_th:")) {
       const th = scopeVal.slice(6);
-      return { pool: vocabDB.filter((w) => w.theme === th), dPool: vocabDB, label: `📘 國中・${th}` };
+      return { pool: vocabDB.filter((w) => w.theme === th), dPool: vocabDB, label: `國中・${th}` };
     }
     if (scopeVal.startsWith("hs_th:")) {
       const th = scopeVal.slice(6);
-      return { pool: hsDB.filter((w) => w.theme === th), dPool: hsDB, label: `🌌 高中・${th}` };
+      return { pool: hsDB.filter((w) => w.theme === th), dPool: hsDB, label: `高中・${th}` };
     }
-    return { pool: vocabDB, dPool: vocabDB, label: "📘 國中全範圍" };
+    return { pool: vocabDB, dPool: vocabDB, label: "國中全範圍" };
   }
 
   function renderLobbyRoster() {
@@ -369,7 +369,7 @@
     if (cntEl) cntEl.textContent = `${lobbyPlayers.length} / ${MAX_PLAYERS} 人`;
     if (listEl) {
       listEl.innerHTML = lobbyPlayers.map((p, idx) =>
-        `<span class="roster-chip ${p.isBot ? "is-bot" : "is-human"}" style="border-color:${p.color}">${p.isBot ? "🤖" : "🧑"} ${idx + 1}. ${E().escapeHtml(p.name)}</span>`
+        `<span class="roster-chip ${p.isBot ? "is-bot" : "is-human"}" style="border-color:${p.color}">${idx + 1}. ${E().escapeHtml(p.name)}${p.isBot ? " (AI)" : ""}</span>`
       ).join("");
     }
     const startBtn = document.getElementById("btn-royale-start");
@@ -377,7 +377,7 @@
   }
 
   function addHostPlayerIfNeeded() {
-    const nick = document.getElementById("r-host-nick")?.value.trim() || "帶頭衝鋒者";
+    const nick = document.getElementById("r-host-nick")?.value.trim() || "房主";
     spectatorMode = document.getElementById("r-host-role")?.value === "spectator";
     lobbyPlayers = lobbyPlayers.filter((p) => p.id !== "host");
     if (!spectatorMode) {
@@ -398,16 +398,16 @@
     document.getElementById("royale-qr-wrap").innerHTML = N().QRGen.toSvg(joinUrl, 162);
     document.getElementById("royale-share-link").value = joinUrl;
     document.getElementById("royale-host-lobby").classList.remove("hidden");
-    setRoyaleStatus("⏳ 正在建立 40 人連線大廳…", "warn");
+    setRoyaleStatus("正在建立 40 人大廳…", "warn");
 
     const res = N().createPeer(N().ROOM_PREFIX_40P + roomCode);
     if (res.error) {
-      setRoyaleStatus(`⚠️ ${res.error}（可直接按下方「補滿 40 人 AI」立即單機開打！）`, "warn");
+      setRoyaleStatus(`${res.error}（可直接補滿 AI 開始）`, "warn");
       return;
     }
     peer40 = res.peer;
     peer40.on("open", () => {
-      setRoyaleStatus(`✅ 大廳 ${roomCode} 已開啟！最多支援 ${MAX_PLAYERS} 名學生掃 QR 加入，也可補滿 AI 機器人！`, "ok");
+      setRoyaleStatus(`大廳 ${roomCode} 已開啟，最多 ${MAX_PLAYERS} 人掃 QR 加入或補滿 AI`, "ok");
     });
     peer40.on("connection", (conn) => {
       conn.on("data", (msg) => handleHostRoyaleMsg(conn, msg));
@@ -421,7 +421,7 @@
       });
     });
     peer40.on("error", (err) => {
-      setRoyaleStatus(`⚠️ 訊號連線提示：${err.type || err.message}（可改按下方「補滿 40 人 AI」直接體驗！）`, "warn");
+      setRoyaleStatus(`連線失敗：${err.type || err.message}（可改按補滿 AI 直接體驗）`, "warn");
     });
   }
 
@@ -445,7 +445,7 @@
     }
     renderLobbyRoster();
     broadcastLobbyRoster();
-    E().showToast(`🤖 已補滿至 ${lobbyPlayers.length} 位參賽者！隨時可以開戰！`, "success");
+    E().showToast(`已補滿至 ${lobbyPlayers.length} 位參賽者`, "success");
   }
 
   function broadcastLobbyRoster() {
@@ -456,18 +456,18 @@
   function guestJoinRoyaleRoom(codeOverride = "") {
     cleanupRoyaleNetwork();
     const code = (codeOverride || document.getElementById("r-join-code")?.value || "").trim().toUpperCase();
-    if (code.length < 4) { E().showToast("請輸入 6 碼房間代碼"); return; }
-    const nick = document.getElementById("r-guest-nick")?.value.trim() || "熱血爬梯手";
+    if (code.length < 4) { E().showToast("請輸入 6 碼房號"); return; }
+    const nick = document.getElementById("r-guest-nick")?.value.trim() || "挑戰者";
     role = "guest";
     spectatorMode = false;
     roomCode = code;
 
     document.getElementById("royale-guest-wait").classList.remove("hidden");
-    document.getElementById("royale-guest-wait-text").textContent = `⏳ 正在連線至混戰大廳 ${code}…`;
+    document.getElementById("royale-guest-wait-text").textContent = `正在連線至大廳 ${code}…`;
 
     const res = N().createPeer();
     if (res.error) {
-      document.getElementById("royale-guest-wait-text").textContent = `⚠️ ${res.error}`;
+      document.getElementById("royale-guest-wait-text").textContent = res.error;
       return;
     }
     peer40 = res.peer;
@@ -476,15 +476,15 @@
       guestConn = peer40.connect(N().ROOM_PREFIX_40P + code, { reliable: true });
       guestConn.on("open", () => {
         guestConn.send({ type: "join", id: myId, name: nick });
-        document.getElementById("royale-guest-wait-text").textContent = `✅ 已加入混戰大廳 ${code}（暱稱：${nick}）！等待老師／房主按下開始…`;
+        document.getElementById("royale-guest-wait-text").textContent = `已加入大廳 ${code}（${nick}），等待開始…`;
       });
       guestConn.on("data", (msg) => handleGuestRoyaleMsg(msg));
       guestConn.on("close", () => {
-        if (matchState && !matchState.finished) E().showToast("⚠️ 與房主連線中斷");
+        if (matchState && !matchState.finished) E().showToast("與房主連線中斷");
       });
     });
     peer40.on("error", (err) => {
-      document.getElementById("royale-guest-wait-text").textContent = `❌ 找不到大廳 ${code}（${err.type || err.message}）`;
+      document.getElementById("royale-guest-wait-text").textContent = `找不到大廳 ${code}（${err.type || err.message}）`;
     });
   }
 
@@ -496,7 +496,7 @@
         return;
       }
       hostConns.set(conn.peer, conn);
-      const nick = String(msg.name || "學生騎士").slice(0, 14);
+      const nick = String(msg.name || "學生").slice(0, 14);
       const exists = lobbyPlayers.some((p) => p.id === conn.peer);
       if (!exists) {
         lobbyPlayers.push({
@@ -528,10 +528,10 @@
   function handleGuestRoyaleMsg(msg) {
     if (!msg || typeof msg !== "object") return;
     if (msg.type === "room_full") {
-      document.getElementById("royale-guest-wait-text").textContent = "❌ 房間已滿（上限 40 人）";
+      document.getElementById("royale-guest-wait-text").textContent = "房間已滿（上限 40 人）";
     } else if (msg.type === "lobby_update") {
       document.getElementById("royale-guest-wait-text").textContent =
-        `✅ 已在大廳 ${roomCode} 就位！目前已集結 ${msg.players.length} / ${MAX_PLAYERS} 人，等待開戰…`;
+        `已加入大廳 ${roomCode}（${msg.players.length} / ${MAX_PLAYERS} 人），等待開戰…`;
     } else if (msg.type === "royale_start") {
       startGuestMatch(msg.config, msg.players);
     } else if (msg.type === "royale_sync") {
@@ -556,16 +556,16 @@
   function getAdaptiveZone(rankIdx, total, elapsedSec, spread) {
     // Opening phase (first 25s or close scores): balanced random mix
     if (elapsedSec < 25 || spread < 25 || total < 3) {
-      return { id: "open", label: "⚖️ 開局隨機混戰區", clozeW: 0.40, ctxW: 0.20, easyW: 0.40 };
+      return { id: "open", label: "開局隨機區", clozeW: 0.40, ctxW: 0.20, easyW: 0.40 };
     }
     const pct = (rankIdx + 1) / total;
     if (pct <= 0.30) {
-      return { id: "top", label: "👑 上位高難挑戰區（75% 克漏高分）", clozeW: 0.75, ctxW: 0.15, easyW: 0.10 };
+      return { id: "top", label: "上位高難區", clozeW: 0.75, ctxW: 0.15, easyW: 0.10 };
     }
     if (pct <= 0.70) {
-      return { id: "mid", label: "⚔️ 中段均衡爬梯區", clozeW: 0.45, ctxW: 0.20, easyW: 0.35 };
+      return { id: "mid", label: "中段均衡區", clozeW: 0.45, ctxW: 0.20, easyW: 0.35 };
     }
-    return { id: "bot", label: "🚀 下位追趕衝刺區（70% 基礎速衝能量）", clozeW: 0.15, ctxW: 0.15, easyW: 0.70 };
+    return { id: "bot", label: "下位追趕區", clozeW: 0.15, ctxW: 0.15, easyW: 0.70 };
   }
 
   function buildAdaptiveRoyaleQuestion(pool, dPool, zone, lastWordId) {
@@ -650,11 +650,11 @@
       currentQ: null,
       qStartTs: performance.now(),
       personalWrong: [],
-      ticker: [`🚀 爬梯混戰開跑！共 ${players.length} 位騎士爭奪登頂王座！`],
+      ticker: [`混戰開始，共 ${players.length} 人參賽`],
       pendingFx: [],
     };
 
-    document.getElementById("r-mode-pill").textContent = `${cfg.scopeLabel} · ${players.length} 人混戰`;
+    document.getElementById("r-mode-pill").textContent = `${cfg.scopeLabel} · ${players.length} 人`;
     document.getElementById("royale-play-grid")?.classList.toggle("spectator-mode", spectatorMode);
     document.getElementById("royale-player-panel")?.classList.toggle("hidden", spectatorMode);
     document.getElementById("royale-spectator-banner")?.classList.toggle("hidden", !spectatorMode);
@@ -698,7 +698,7 @@
         }
       }, 350);
 
-      // Realistic AI Bots climbing & using ⚡/🛡️/☄️ skills!
+      // Realistic AI Bots climbing & using skills
       botTimerId = setInterval(() => {
         if (!matchState || matchState.finished) return;
         const bots = matchState.sorted.filter((p) => p.isBot);
@@ -770,8 +770,8 @@
       if (actor.energy < 100) return;
       actor.energy -= 100;
       actor.shields = Math.min(2, (actor.shields || 0) + 1);
-      pushTicker(`🛡️ ${actor.name}（#${myRank + 1}）展開防禦護盾（現有 ${actor.shields} 層）！`);
-      recordFx("shield", myRank, `🛡️ ${actor.name}`);
+      pushTicker(`護盾｜${actor.name}（#${myRank + 1}）展開護盾（${actor.shields} 層）`);
+      recordFx("shield", myRank, `護盾 ${actor.name}`);
       if (actorId === localId) E().SFX.block();
     } else if (skill === "lightning") {
       if (actor.energy < 100) return;
@@ -779,8 +779,8 @@
         // Already #1 -> convert to shield automatically so energy isn't wasted!
         actor.energy -= 100;
         actor.shields = Math.min(2, (actor.shields || 0) + 1);
-        pushTicker(`🛡️ 榜首 ${actor.name} 展開王者防禦護盾！`);
-        recordFx("shield", 0, "🛡️ 王者護盾");
+        pushTicker(`護盾｜第 1 名 ${actor.name} 展開護盾`);
+        recordFx("shield", 0, "護盾");
         if (actorId === localId) E().SFX.block();
       } else {
         actor.energy -= 100;
@@ -791,14 +791,14 @@
           if (target.shields > 0) {
             target.shields -= 1;
             target.shieldsBlocked = (target.shieldsBlocked || 0) + 1;
-            pushTicker(`🛡️ ${target.name} 的防禦護盾彈開了 ${actor.name} 的⚡雷擊！`);
-            recordFx("shield", targetIdx, "🛡️ 格擋成功！");
+            pushTicker(`格擋｜${target.name} 擋下 ${actor.name} 的雷擊`);
+            recordFx("shield", targetIdx, "格擋");
             if (actorId === localId || target.id === localId) E().SFX.block();
           } else {
             target.score = Math.max(0, target.score - 28);
             actor.attacksLanded = (actor.attacksLanded || 0) + 1;
-            pushTicker(`⚡ ${actor.name} 雷擊上位者 ${target.name}（#${targetIdx + 1}）-28 分！`);
-            recordFx("lightning", targetIdx, `⚡ -28`);
+            pushTicker(`雷擊｜${actor.name} 擊中 ${target.name}（#${targetIdx + 1}）-28 分`);
+            recordFx("lightning", targetIdx, "雷擊 -28");
             if (actorId === localId) E().SFX.fire();
             else if (target.id === localId) E().SFX.bossHit();
           }
@@ -812,9 +812,9 @@
         v.score = Math.max(0, v.score - 32);
         actor.attacksLanded = (actor.attacksLanded || 0) + 1;
       });
-      const names = victims.map((v) => v.name).join("、") || "領先群";
-      pushTicker(`☄️ ${actor.name} 釋放 200% 全場衝擊波！無視護盾重創前三強（${names}）-32 分！`);
-      recordFx("shockwave", 0, `☄️ ${actor.name} 衝擊波！`);
+      const names = victims.map((v) => v.name).join("、") || "前三名";
+      pushTicker(`衝擊波｜${actor.name} 命中前三（${names}）-32 分`);
+      recordFx("shockwave", 0, `${actor.name} 衝擊波`);
       if (actorId === localId) E().SFX.ult();
     }
 
@@ -895,7 +895,7 @@
         me.energy = Math.min(200, me.energy + 25);
       }
       statusEl.className = "bp-status";
-      statusEl.textContent = `✅ +${scoreDelta} 分（${elapsed.toFixed(1)}s 速答）· 能量 +25%！`;
+      statusEl.textContent = `答對 +${scoreDelta} 分（${elapsed.toFixed(1)}s）· 能量 +25%`;
     } else {
       E().SFX.wrong();
       scoreDelta = -8;
@@ -909,7 +909,7 @@
       E().recordMistake(q.target.id, "40人混戰");
       E().saveProgress();
       statusEl.className = "bp-status cooldown";
-      statusEl.textContent = `❌ 答錯 -8 分（正解：${q.target.word} ${q.target.zh}）· 已收錄錯題黑堡`;
+      statusEl.textContent = `答錯 -8 分（正解：${q.target.word} ${q.target.zh}）`;
     }
 
     if (m.isHostAuthority) {
@@ -950,8 +950,8 @@
     const mm = String(Math.floor(m.timeLeft / 60)).padStart(2, "0");
     const ss = String(m.timeLeft % 60).padStart(2, "0");
     document.getElementById("r-clock-pill").textContent = m.cfg.isRace
-      ? `🏁 登頂目標 ${m.cfg.goalScore} 分 · 剩 ${mm}:${ss}`
-      : `⏱️ 剩餘 ${mm}:${ss}`;
+      ? `目標 ${m.cfg.goalScore} 分 · 剩 ${mm}:${ss}`
+      : `剩餘 ${mm}:${ss}`;
 
     const cvs = ensureLadderCanvas();
     if (cvs) cvs.setState(m.sorted, spectatorMode ? null : localId, m.cfg.goalScore);
@@ -962,15 +962,14 @@
       tickEl.innerHTML = m.ticker.slice(0, 4).map((t) => `<div class="ticker-line">${E().escapeHtml(t)}</div>`).join("");
     }
 
-    // Ranked Leaderboard Table (Shows full 40 in spectator mode, top 15 + self in player mode)
+    // Ranked Leaderboard Table (Shows full 40 in spectator mode, top 12 in player mode)
     const lbEl = document.getElementById("r-leaderboard-list");
     if (lbEl) {
       const limit = spectatorMode ? 40 : 12;
       const rows = m.sorted.slice(0, limit).map((p, idx) => {
         const isMe = !spectatorMode && p.id === localId;
-        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
-        const sh = p.shields > 0 ? ` <span class="sh-tag">🛡️×${p.shields}</span>` : "";
-        return `<div class="r-lb-row ${isMe ? "is-me" : ""}"><span class="r-lb-rank">${medal}</span><span class="r-lb-name">${p.isBot ? "🤖" : "🧑"} ${E().escapeHtml(p.name)}${sh}</span><span class="r-lb-score">${p.score} 分</span></div>`;
+        const sh = p.shields > 0 ? ` <span class="sh-tag">盾×${p.shields}</span>` : "";
+        return `<div class="r-lb-row ${isMe ? "is-me" : ""}"><span class="r-lb-rank">#${idx + 1}</span><span class="r-lb-name">${E().escapeHtml(p.name)}${p.isBot ? " (AI)" : ""}${sh}</span><span class="r-lb-score">${p.score} 分</span></div>`;
       }).join("");
       lbEl.innerHTML = rows;
     }
@@ -982,7 +981,7 @@
       if (me) {
         document.getElementById("r-my-rank").textContent = `#${myRank || "-"} / ${m.sorted.length}`;
         document.getElementById("r-my-score").textContent = `${me.score} 分`;
-        document.getElementById("r-my-shields").textContent = `🛡️ ×${me.shields || 0}`;
+        document.getElementById("r-my-shields").textContent = `護盾 ×${me.shields || 0}`;
         document.getElementById("r-energy-txt").textContent = `${me.energy}% / 200%`;
         const eFill = document.getElementById("r-energy-fill");
         eFill.style.width = `${(me.energy / 200) * 100}%`;
@@ -1008,20 +1007,20 @@
       E().checkAutoBadges();
       E().saveProgress();
       document.getElementById("rr-subtitle").textContent =
-        myIdx >= 0 ? `你在 ${board.length} 人大混戰中勇奪第 ${myIdx + 1} 名（${board[myIdx].score} 分）· 獲得 +${xpGain} XP！` : `本場 ${board.length} 人爬梯混戰圓滿結束！`;
+        myIdx >= 0 ? `第 ${myIdx + 1} / ${board.length} 名（${board[myIdx].score} 分）· +${xpGain} XP` : `${board.length} 人混戰結束`;
     } else {
-      document.getElementById("rr-subtitle").textContent = `🖥️ 老師大螢幕觀戰結算｜共 ${board.length} 位學生完成爬梯混戰！`;
+      document.getElementById("rr-subtitle").textContent = `觀戰結算 · 共 ${board.length} 人完成`;
     }
 
     const podEl = document.getElementById("rr-podium");
     if (podEl) {
-      const medals = ["🥇 冠軍", "🥈 亞軍", "🥉 季軍"];
+      const medals = ["第 1 名", "第 2 名", "第 3 名"];
       podEl.innerHTML = podium.map((p, i) => `
         <div class="podium-card rank-${i + 1}">
           <div class="podium-medal">${medals[i]}</div>
           <strong>${E().escapeHtml(p.name)}</strong>
           <div class="podium-score">${p.score} 分</div>
-          <small>答對 ${p.correct} 題 · ⚡命中 ${p.attacksLanded || 0} · 🛡️格擋 ${p.shieldsBlocked || 0}</small>
+          <small>答對 ${p.correct} 題 · 攻擊 ${p.attacksLanded || 0} · 格擋 ${p.shieldsBlocked || 0}</small>
         </div>`).join("");
     }
 
@@ -1029,7 +1028,7 @@
     if (fullEl) {
       fullEl.innerHTML = board.map((p, i) => {
         const isMe = !spectatorMode && p.id === localId;
-        return `<div class="r-lb-row ${isMe ? "is-me" : ""}"><span class="r-lb-rank">#${i + 1}</span><span class="r-lb-name">${p.isBot ? "🤖" : "🧑"} ${E().escapeHtml(p.name)}</span><span class="r-lb-meta">對 ${p.correct} / 錯 ${p.wrong} · ⚡${p.attacksLanded || 0} · 🛡️${p.shieldsBlocked || 0}</span><span class="r-lb-score">${p.score} 分</span></div>`;
+        return `<div class="r-lb-row ${isMe ? "is-me" : ""}"><span class="r-lb-rank">#${i + 1}</span><span class="r-lb-name">${E().escapeHtml(p.name)}${p.isBot ? " (AI)" : ""}</span><span class="r-lb-meta">對 ${p.correct} / 錯 ${p.wrong} · 攻 ${p.attacksLanded || 0} · 擋 ${p.shieldsBlocked || 0}</span><span class="r-lb-score">${p.score} 分</span></div>`;
       }).join("");
     }
 
@@ -1066,8 +1065,8 @@
     document.getElementById("btn-royale-copy-link")?.addEventListener("click", () => {
       const inp = document.getElementById("royale-share-link");
       if (!inp || !inp.value) return;
-      navigator.clipboard?.writeText(inp.value).then(() => E().showToast("📋 已複製 40 人混戰邀請連結！", "success")).catch(() => {
-        inp.select(); document.execCommand("copy"); E().showToast("📋 已複製邀請連結！", "success");
+      navigator.clipboard?.writeText(inp.value).then(() => E().showToast("已複製混戰連結", "success")).catch(() => {
+        inp.select(); document.execCommand("copy"); E().showToast("已複製連結", "success");
       });
     });
 

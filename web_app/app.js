@@ -83,11 +83,11 @@
   const HS_THEMES = MAP_TOWNS_HS.filter((t) => !t.isWrongCitadel).map((t) => ({ name: t.theme, icon: t.icon, townName: t.name }));
 
   const BOSS_TIERS = [
-    { tier: 1, name: "暗影魔將",       bossHp: 480, atkSec: 11.5, bossDmg: 65, guardRate: 0,    desc: "初階紅方先鋒（無格擋）" },
-    { tier: 2, name: "黑炎騎士",       bossHp: 600, atkSec: 10.5, bossDmg: 75, guardRate: 0,    desc: "進階紅方騎士（攻擊加速）" },
-    { tier: 3, name: "熔岩魔王",       bossHp: 740, atkSec: 9.6,  bossDmg: 85, guardRate: 0.28, desc: "🛡️ 拉鋸格擋覺醒（殘血開啟六角魔盾）" },
-    { tier: 4, name: "蒼穹魔龍",       bossHp: 880, atkSec: 8.8,  bossDmg: 95, guardRate: 0.34, desc: "🛡️ 霸主魔龍（高頻攻擊＋34%格擋）" },
-    { tier: 5, name: "星界詞王終極體", bossHp: 960, atkSec: 8.4,  bossDmg: 105, guardRate: 0.36, desc: "🌌 高中純英秘境終極魔王（36%格擋）" },
+    { tier: 1, name: "暗影魔將",       bossHp: 480, atkSec: 11.5, bossDmg: 65, guardRate: 0,    desc: "初階先鋒（無格擋）" },
+    { tier: 2, name: "黑炎騎士",       bossHp: 600, atkSec: 10.5, bossDmg: 75, guardRate: 0,    desc: "進階騎士（攻速提升）" },
+    { tier: 3, name: "熔岩魔王",       bossHp: 740, atkSec: 9.6,  bossDmg: 85, guardRate: 0.28, desc: "拉鋸格擋（殘血開啟魔盾）" },
+    { tier: 4, name: "蒼穹魔龍",       bossHp: 880, atkSec: 8.8,  bossDmg: 95, guardRate: 0.34, desc: "高頻攻擊・34% 格擋" },
+    { tier: 5, name: "星界詞王終極體", bossHp: 960, atkSec: 8.4,  bossDmg: 105, guardRate: 0.36, desc: "高中純英魔王・36% 格擋" },
   ];
 
   function getDynamicBossSpec(conqueredCount, isHS, hsConqueredCount = 0) {
@@ -135,30 +135,30 @@
   }
 
   const RANKS = [
-    { lvl: 1, name: "見習領主", avatar: "🛡️" },
-    { lvl: 2, name: "邊境騎兵", avatar: "📘" },
-    { lvl: 4, name: "會考先鋒", avatar: "🧭" },
-    { lvl: 6, name: "破邪將軍", avatar: "🦊" },
-    { lvl: 9, name: "屠龍統帥", avatar: "🦉" },
-    { lvl: 12, name: "大陸霸主", avatar: "👑" },
-    { lvl: 16, name: "星界詞王", avatar: "🐉" },
+    { lvl: 1, name: "見習領主", avatar: "見" },
+    { lvl: 2, name: "邊境騎兵", avatar: "騎" },
+    { lvl: 4, name: "會考先鋒", avatar: "鋒" },
+    { lvl: 6, name: "破邪將軍", avatar: "將" },
+    { lvl: 9, name: "屠龍統帥", avatar: "帥" },
+    { lvl: 12, name: "大陸霸主", avatar: "霸" },
+    { lvl: 16, name: "星界詞王", avatar: "王" },
   ];
 
   const BADGES = [
-    { id: "first_town", ico: "🏰", name: "首座領土插旗", desc: "擊敗魔王並將第 1 座城鎮翻藍" },
-    { id: "half_continent", ico: "🗺️", name: "半壁江山", desc: "成功佔領 7 座國中主題城鎮" },
-    { id: "all_jh_towns", ico: "👑", name: "大陸統一霸主", desc: "將全部 14 座國中主題城鎮翻成我方色" },
-    { id: "citadel_pure", ico: "✨", name: "國中黑堡淨化", desc: "清空國中錯題黑堡並轉化為我方藍堡" },
-    { id: "hs_first", ico: "🌌", name: "星界領土先鋒", desc: "成功佔領任一座高中星界城鎮" },
-    { id: "hs_master", ico: "🌠", name: "星界詞王霸主", desc: "全數佔領 16 座星界高中主題城鎮" },
-    { id: "hs_citadel_pure", ico: "🔮", name: "星界黑堡淨化", desc: "清空高中星界錯題黑堡並轉化為我方藍堡" },
-    { id: "shield_breaker", ico: "☄️", name: "破盾聖劍", desc: "在單人魔王戰施放 200% 必中大招" },
-    { id: "combo_10", ico: "💥", name: "十連擊無雙", desc: "單戰達成 10 連擊不中斷" },
-    { id: "wrong_killer", ico: "🎯", name: "錯題終結者", desc: "讓 1 個錯題連對 3 次自動移出" },
-    { id: "wrong_killer_5", ico: "🛡️", name: "弱點淨化師", desc: "累計讓 5 個錯題畢業" },
-    { id: "streak_3", ico: "📅", name: "領土保衛官", desc: "連續 3 天出征保級不失土" },
-    { id: "battle_first", ico: "🔥", name: "雙龍競技者", desc: "完成 1 場雙人像素雙龍對戰" },
-    { id: "ult_blast", ico: "⚡", name: "超級烈焰", desc: "在雙人對戰施放 200% 必中大招" },
+    { id: "first_town", ico: "首", name: "首座領土", desc: "佔領第 1 座城鎮" },
+    { id: "half_continent", ico: "半", name: "半壁江山", desc: "佔領 7 座國中城鎮" },
+    { id: "all_jh_towns", ico: "統", name: "國中全制霸", desc: "佔領全部 14 座國中城鎮" },
+    { id: "citadel_pure", ico: "清", name: "國中黑堡淨化", desc: "清空國中錯題黑堡" },
+    { id: "hs_first", ico: "星", name: "星界先鋒", desc: "佔領第 1 座高中城鎮" },
+    { id: "hs_master", ico: "霸", name: "星界全制霸", desc: "佔領全部 16 座高中城鎮" },
+    { id: "hs_citadel_pure", ico: "淨", name: "星界黑堡淨化", desc: "清空高中錯題黑堡" },
+    { id: "shield_breaker", ico: "破", name: "破盾聖劍", desc: "單人戰施放 200% 大招" },
+    { id: "combo_10", ico: "連", name: "十連擊", desc: "單場連續答對 10 題" },
+    { id: "wrong_killer", ico: "斬", name: "錯題終結者", desc: "讓 1 個錯題連對 3 次畢業" },
+    { id: "wrong_killer_5", ico: "治", name: "弱點淨化師", desc: "累計讓 5 個錯題畢業" },
+    { id: "streak_3", ico: "守", name: "連續保級", desc: "連續 3 天打卡出征" },
+    { id: "battle_first", ico: "戰", name: "雙龍對戰", desc: "完成 1 場雙人對戰" },
+    { id: "ult_blast", ico: "焰", name: "超級烈焰", desc: "雙人對戰施放 200% 大招" },
   ];
 
   const CLOZE_IRREGULARS = {
@@ -381,7 +381,7 @@
       progress.streakDays = 0;
       progress.lastDecayCheckedDate = today;
       if (lostNames.length) {
-        decayNoticeMsg = `⏳ 你已有 ${missed} 天未出征，紅方魔王趁虛而入奪回 ${lostNames.length} 座我方城鎮（${lostNames.join("、")}）！快來討伐奪回領土！`;
+        decayNoticeMsg = `已 ${missed} 天未出征，紅方奪回 ${lostNames.length} 座城鎮（${lostNames.join("、")}）。`;
       }
       saveProgress();
     } else {
@@ -418,7 +418,7 @@
     const before = xpToLevel(progress.xp).lvl;
     progress.xp += amount;
     const after = xpToLevel(progress.xp).lvl;
-    if (after > before) { showToast(`🎉 升級啦！目前等級 Lv.${after}！`, "badge"); SFX.badge(); }
+    if (after > before) { showToast(`升級至 Lv.${after}`, "badge"); SFX.badge(); }
   }
 
   function unlockBadge(id) {
@@ -426,7 +426,7 @@
     const b = BADGES.find((x) => x.id === id);
     if (!b) return false;
     progress.badges.push(id);
-    showToast(`🏅 解鎖成就：${b.ico} ${b.name}`, "badge");
+    showToast(`解鎖成就：${b.name}`, "badge");
     SFX.badge();
     return true;
   }
@@ -501,10 +501,10 @@
     if (q.qType === "context_meaning" && q.target.example_en) {
       return `${q.target.example_en}（問 ${q.target.word} 詞義）`;
     }
-    if (q.qType === "zh_to_en") return `🀄 看中選英：「${q.target.zh}」`;
-    if (q.qType === "en_to_zh") return `🔤 看英選中：${q.target.word}`;
-    if (q.qType === "img_to_en") return `🖼️ 看圖選英（${q.target.zh}）`;
-    if (q.qType === "en_to_img") return `🖼️ 看英選圖：${q.target.word}`;
+    if (q.qType === "zh_to_en") return `看中選英：「${q.target.zh}」`;
+    if (q.qType === "en_to_zh") return `看英選中：${q.target.word}`;
+    if (q.qType === "img_to_en") return `看圖選英（${q.target.zh}）`;
+    if (q.qType === "en_to_img") return `看英選圖：${q.target.word}`;
     return `${q.qTypeLabel}：${q.target.word}`;
   }
 
@@ -512,7 +512,7 @@
     const chosenOpt = chosenIdx >= 0 && q.options[chosenIdx] ? q.options[chosenIdx] : null;
     const correctOpt = q.options[q.correctIdx];
     const fmtOpt = (opt) => {
-      if (!opt) return "⏰ 未作答（超時）";
+      if (!opt) return "未作答（超時）";
       if (opt.image) return opt.word || opt.label || "圖片選項";
       return opt.label || "";
     };
@@ -527,7 +527,7 @@
 
   function renderErrorCardHtml(rec, idx, prefix) {
     const w = rec.word;
-    const realmTag = isHsWord(w) ? `<span class="pill pill-theme" style="font-size:0.7rem;padding:1px 6px;">🌌 星界</span>` : "";
+    const realmTag = isHsWord(w) ? `<span class="pill pill-theme" style="font-size:0.7rem;padding:1px 6px;">高中</span>` : "";
     const knowHint = window.VocabLab && typeof window.VocabLab.getMiniKnowledgeHtml === "function"
       ? window.VocabLab.getMiniKnowledgeHtml(w.word)
       : "";
@@ -544,9 +544,9 @@
         </div>
         <div class="err-rc-q">題目：${escapeHtml(rec.promptText)}</div>
         <div class="err-rc-compare">
-          <span class="err-rc-wrong">❌ 你選：${escapeHtml(rec.chosenLabel)}</span>
-          <span class="muted-text">VS</span>
-          <span class="err-rc-right">✅ 正解：${escapeHtml(rec.correctLabel)}</span>
+          <span class="err-rc-wrong">你選：${escapeHtml(rec.chosenLabel)}</span>
+          <span class="muted-text">/</span>
+          <span class="err-rc-right">正解：${escapeHtml(rec.correctLabel)}</span>
         </div>
         ${knowHint}
       </div>`;
@@ -554,16 +554,16 @@
 
   function renderSingleErrorSummary(containerEl, wrongRecords) {
     if (!wrongRecords.length) {
-      containerEl.innerHTML = `<div class="err-perfect-box">🎉 本場零失誤！全題精準擊殺，沒有任何錯題！</div>`;
+      containerEl.innerHTML = `<div class="err-perfect-box">本場零失誤。</div>`;
       return;
     }
     const hasHS = wrongRecords.some((r) => isHsWord(r.word));
     const hasJH = wrongRecords.some((r) => !isHsWord(r.word));
-    const destText = hasHS && hasJH ? "國中＆星界錯題黑堡" : hasHS ? "星界錯題黑堡" : "國中錯題黑堡";
+    const destText = hasHS && hasJH ? "國中／高中錯題黑堡" : hasHS ? "高中錯題黑堡" : "國中錯題黑堡";
     containerEl.innerHTML = `
       <div class="err-summary-head">
-        <h4>📌 本場錯題復盤（共 ${wrongRecords.length} 題）</h4>
-        <span class="err-auto-tag">⚔️ 已自動收錄至「${destText}」</span>
+        <h4>錯題復盤（${wrongRecords.length} 題）</h4>
+        <span class="err-auto-tag">已收錄至${destText}</span>
       </div>
       ${wrongRecords.map((r, i) => renderErrorCardHtml(r, i, "sp")).join("")}`;
     containerEl.querySelectorAll("[data-speak-err]").forEach((btn) => {
@@ -575,22 +575,22 @@
   function renderTwoPlayerErrorSummary(containerEl, p1Name, p1Wrong, p2Name, p2Wrong) {
     const total = p1Wrong.length + p2Wrong.length;
     if (total === 0) {
-      containerEl.innerHTML = `<div class="err-perfect-box">🎉 本場雙方零失誤！兩位龍騎士都太強啦！</div>`;
+      containerEl.innerHTML = `<div class="err-perfect-box">雙方零失誤。</div>`;
       return;
     }
     containerEl.innerHTML = `
       <div class="err-summary-head">
-        <h4>📌 雙方錯題復盤（共 ${total} 題）</h4>
-        <span class="err-auto-tag">⚔️ 答錯單字已依國中／高中自動分流至對應「錯題黑堡」</span>
+        <h4>雙方錯題復盤（${total} 題）</h4>
+        <span class="err-auto-tag">已分流收錄至錯題黑堡</span>
       </div>
       <div class="br-wrong-columns">
         <div class="br-wrong-col p1">
-          <h4>🔥 ${escapeHtml(p1Name)} 錯題（${p1Wrong.length} 題）</h4>
-          ${p1Wrong.length ? p1Wrong.map((r, i) => renderErrorCardHtml(r, i, "p1")).join("") : `<div class="err-perfect-box">✨ 零失誤！</div>`}
+          <h4>${escapeHtml(p1Name)} 錯題（${p1Wrong.length}）</h4>
+          ${p1Wrong.length ? p1Wrong.map((r, i) => renderErrorCardHtml(r, i, "p1")).join("") : `<div class="err-perfect-box">零失誤</div>`}
         </div>
         <div class="br-wrong-col p2">
-          <h4>⚡ ${escapeHtml(p2Name)} 錯題（${p2Wrong.length} 題）</h4>
-          ${p2Wrong.length ? p2Wrong.map((r, i) => renderErrorCardHtml(r, i, "p2")).join("") : `<div class="err-perfect-box">✨ 零失誤！</div>`}
+          <h4>${escapeHtml(p2Name)} 錯題（${p2Wrong.length}）</h4>
+          ${p2Wrong.length ? p2Wrong.map((r, i) => renderErrorCardHtml(r, i, "p2")).join("") : `<div class="err-perfect-box">零失誤</div>`}
         </div>
       </div>`;
     containerEl.querySelectorAll("[data-speak-err]").forEach((btn) => {
@@ -664,17 +664,17 @@
   function populateSelects() {
     const floorOpts = [
       `<option value="all">全部詞庫（國中 2,005 ＋ 高中 4,162）</option>`,
-      `<optgroup label="📘 國中 14 主題城鎮">`,
-      ...MAP_TOWNS_JH.filter((t) => !t.isWrongCitadel).map((t) => `<option value="theme:${t.theme}">${t.icon} ${t.name}（${t.theme}）</option>`),
+      `<optgroup label="國中 14 鎮">`,
+      ...MAP_TOWNS_JH.filter((t) => !t.isWrongCitadel).map((t) => `<option value="theme:${t.theme}">${t.name}（${t.theme}）</option>`),
       `</optgroup>`,
-      `<optgroup label="🎚️ 高中 Level 1–6 分級">`,
+      `<optgroup label="高中 Level 1–6">`,
       ...[1, 2, 3, 4, 5, 6].map((lv) => {
         const cnt = hsExtraDB.filter((w) => Number(w.hs_level) === lv).length;
-        return `<option value="hslv:${lv}">🌌 高中 Level ${lv}（${cnt} 字）</option>`;
+        return `<option value="hslv:${lv}">高中 Level ${lv}（${cnt} 字）</option>`;
       }),
       `</optgroup>`,
-      `<optgroup label="🏰 高中 16 主題星界城鎮">`,
-      ...MAP_TOWNS_HS.filter((t) => !t.isWrongCitadel).map((t) => `<option value="hstheme:${t.theme}">${t.icon} ${t.name}（${t.theme}）</option>`),
+      `<optgroup label="高中 16 鎮">`,
+      ...MAP_TOWNS_HS.filter((t) => !t.isWrongCitadel).map((t) => `<option value="hstheme:${t.theme}">${t.name}（${t.theme}）</option>`),
       `</optgroup>`,
     ].join("");
     ["fc-floor", "mgr-floor"].forEach((id) => {
@@ -683,12 +683,12 @@
     });
 
     const themeOpts = [
-      `<option value="all">全部主題（國中 14 ＋ 高中 16）</option>`,
-      `<optgroup label="📘 國中 14 主題">`,
-      ...THEMES.map((t) => `<option value="jh:${t.name}">${t.icon} ${t.name}</option>`),
+      `<option value="all">全部主題</option>`,
+      `<optgroup label="國中主題">`,
+      ...THEMES.map((t) => `<option value="jh:${t.name}">${t.name}</option>`),
       `</optgroup>`,
-      `<optgroup label="🌌 高中 16 主題">`,
-      ...HS_THEMES.map((t) => `<option value="hs:${t.name}">${t.icon} ${t.name}（${t.townName}）</option>`),
+      `<optgroup label="高中主題">`,
+      ...HS_THEMES.map((t) => `<option value="hs:${t.name}">${t.name}（${t.townName}）</option>`),
       `</optgroup>`,
     ].join("");
     ["fc-theme", "mgr-theme"].forEach((id) => {
@@ -711,7 +711,7 @@
     document.getElementById("btn-sound-toggle").textContent = soundEnabled ? "🔊" : "🔇";
   }
 
-  // ---------- Render Unified 16-bit Pixel Territory World Map Hub (v7) ----------
+  // ---------- Render Unified 16-bit Pixel Territory World Map Hub ----------
   function renderMapHub() {
     renderHeaderStats();
     const { lvl, into, needed } = xpToLevel(progress.xp);
@@ -753,8 +753,8 @@
     document.getElementById("ter-player-cnt").textContent = `${blueCnt} / ${totalTerr}`;
     document.getElementById("ter-boss-cnt").textContent = `${redCnt} / ${totalTerr}`;
     document.getElementById("ter-realm-title").textContent = isHS
-      ? `🌌 星界高中 16 鎮 ＋ 星界錯題黑堡（${hsExtraDB.length.toLocaleString()} 字 · Lv1–Lv6）`
-      : `🗺️ 國中 14 主題城鎮 ＋ 錯題黑堡（${vocabDB.length.toLocaleString()} 字）`;
+      ? `高中星界 16+1 鎮（${hsExtraDB.length.toLocaleString()} 字）`
+      : `國中大陸 14+1 鎮（${vocabDB.length.toLocaleString()} 字）`;
     document.getElementById("ter-blue-fill").style.width = `${bluePct}%`;
     document.getElementById("ter-red-fill").style.width = `${100 - bluePct}%`;
     document.getElementById("ter-seam").style.left = `${Math.max(4, Math.min(96, bluePct))}%`;
@@ -762,15 +762,15 @@
     const realmBtn = document.getElementById("btn-toggle-realm");
     realmBtn.classList.toggle("is-hs", isHS);
     realmBtn.textContent = isHS
-      ? "🗺️ 返回國中 14+1 鎮大地圖"
-      : `🌌 切換星界高中 16+1 鎮 (${hsBlueTotal}/17)`;
+      ? "切換國中地圖"
+      : `切換高中星界 (${hsBlueTotal}/17)`;
 
     // Dynamic Boss Strength indicator
     const bossSpec = getDynamicBossSpec(progress.conqueredThemes.length, isHS, progress.conqueredHS.length);
     document.getElementById("map-boss-tier-badge").textContent =
-      `👿 ${bossSpec.bossName} Lv.${bossSpec.tier}${bossSpec.hasGuard ? " · 🛡️格擋覺醒" : ""}`;
+      `${bossSpec.bossName} Lv.${bossSpec.tier}${bossSpec.hasGuard ? " · 格擋" : ""}`;
 
-    // 2. Render 16-bit Pixel Territory Canvas + Interactive Overlay Pins
+    // 2. Render 16-bit Pixel Territory Canvas + Interactive Overlay Pins (Plain Town Names)
     const mapEngine = ensureTerritoryMap();
     if (mapEngine) {
       mapEngine.setState({ mode: mapRealm, nodes: mapNodes, selectedId: selectedNodeId });
@@ -789,9 +789,9 @@
       return `
         <button class="map-pin-btn ${facCls} ${citCls} ${selCls}" data-node-id="${n.id}"
           style="left:${n.xPct}%;top:${n.yPct}%;" type="button"
-          title="${n.name}${n.theme ? `（${n.theme}）` : ""}｜${n.conquered ? "我方佔領" : "魔王紅方佔領"}">
+          title="${n.name}${n.theme ? ` · ${n.theme}` : ""}（${n.conquered ? "我方" : "紅方"}）">
           <span class="map-pin-hit" aria-hidden="true"></span>
-          <span class="map-pin-label"><span class="pin-ico">${n.icon}</span>${n.name}${badgeHtml}</span>
+          <span class="map-pin-label">${n.name}${badgeHtml}</span>
         </button>`;
     }).join("");
 
@@ -820,17 +820,16 @@
     if (focusNode.isWrongCitadel) {
       const citIsHS = !!focusNode.isHS;
       const cCount = citIsHS ? hsWrongCount : wrongCount;
-      const citLabel = citIsHS ? "🌌 星界錯題黑堡" : "⚔️ 錯題黑堡";
-      const scopeHint = citIsHS ? "自動收錄高中星界單人・雙人・混戰答錯單字" : "自動收錄國中單人・雙人・混戰答錯單字";
-      facPill.textContent = focusNode.conquered ? "🔵 我方淨化佔領" : "🔴 魔王紅方盤據";
-      townNameEl.textContent = `${citLabel}（${scopeHint}）`;
-      metaEl.textContent = cCount > 0 ? `尚有 ${cCount} 個待清剿錯題` : `錯題已全數清空 ✨`;
+      const citLabel = citIsHS ? "星界錯題黑堡" : "錯題黑堡";
+      facPill.textContent = focusNode.conquered ? "已淨化" : "紅方佔領";
+      townNameEl.textContent = `${citLabel} · ${citIsHS ? "高中錯題" : "國中錯題"}`;
+      metaEl.textContent = cCount > 0 ? `待清剿 ${cCount} 題` : "已清空";
       descEl.textContent = cCount > 0
-        ? `在${citLabel}特訓中，將每個錯題連續答對 3 次即可自動畢業；全部清空後黑堡立刻翻轉為我方藍色領土！`
-        : `目前零錯題，${citLabel}由我方藍旗守護中！去攻打其他紅方城鎮吧！`;
-      fightBtn.textContent = cCount > 0 ? `⚔️ 清剿${citIsHS ? "星界" : ""}黑堡 (${cCount} 題)` : `✨ 黑堡已淨化`;
+        ? "每題連續答對 3 次自動移出，全部清空即翻藍。"
+        : "目前無錯題，由我方守護。";
+      fightBtn.textContent = cCount > 0 ? `清剿黑堡 (${cCount})` : "已淨化";
       fightBtn.disabled = cCount === 0;
-      fcBtn.textContent = citIsHS ? "🃏 複習高中錯題字卡" : "🃏 複習國中錯題字卡";
+      fcBtn.textContent = "錯題字卡";
     } else if (focusNode.isHS) {
       fightBtn.disabled = false;
       const townAll = hsExtraDB.filter((w) => w.theme === focusNode.theme);
@@ -840,10 +839,10 @@
 
       if (hsLvRow) {
         const chipLabels = {
-          all: `全部 Lv1–6 (${townAll.length})`,
-          "1-3": `基礎 Lv1–3 (${c13})`,
-          "4": `核心 Lv4 (${c4})`,
-          "5-6": `進階 Lv5–6 (${c56})`,
+          all: `全部 (${townAll.length})`,
+          "1-3": `Lv1–3 (${c13})`,
+          "4": `Lv4 (${c4})`,
+          "5-6": `Lv5–6 (${c56})`,
         };
         hsLvRow.querySelectorAll(".hs-lv-chip").forEach((chip) => {
           const v = chip.dataset.hslv;
@@ -858,14 +857,14 @@
       const pct = activePool.length ? Math.round((done / activePool.length) * 100) : 0;
       const imgCnt = activePool.filter((w) => !!w.image_file).length;
       const bSpec = getDynamicBossSpec(progress.conqueredThemes.length, true, progress.conqueredHS.length);
-      const lvTag = selectedHsLevel === "all" ? "全 Lv1–6" : `Lv${selectedHsLevel}`;
+      const lvTag = selectedHsLevel === "all" ? "Lv1–6" : `Lv${selectedHsLevel}`;
 
-      facPill.textContent = focusNode.conquered ? "🔵 星界已佔領（可重戰）" : "🔴 星界魔王盤據";
-      townNameEl.textContent = `${focusNode.icon} ${focusNode.name}（${focusNode.theme}）`;
-      metaEl.textContent = `${activePool.length} 字 (${lvTag}) · 🖼️${imgCnt} 圖 · 掌握 ${pct}%`;
-      descEl.textContent = `駐守魔王：${bSpec.bossName}（HP ${bSpec.bossHp} · 100% 純英克漏＋意象插圖 · 🛡️具拉鋸格擋）｜勝出即插旗翻藍，點上方按鈕可切換出戰級別！`;
-      fightBtn.textContent = focusNode.conquered ? `⚔️ 重戰 ${focusNode.name}` : `⚔️ 討伐 ${focusNode.name}`;
-      fcBtn.textContent = "🃏 本鎮單字卡";
+      facPill.textContent = focusNode.conquered ? "已佔領" : "魔王駐守";
+      townNameEl.textContent = `${focusNode.name} · ${focusNode.theme}`;
+      metaEl.textContent = `${activePool.length} 字 (${lvTag}) · ${imgCnt} 圖 · 掌握 ${pct}%`;
+      descEl.textContent = `魔王：${bSpec.bossName}（HP ${bSpec.bossHp} · 純英克漏 · 具格擋）`;
+      fightBtn.textContent = focusNode.conquered ? `重戰 ${focusNode.name}` : `討伐 ${focusNode.name}`;
+      fcBtn.textContent = "本鎮字卡";
     } else {
       fightBtn.disabled = false;
       const pool = vocabDB.filter((w) => w.theme === focusNode.theme);
@@ -874,22 +873,21 @@
       const imgCnt = pool.filter((w) => !!w.image_file).length;
       const bSpec = getDynamicBossSpec(progress.conqueredThemes.length, false, 0);
 
-      facPill.textContent = focusNode.conquered ? "🔵 我方佔領（可重戰）" : "🔴 魔王紅方佔領";
-      townNameEl.textContent = `${focusNode.icon} ${focusNode.name}（${focusNode.theme}）`;
-      metaEl.textContent = `${pool.length} 字 · 🖼️${imgCnt} 圖 · 掌握 ${pct}%`;
-      descEl.textContent = `駐守魔王：${bSpec.bossName}（HP ${bSpec.bossHp} · 克漏字 ${Math.round(bSpec.clozeRatio * 100)}%${bSpec.hasGuard ? " · 🛡️具拉鋸格擋" : ""}）｜勝出即插旗翻藍，戰敗不影響已佔領領土！`;
-      fightBtn.textContent = focusNode.conquered ? `⚔️ 重戰 ${focusNode.name}` : `⚔️ 討伐 ${focusNode.name}`;
-      fcBtn.textContent = "🃏 本鎮單字卡";
+      facPill.textContent = focusNode.conquered ? "已佔領" : "魔王駐守";
+      townNameEl.textContent = `${focusNode.name} · ${focusNode.theme}`;
+      metaEl.textContent = `${pool.length} 字 · ${imgCnt} 圖 · 掌握 ${pct}%`;
+      descEl.textContent = `魔王：${bSpec.bossName}（HP ${bSpec.bossHp} · 克漏 ${Math.round(bSpec.clozeRatio * 100)}%${bSpec.hasGuard ? " · 具格擋" : ""}）`;
+      fightBtn.textContent = focusNode.conquered ? `重戰 ${focusNode.name}` : `討伐 ${focusNode.name}`;
+      fcBtn.textContent = "本鎮字卡";
     }
 
     // 4. Bottom Compact Stats Strip & Insights Drawer
     document.getElementById("stat-conquered").textContent = `${progress.conqueredThemes.length} / 14`;
     document.getElementById("stat-hs-conquered").textContent = `${progress.conqueredHS.length} / 16`;
-    const activeWrongCnt = isHS ? hsWrongCount : wrongCount;
     const totalWrongCnt = wrongCount + hsWrongCount;
     document.getElementById("stat-wrong-citadel").textContent = totalWrongCnt > 0
-      ? `國${wrongCount} / 高${hsWrongCount} 🔴`
-      : `雙堡淨化 🔵`;
+      ? `國 ${wrongCount} / 高 ${hsWrongCount}`
+      : "已淨化";
     document.getElementById("stat-mastered").textContent = masteredSet.size;
     document.getElementById("stat-streak-days").textContent = `${progress.streakDays || 0} 天`;
     document.getElementById("stat-badges").textContent = `${progress.badges.length}/${BADGES.length}`;
@@ -898,7 +896,7 @@
     const hsHubCntEl = document.getElementById("hub-hs-wrong-count");
     if (hsHubCntEl) hsHubCntEl.textContent = hsWrongCount;
     const checkChip = document.getElementById("chip-checkin");
-    checkChip.textContent = checkedToday ? "✅ 今日已出征保級" : "⚠️ 今日尚未出征（缺席 1 天將失守 1 鎮）";
+    checkChip.textContent = checkedToday ? "今日已打卡" : "今日未打卡（缺席失守 1 鎮）";
     checkChip.className = "pill " + (checkedToday ? "pill-green" : "pill-orange");
 
     document.getElementById("profile-avatar").textContent = rank.avatar;
@@ -917,18 +915,18 @@
     const sumEl = document.getElementById("wrong-book-summary");
     const listEl = document.getElementById("wrong-book-list");
     if (!jhKeys.length && !hsKeys.length) {
-      sumEl.textContent = "目前國中＆星界錯題黑堡皆已清空！";
-      listEl.innerHTML = `<span class="muted-text">單人討伐、雙人對戰或 40 人混戰答錯的單字會依國中／高中自動分流收錄，連續答對 3 次即自動畢業移出。</span>`;
+      sumEl.textContent = "目前無待清剿錯題。";
+      listEl.innerHTML = `<span class="muted-text">答錯單字自動收錄於此，連對 3 次移出。</span>`;
       return;
     }
-    sumEl.textContent = `國中黑堡 ${jhKeys.length} 題 · 星界高中黑堡 ${hsKeys.length} 題（累計已畢業 ${progress.graduatedCount} 字）`;
+    sumEl.textContent = `國中 ${jhKeys.length} 題 · 高中 ${hsKeys.length} 題（已畢業 ${progress.graduatedCount} 字）`;
     const renderChips = (keys, bank, badge) => keys.map((id) => {
       const w = vocabById.get(id);
       if (!w) return "";
       const st = bank[id].streak || 0;
-      return `<span class="wrong-chip">${badge}${escapeHtml(w.word)}（${escapeHtml(w.zh)}）<span class="streak-dots">連對 ${st}/3</span></span>`;
+      return `<span class="wrong-chip">${badge}${escapeHtml(w.word)}（${escapeHtml(w.zh)}）<span class="streak-dots">${st}/3</span></span>`;
     }).join("");
-    listEl.innerHTML = renderChips(jhKeys, progress.wrongBank, "📘 ") + renderChips(hsKeys, progress.hsWrongBank, "🌌 ");
+    listEl.innerHTML = renderChips(jhKeys, progress.wrongBank, "[國] ") + renderChips(hsKeys, progress.hsWrongBank, "[高] ");
   }
 
   function renderThemesAndBadges(masteredSet) {
@@ -942,11 +940,11 @@
       const aPct = adv.length ? Math.round((aDone / adv.length) * 100) : 0;
       return `
         <div class="theme-card">
-          <div class="theme-head"><div class="theme-icon">${t.icon}</div><div><div class="theme-name">${t.name}</div><div class="theme-count">${words.length} 字</div></div></div>
+          <div class="theme-head"><div class="theme-icon">${t.name.slice(0, 1)}</div><div><div class="theme-name">${t.name}</div><div class="theme-count">${words.length} 字</div></div></div>
           <div>
-            <div class="tbar-meta"><span>初階常考</span><span>${bDone}/${basic.length} (${bPct}%)</span></div>
+            <div class="tbar-meta"><span>初階</span><span>${bDone}/${basic.length} (${bPct}%)</span></div>
             <div class="tbar-track"><div class="tbar-fill-basic" style="width:${bPct}%"></div></div>
-            <div class="tbar-meta"><span>進階字彙</span><span>${aDone}/${adv.length} (${aPct}%)</span></div>
+            <div class="tbar-meta"><span>進階</span><span>${aDone}/${adv.length} (${aPct}%)</span></div>
             <div class="tbar-track"><div class="tbar-fill-adv" style="width:${aPct}%"></div></div>
           </div>
         </div>`;
@@ -1024,13 +1022,13 @@
     const townNode = hsFlag
       ? MAP_TOWNS_HS.find((t) => t.theme === w.theme)
       : MAP_TOWNS_JH.find((t) => t.theme === w.theme);
-    const badgeLabel = townNode ? `${townNode.icon} ${townNode.name}` : (w.theme || "單字");
+    const badgeLabel = townNode ? townNode.name : (w.theme || "單字");
     const shortCode = hsFlag ? `高中 Lv.${w.hs_level}` : (townNode ? townNode.name : (w.theme || "單字"));
 
     document.getElementById("fc-counter").textContent = `${fcIdx + 1} / ${fcDeck.length}`;
     document.getElementById("fc-floor-badge").textContent = badgeLabel;
     document.getElementById("fc-theme-badge").textContent = w.theme;
-    document.getElementById("fc-freq-badge").textContent = hsFlag ? `高中 Level ${w.hs_level}` : w.exam_freq > 0 ? `近10年會考 ${w.exam_freq} 次` : "國中進階字";
+    document.getElementById("fc-freq-badge").textContent = hsFlag ? `高中 Level ${w.hs_level}` : w.exam_freq > 0 ? `會考 ${w.exam_freq} 次` : "國中進階";
 
     const vBox = document.getElementById("fc-visual-box");
     const imgEl = document.getElementById("fc-img");
@@ -1043,20 +1041,20 @@
     document.getElementById("fc-back-floor").textContent = shortCode;
     document.getElementById("fc-back-word-mini").textContent = `${w.word} (${w.pos || ""})`;
     const mPill = document.getElementById("fc-mastery-pill");
-    if (wrongInfo) { mPill.textContent = `${hsFlag ? "星界" : ""}錯題庫 (${wrongInfo.streak}/3)`; mPill.className = "pill pill-red"; }
-    else if (mastered) { mPill.textContent = "已熟悉 ✓"; mPill.className = "pill pill-green"; }
+    if (wrongInfo) { mPill.textContent = `錯題 (${wrongInfo.streak}/3)`; mPill.className = "pill pill-red"; }
+    else if (mastered) { mPill.textContent = "已掌握"; mPill.className = "pill pill-green"; }
     else { mPill.textContent = "學習中"; mPill.className = "pill pill-muted"; }
 
     document.getElementById("fc-zh").textContent = w.zh;
     const collEl = document.getElementById("fc-collocation");
-    if (w.collocation) { collEl.textContent = "💡 常見搭配：" + w.collocation; collEl.classList.remove("hidden"); }
+    if (w.collocation) { collEl.textContent = "常見搭配：" + w.collocation; collEl.classList.remove("hidden"); }
     else collEl.classList.add("hidden");
 
     const exBox = document.getElementById("fc-example-box");
     if (w.example_en) {
       exBox.classList.remove("hidden");
       document.getElementById("fc-example-en").textContent = w.example_en;
-      document.getElementById("fc-example-zh").textContent = w.example_zh || "（精選真實語境原句）";
+      document.getElementById("fc-example-zh").textContent = w.example_zh || "";
     } else exBox.classList.add("hidden");
 
     // v7 Knowledge Enrichment panel (Synonyms / Confusables / HS Etymology)
@@ -1147,12 +1145,12 @@
     }));
 
     const typeLabels = {
-      img_to_en: "🖼️ 看圖選英",
-      en_to_img: "🖼️ 看英選圖",
-      en_to_zh: "🔤 看英選中",
-      zh_to_en: "🀄 看中選英",
-      cloze: hasImg ? "🖼️ 圖文克漏字" : "📝 純英克漏字",
-      context_meaning: "💬 例句語境用法",
+      img_to_en: "看圖選英",
+      en_to_img: "看英選圖",
+      en_to_zh: "看英選中",
+      zh_to_en: "看中選英",
+      cloze: hasImg ? "圖文克漏字" : "純英克漏字",
+      context_meaning: "例句語境",
     };
 
     return {
@@ -1263,13 +1261,13 @@
       bossBlocks: 0,
     };
 
-    document.getElementById("sb-town-pill").textContent = `${info.icon} ${info.name}（${info.theme}${info.lvSuffix}）`;
-    document.getElementById("sb-boss-name").textContent = `👿 ${info.bossName} Lv.${info.tier}`;
+    document.getElementById("sb-town-pill").textContent = `${info.name} · ${info.theme}${info.lvSuffix}`;
+    document.getElementById("sb-boss-name").textContent = `${info.bossName} Lv.${info.tier}`;
     document.getElementById("sb-hero-hp-max").textContent = heroMaxHp;
     document.getElementById("sb-boss-hp-max").textContent = info.bossHp;
     document.getElementById("sb-feed").textContent = info.hasGuard
-      ? `⚔️ ${info.bossName}鎮守此城！血量低於 60% 會觸發六角魔盾格擋，請善用 200% 必中破盾大招！`
-      : `⚔️ ${info.bossName}現身！答對 +25% 能量並擊退魔王倒數條，滿 100% 按 [E] 斬擊、200% 按 [Q] 放大招！`;
+      ? `${info.bossName} 駐守此城（血量低於 60% 觸發格擋，200% 大招可破盾）。`
+      : "答對 +25% 能量並擊退倒數 · E 斬擊 · Q 200% 大招";
 
     showLadderSubView("boss");
     const arena = ensureBossArena();
@@ -1317,7 +1315,7 @@
     const wbBanner = document.getElementById("sb-wrong-streak-bar");
     const wbEntry = getWrongBankForWord(q.target.id)[String(q.target.id)];
     if (wbEntry) {
-      wbBanner.textContent = `🎯 ${s.info.isHS ? "星界" : ""}錯題黑堡單字｜目前連續答對：${wbEntry.streak} / 3（連對 3 次自動移出！）`;
+      wbBanner.textContent = `錯題單字 · 連對 ${wbEntry.streak} / 3（滿 3 次移出）`;
       wbBanner.classList.remove("hidden");
     } else wbBanner.classList.add("hidden");
 
@@ -1343,7 +1341,7 @@
     if (!s) return;
     const ratio = Math.min(1, s.bossAtkElapsed / s.bossAtkInterval);
     const rem = Math.max(0, s.bossAtkInterval - s.bossAtkElapsed);
-    document.getElementById("sb-boss-atk-lbl").textContent = `⏱️ 魔王攻擊倒數：${rem.toFixed(1)}s`;
+    document.getElementById("sb-boss-atk-lbl").textContent = `魔王攻擊倒數：${rem.toFixed(1)}s`;
     document.getElementById("sb-boss-atk-fill").style.width = `${ratio * 100}%`;
 
     const guardActive = s.info.hasGuard && s.bossHp / s.bossMaxHp < 0.6;
@@ -1372,7 +1370,7 @@
     document.getElementById("sb-acc-pill").textContent = `正確率 ${acc}% (${s.correct}/${total})`;
 
     const cEl = document.getElementById("sb-combo-badge");
-    if (s.combo >= 2) { cEl.textContent = `🔥 ${s.combo} 連擊`; cEl.classList.remove("hidden"); }
+    if (s.combo >= 2) { cEl.textContent = `${s.combo} 連擊`; cEl.classList.remove("hidden"); }
     else cEl.classList.add("hidden");
 
     updateBossTimerHUD();
@@ -1385,7 +1383,7 @@
     s.heroHp = Math.max(0, s.heroHp - dmg);
     SFX.bossHit();
     if (bossArena) bossArena.triggerBossAttack(dmg);
-    document.getElementById("sb-feed").textContent = `💥 【魔王反擊】${s.info.bossName}倒數結束發動魔力衝擊，勇者受到 -${dmg} HP 傷害！`;
+    document.getElementById("sb-feed").textContent = `${s.info.bossName} 攻擊命中，勇者 -${dmg} HP`;
     updateSingleBossHUD();
 
     if (s.heroHp <= 0) {
@@ -1426,10 +1424,10 @@
 
       statusEl.className = "bp-status";
       statusEl.textContent = s.energy >= 200
-        ? "☄️ 能量 200% MAX！按 [Q] 或點按鈕施放必中破盾聖劍！"
+        ? "能量 200% · 可按 Q 施放破盾大招"
         : s.energy >= 100
-          ? "⚔️ 能量就緒！按 [E] 烈焰斬擊，或繼續集到 200% 破盾大招！"
-          : `✅ 答對！能量 +25% 並擊退魔王攻擊條！${wb.graduated ? " 🎉 錯題畢業！" : ""}`;
+          ? "斬擊就緒（E），或繼續集滿 200% 大招"
+          : `答對 · 能量 +25%${wb.graduated ? " · 錯題畢業" : ""}`;
 
       s.history.push({ word: q.target, isRight: true });
       updateSingleBossHUD();
@@ -1448,7 +1446,7 @@
       recordMistake(q.target.id, s.info.isHS ? "高中單人" : "單人");
       s.wrongRecords.push(buildErrorRecord(q, chosenIdx, "單人"));
       statusEl.className = "bp-status cooldown";
-      statusEl.textContent = `❌ 答錯（正解：${q.target.word} ${q.target.zh}）能量 -20% · 已收錄${s.info.isHS ? "星界" : ""}錯題黑堡`;
+      statusEl.textContent = `答錯（正解：${q.target.word} ${q.target.zh}）能量 -20%`;
       document.getElementById("sb-quiz-card").classList.add("shake");
       setTimeout(() => document.getElementById("sb-quiz-card").classList.remove("shake"), 280);
 
@@ -1460,7 +1458,7 @@
         if (!sb || sb.finished) return;
         s.locked = false;
         statusEl.className = "bp-status";
-        statusEl.textContent = "按鍵 1–4 或 A–D 作答 ｜ E 烈焰斬擊 ｜ Q 必中破盾大招";
+        statusEl.textContent = "1–4 或 A–D 作答 · E 斬擊 · Q 大招";
         drawBossQuestion();
       }, 1000);
     }
@@ -1481,7 +1479,7 @@
       SFX.ult();
       unlockBadge("shield_breaker");
       if (bossArena) bossArena.triggerHeroUltimate(dmg);
-      feed.textContent = `☄️ 【破盾必中聖劍】無視所有護盾格擋，對${s.info.bossName}造成 ${dmg} 點毀滅重擊！`;
+      feed.textContent = `破盾大招命中 ${s.info.bossName} -${dmg} HP`;
     } else {
       if (s.energy < 100) return;
       s.energy -= 100;
@@ -1492,14 +1490,14 @@
         s.bossBlocks += 1;
         SFX.block();
         if (bossArena) bossArena.triggerBossGuard();
-        feed.textContent = `🛡️ 【魔王格擋】${s.info.bossName}在拉鋸戰中舉起六角光盾彈開了普通斬擊！快存滿 200% 施放必中破盾大招！`;
+        feed.textContent = `魔王格擋普通斬擊，請集滿 200% 破盾`;
       } else {
         const crit = s.combo >= 5;
         const dmg = crit ? 160 : 120;
         s.bossHp = Math.max(0, s.bossHp - dmg);
         SFX.fire();
         if (bossArena) bossArena.triggerHeroSlash(dmg, crit);
-        feed.textContent = `${crit ? "💥 【連擊暴擊斬】" : "⚔️ 【烈焰斬擊命中】"}重創${s.info.bossName} -${dmg} HP！`;
+        feed.textContent = `${crit ? "暴擊斬擊" : "斬擊命中"} ${s.info.bossName} -${dmg} HP`;
       }
     }
 
@@ -1509,7 +1507,7 @@
       s.finished = true;
       SFX.retreat();
       if (bossArena) bossArena.triggerBossRetreat();
-      feed.textContent = `🎉 ${s.info.bossName}敗退撤離！${s.info.name}重現光明！`;
+      feed.textContent = `${s.info.bossName} 已被擊敗。`;
       setTimeout(() => finishTownBossBattle(true), 1450);
     }
   }
@@ -1530,7 +1528,8 @@
     const moveEl = document.getElementById("res-floor-move");
     const dlgEl = document.getElementById("res-boss-dialogue");
     moveEl.className = "floor-movement-banner";
-    dlgEl.classList.remove("hidden");
+    dlgEl.classList.add("hidden");
+    dlgEl.textContent = "";
 
     const conquered = bossDefeated && acc >= 50;
     if (conquered) {
@@ -1539,38 +1538,30 @@
         const hsNow = progress.conqueredHS.length;
         moveEl.classList.add("skip");
         moveEl.textContent = hsNow === 16
-          ? `👑 星界高中全制霸！你已將全部 16 座高中主題城鎮翻成我方藍方！`
-          : `🔵 星界城鎮插旗成功！「${s.info.name}」已翻轉為我方藍色領土（星界進度 ${hsNow}/16）！`;
-        dlgEl.textContent = `👿 ${s.info.bossName}：「可惡……連星界城鎮『${s.info.name}』都被你攻陷了！」`;
+          ? "高中星界 16 鎮已全數佔領。"
+          : `已佔領「${s.info.name}」（星界進度 ${hsNow}/16）。`;
       } else {
         if (!progress.conqueredThemes.includes(s.info.theme)) progress.conqueredThemes.push(s.info.theme);
         const nowCnt = progress.conqueredThemes.length;
-        const nextBoss = getDynamicBossSpec(nowCnt, false, 0);
         moveEl.classList.add("skip");
         moveEl.textContent = nowCnt === 14
-          ? `👑 全大陸統一！你已將全部 14 座主題城鎮翻成我方藍方！`
-          : `🔵 領土佔領成功！「${s.info.name}」翻轉為我方藍色（目前佔領 ${nowCnt}/14 鎮）！`;
-        dlgEl.textContent = nowCnt >= 7 && !s.info.hasGuard
-          ? `👿 ${s.info.bossName}：「哼，已佔領半壁江山了嗎？剩餘紅方領土將進化為【${nextBoss.bossName}】並覺醒六角魔盾格擋！」`
-          : `👿 ${s.info.bossName}：「算你厲害！我先撤退至其餘紅方據點重整旗鼓，有種把全地圖都翻藍吧！」`;
+          ? "國中 14 鎮已全數佔領。"
+          : `已佔領「${s.info.name}」（國中進度 ${nowCnt}/14）。`;
       }
     } else {
       moveEl.classList.add("drop");
       moveEl.textContent = bossDefeated
-        ? `🔴 雖然擊倒魔王，但答對率 ${acc}% < 50%，「${s.info.name}」仍由紅方守住（已佔領的其他藍方領土不受影響）！`
-        : `🔴 討伐失利！「${s.info.name}」仍由紅方魔王佔領（已佔領的其他藍方領土不受影響），整裝再戰吧！`;
-      dlgEl.textContent = acc >= 75
-        ? `👿 ${s.info.bossName}：「答對率雖高，但出招太慢啦！『${s.info.name}』的魔能倒數可不等人，加快節奏再來攻城！」`
-        : `👿 ${s.info.bossName}：「哈哈！失誤的單字我都送進中央『${s.info.isHS ? "星界錯題黑堡" : "錯題黑堡"}』啦，先清完弱點再來挑戰我吧！」`;
+        ? `答對率 ${acc}% 低於 50%，「${s.info.name}」尚未佔領。`
+        : `未擊敗魔王，「${s.info.name}」仍由紅方駐守。`;
     }
 
     addXP(xpGain);
     checkAutoBadges();
     saveProgress();
 
-    document.getElementById("res-trophy").textContent = conquered ? "🏰" : "🛡️";
-    document.getElementById("res-title").textContent = conquered ? `成功佔領「${s.info.name}」！` : "攻城失利・整裝再戰";
-    document.getElementById("res-subtitle").textContent = `斬擊 ${s.slashes} 次 · 破盾大招 ${s.ults} 次 · 魔王格擋 ${s.bossBlocks} 次 · 連續保級 ${progress.streakDays} 天`;
+    document.getElementById("res-trophy").textContent = conquered ? "勝" : "敗";
+    document.getElementById("res-title").textContent = conquered ? `已佔領「${s.info.name}」` : `未通過「${s.info.name}」`;
+    document.getElementById("res-subtitle").textContent = `斬擊 ${s.slashes} · 大招 ${s.ults} · 格擋 ${s.bossBlocks} · 連續打卡 ${progress.streakDays} 天`;
     document.getElementById("res-acc").textContent = acc + "%";
     document.getElementById("res-score").textContent = `${s.correct}/${s.correct + s.wrong}`;
     document.getElementById("res-speed").textContent = `${Math.floor(elapsedSec / 60)}:${String(elapsedSec % 60).padStart(2, "0")}`;
@@ -1578,7 +1569,7 @@
 
     const gradBox = document.getElementById("res-graduated-box");
     if (s.graduatedWords.length) {
-      gradBox.textContent = `🎓 錯題畢業（連對 3 次移出錯題黑堡）：${s.graduatedWords.map((w) => w.word).join(", ")}`;
+      gradBox.textContent = `錯題畢業（連對 3 次）：${s.graduatedWords.map((w) => w.word).join(", ")}`;
       gradBox.classList.remove("hidden");
     } else gradBox.classList.add("hidden");
 
@@ -1594,13 +1585,13 @@
     const nextNode = getTerritoryNode(nextNodeId);
     selectedNodeId = nextNode.id;
     nextBtn.dataset.nodeId = nextNode.id;
-    nextBtn.textContent = conquered ? `⚔️ 進軍紅方據點：${nextNode.name}` : `⚔️ 再次討伐 ${nextNode.name}`;
+    nextBtn.textContent = conquered ? `挑戰下一鎮：${nextNode.name}` : `再次挑戰 ${nextNode.name}`;
 
     const wrongBtn = document.getElementById("btn-quiz-review-wrong");
     const targetRealm = s.info.isHS ? "hs" : "jh";
     const realmWrongCnt = Object.keys(getWrongBankByRealm(targetRealm)).length;
     wrongBtn.dataset.realm = targetRealm;
-    wrongBtn.textContent = s.info.isHS ? `🌌 特訓星界錯題黑堡 (${realmWrongCnt})` : `🎯 特訓國中錯題黑堡 (${realmWrongCnt})`;
+    wrongBtn.textContent = s.info.isHS ? `清剿高中錯題 (${realmWrongCnt})` : `清剿國中錯題 (${realmWrongCnt})`;
     wrongBtn.classList.toggle("hidden", realmWrongCnt === 0);
     showLadderSubView("result");
   }
@@ -1619,7 +1610,7 @@
     const ids = Object.keys(bank);
     const pool = shuffle(ids.map((id) => vocabById.get(id)).filter(Boolean));
     if (!pool.length) {
-      showToast(r === "hs" ? "🌌 星界錯題黑堡已淨化！快去星界攻打紅方城鎮吧 🔵" : "⚔️ 國中錯題黑堡已淨化！快去大地圖攻打紅方城鎮吧 🔵");
+      showToast(r === "hs" ? "高中錯題黑堡目前無錯題" : "國中錯題黑堡目前無錯題");
       return;
     }
 
@@ -1630,7 +1621,7 @@
       timeLimit: 15, timeLeft: 15, answered: false, startTs: 0, history: [], wrongRecords: [], graduatedWords: [],
     };
     const stageBadge = document.getElementById("quiz-stage-badge");
-    if (stageBadge) stageBadge.textContent = r === "hs" ? "🌌 星界錯題黑堡清剿" : "⚔️ 國中錯題黑堡清剿";
+    if (stageBadge) stageBadge.textContent = r === "hs" ? "高中錯題清剿" : "國中錯題清剿";
     showLadderSubView("wrong_drill");
     renderWrongQuestion();
   }
@@ -1651,8 +1642,8 @@
     const bank = getWrongBankByRealm(s.realm);
     const wbEntry = bank[String(q.target.id)];
     const wbBar = document.getElementById("quiz-wrong-streak-bar");
-    const citName = s.realm === "hs" ? "🌌 星界錯題黑堡" : "⚔️ 錯題黑堡";
-    if (wbEntry) { wbBar.textContent = `${citName}清剿｜目前連對進度：${wbEntry.streak} / 3（達 3 次自動移出！）`; wbBar.classList.remove("hidden"); }
+    const citName = s.realm === "hs" ? "高中錯題黑堡" : "國中錯題黑堡";
+    if (wbEntry) { wbBar.textContent = `${citName} · 連對 ${wbEntry.streak} / 3（滿 3 次移出）`; wbBar.classList.remove("hidden"); }
     else wbBar.classList.add("hidden");
 
     document.getElementById("quiz-prompt-area").innerHTML = renderPromptHTML(q, false);
@@ -1710,8 +1701,8 @@
       if (wb.graduated) { s.graduatedWords.push(q.target); SFX.badge(); }
       fb.classList.add("ok");
       document.getElementById("quiz-fb-main").textContent = wb.graduated
-        ? `🎉 連續答對 3 次！已將「${q.target.word}」移出${citName}！`
-        : `✅ 答對！目前錯題連對進度 ${wb.streak} / 3`;
+        ? `連對 3 次，「${q.target.word}」已移出${citName}`
+        : `答對 · 連對進度 ${wb.streak} / 3`;
     } else {
       SFX.wrong();
       s.combo = 0; s.score = Math.max(0, s.score - 30);
@@ -1719,12 +1710,12 @@
       s.wrongRecords.push(buildErrorRecord(q, chosenIdx, citName));
       fb.classList.add("bad");
       document.getElementById("quiz-fb-main").textContent = chosenIdx === -1
-        ? `⏰ 時間到！正解：${q.target.word}（${q.target.zh}）`
-        : `❌ 答錯（連對歸零）｜ 正解：${q.target.word}（${q.target.zh}）`;
+        ? `超時 · 正解：${q.target.word}（${q.target.zh}）`
+        : `答錯（連對歸零）· 正解：${q.target.word}（${q.target.zh}）`;
     }
     document.getElementById("quiz-score").textContent = s.score;
     document.getElementById("quiz-fb-extra").innerHTML =
-      (q.target.example_en ? `解析：<strong>${q.target.example_en}</strong> ${q.target.example_zh || ""}` : "") +
+      (q.target.example_en ? `例句：<strong>${q.target.example_en}</strong> ${q.target.example_zh || ""}` : "") +
       ` <button class="btn btn-ghost btn-xs" id="fb-speak-btn" type="button" style="margin-left:6px;">🔊 發音</button>`;
     document.getElementById("fb-speak-btn").addEventListener("click", () => speakText(q.target.example_en || q.target.word));
     s.history.push({ word: q.target, isRight });
@@ -1742,22 +1733,22 @@
     addXP(xp); checkAutoBadges(); saveProgress(); SFX.win();
 
     const remCnt = Object.keys(getWrongBankByRealm(s.realm)).length;
-    document.getElementById("res-trophy").textContent = remCnt === 0 ? "🔵" : "🎯";
-    document.getElementById("res-title").textContent = remCnt === 0 ? `${citName}淨化成功！` : `${citName}清剿完成！`;
+    document.getElementById("res-trophy").textContent = remCnt === 0 ? "清" : "訓";
+    document.getElementById("res-title").textContent = remCnt === 0 ? `${citName}已淨化` : `${citName}清剿完成`;
     const moveEl = document.getElementById("res-floor-move");
     moveEl.className = "floor-movement-banner" + (remCnt === 0 ? " skip" : "");
     moveEl.textContent = remCnt === 0
-      ? `🔵 錯題全數清空！中央「${citName}」已翻轉為我方藍方領土！`
-      : `⚔️ 今日已打卡保級 · ${citName}尚餘 ${remCnt} 題（清空即翻藍！）`;
+      ? `錯題已清空，「${citName}」翻轉為我方領土。`
+      : `今日已打卡 · ${citName}尚餘 ${remCnt} 題。`;
     document.getElementById("res-boss-dialogue").classList.add("hidden");
-    document.getElementById("res-subtitle").textContent = `本場答對率 ${acc}%`;
+    document.getElementById("res-subtitle").textContent = `正確率 ${acc}%`;
     document.getElementById("res-acc").textContent = acc + "%";
     document.getElementById("res-score").textContent = `${s.correctCount}/${s.questions.length}`;
     document.getElementById("res-speed").textContent = "清剿";
     document.getElementById("res-xp").textContent = "+" + xp;
 
     const gradBox = document.getElementById("res-graduated-box");
-    if (s.graduatedWords.length) { gradBox.textContent = `🎓 錯題畢業（連對 3 次移出）：${s.graduatedWords.map((w) => w.word).join(", ")}`; gradBox.classList.remove("hidden"); }
+    if (s.graduatedWords.length) { gradBox.textContent = `錯題畢業（連對 3 次）：${s.graduatedWords.map((w) => w.word).join(", ")}`; gradBox.classList.remove("hidden"); }
     else gradBox.classList.add("hidden");
 
     renderSingleErrorSummary(document.getElementById("res-review-list"), s.wrongRecords);
@@ -1766,11 +1757,11 @@
     const townList = (isHS ? MAP_TOWNS_HS : MAP_TOWNS_JH).filter((t) => !t.isWrongCitadel);
     const redTown = townList.find((t) => isHS ? !progress.conqueredHS.includes(t.id) : !progress.conqueredThemes.includes(t.theme)) || townList[0];
     nextBtn.dataset.nodeId = redTown.id;
-    nextBtn.textContent = `⚔️ 出征討伐 ${redTown.name}`;
+    nextBtn.textContent = `挑戰 ${redTown.name}`;
 
     const wrongBtn = document.getElementById("btn-quiz-review-wrong");
     wrongBtn.dataset.realm = s.realm;
-    wrongBtn.textContent = isHS ? `🌌 繼續清剿星界黑堡 (${remCnt})` : `🎯 繼續清剿國中黑堡 (${remCnt})`;
+    wrongBtn.textContent = isHS ? `繼續清剿高中錯題 (${remCnt})` : `繼續清剿國中錯題 (${remCnt})`;
     wrongBtn.classList.toggle("hidden", remCnt === 0);
     showLadderSubView("result");
   }
@@ -1813,8 +1804,8 @@
     const btn = document.getElementById("btn-toggle-visual");
     track.classList.toggle("style-tug", style === "tug");
     track.classList.toggle("style-fire", style !== "tug");
-    core.textContent = style === "tug" ? "🪢" : "🔥";
-    btn.textContent = style === "tug" ? "🔥 切換雙龍對噴" : "🪢 切換拔河視覺";
+    core.textContent = "VS";
+    btn.textContent = style === "tug" ? "切換對噴視覺" : "切換拔河視覺";
     if (battle) battle.visualStyle = style;
     if (dragonArena) dragonArena.setVisualStyle(style);
   }
@@ -1831,27 +1822,27 @@
     if (scopeType === "jh_all") {
       pool = vocabDB.slice();
       distractorPool = vocabDB;
-      scopeLabel = "📘 國中全範圍";
+      scopeLabel = "國中全範圍";
     } else if (scopeType === "jh_theme") {
       const th = scopeDetail || THEMES[0].name;
       pool = vocabDB.filter((w) => w.theme === th);
       distractorPool = vocabDB;
-      scopeLabel = `🏘️ 國中・${th}`;
+      scopeLabel = `國中・${th}`;
     } else if (scopeType === "hs_all") {
       pool = hsExtraDB.slice();
       distractorPool = hsExtraDB;
-      scopeLabel = "🌌 高中全範圍 (Lv1–6)";
+      scopeLabel = "高中全範圍 (Lv1–6)";
     } else if (scopeType === "hs_level") {
       const lv = scopeDetail || "4";
       if (lv === "all_1_3") {
         pool = hsExtraDB.filter((w) => Number(w.hs_level) >= 1 && Number(w.hs_level) <= 3);
-        scopeLabel = "🎚️ 高中 Lv1–Lv3 基礎";
+        scopeLabel = "高中 Lv1–Lv3";
       } else if (lv === "all_5_6") {
         pool = hsExtraDB.filter((w) => Number(w.hs_level) >= 5 && Number(w.hs_level) <= 6);
-        scopeLabel = "🎚️ 高中 Lv5–Lv6 進階";
+        scopeLabel = "高中 Lv5–Lv6";
       } else {
         pool = hsExtraDB.filter((w) => String(w.hs_level) === String(lv));
-        scopeLabel = `🎚️ 高中 Level ${lv}`;
+        scopeLabel = `高中 Level ${lv}`;
       }
       distractorPool = hsExtraDB;
     } else if (scopeType === "hs_theme") {
@@ -1859,17 +1850,17 @@
       const town = MAP_TOWNS_HS.find((t) => t.theme === th);
       pool = hsExtraDB.filter((w) => w.theme === th);
       distractorPool = hsExtraDB;
-      scopeLabel = `🏰 高中・${town ? town.name : th}（${th}）`;
+      scopeLabel = `高中・${town ? town.name : th}`;
     } else {
       pool = [...vocabDB, ...hsExtraDB];
       distractorPool = pool;
-      scopeLabel = "🔥 國高中全混大亂鬥";
+      scopeLabel = "國高中混合";
     }
 
     const diffMap = {
-      basic:      { label: "初階（30%克漏＋插圖）", clozeRatio: 0.30, forceClozeOnly: false },
-      advanced:   { label: "進階（75%克漏＋插圖）", clozeRatio: 0.75, forceClozeOnly: false },
-      pure_cloze: { label: "魔鬼純英（100%無中文克漏）", clozeRatio: 1.0, forceClozeOnly: true },
+      basic:      { label: "初階（30% 克漏）", clozeRatio: 0.30, forceClozeOnly: false },
+      advanced:   { label: "進階（75% 克漏）", clozeRatio: 0.75, forceClozeOnly: false },
+      pure_cloze: { label: "純英克漏（100%）", clozeRatio: 1.0, forceClozeOnly: true },
     };
     const dSpec = diffMap[difficulty] || diffMap.advanced;
 
@@ -1898,35 +1889,34 @@
 
     if (st === "jh_theme") {
       wrap.classList.remove("hidden");
-      lbl.textContent = "選擇國中主題（14 選 1）";
+      lbl.textContent = "國中主題";
       detailSel.innerHTML = THEMES.map((t) => {
         const cnt = vocabDB.filter((w) => w.theme === t.name).length;
-        return `<option value="${t.name}">${t.icon} ${t.name}（${cnt} 字）</option>`;
+        return `<option value="${t.name}">${t.name}（${cnt} 字）</option>`;
       }).join("");
       if ([...detailSel.options].some((o) => o.value === prevVal)) detailSel.value = prevVal;
     } else if (st === "hs_level") {
       wrap.classList.remove("hidden");
-      lbl.textContent = "選擇高中級別（Lv1–Lv6）";
+      lbl.textContent = "高中級別";
       const c13 = hsExtraDB.filter((w) => w.hs_level >= 1 && w.hs_level <= 3).length;
       const c56 = hsExtraDB.filter((w) => w.hs_level >= 5 && w.hs_level <= 6).length;
       const lvOpts = [
-        `<option value="all_1_3">🟢 基礎混合 Lv1–Lv3（${c13} 字）</option>`,
+        `<option value="all_1_3">基礎 Lv1–Lv3（${c13} 字）</option>`,
         ...[1, 2, 3, 4, 5, 6].map((lv) => {
           const cnt = hsExtraDB.filter((w) => Number(w.hs_level) === lv).length;
-          const tag = lv === 4 ? "・學測核心" : lv >= 5 ? "・高階挑戰" : "・基礎銜接";
-          return `<option value="${lv}">Level ${lv}${tag}（${cnt} 字）</option>`;
+          return `<option value="${lv}">Level ${lv}（${cnt} 字）</option>`;
         }),
-        `<option value="all_5_6">🔥 進階混合 Lv5–Lv6（${c56} 字）</option>`,
+        `<option value="all_5_6">進階 Lv5–Lv6（${c56} 字）</option>`,
       ];
       detailSel.innerHTML = lvOpts.join("");
       if ([...detailSel.options].some((o) => o.value === prevVal)) detailSel.value = prevVal;
       else detailSel.value = "4";
     } else if (st === "hs_theme") {
       wrap.classList.remove("hidden");
-      lbl.textContent = "選擇高中主題（16 選 1）";
+      lbl.textContent = "高中主題";
       detailSel.innerHTML = MAP_TOWNS_HS.filter((t) => !t.isWrongCitadel).map((t) => {
         const cnt = hsExtraDB.filter((w) => w.theme === t.theme).length;
-        return `<option value="${t.theme}">${t.icon} ${t.name}｜${t.theme}（${cnt} 字）</option>`;
+        return `<option value="${t.theme}">${t.name} · ${t.theme}（${cnt} 字）</option>`;
       }).join("");
       if ([...detailSel.options].some((o) => o.value === prevVal)) detailSel.value = prevVal;
     } else {
@@ -1941,7 +1931,7 @@
     if (!sumEl) return;
     const meta = getBattlePoolAndMeta();
     const imgCnt = meta.pool.filter((w) => !!w.image_file).length;
-    sumEl.textContent = `📚 目前題庫：${meta.scopeLabel}（共 ${meta.pool.length.toLocaleString()} 字・含 ${imgCnt} 張插圖）｜出題：${meta.diffLabel}`;
+    sumEl.textContent = `題庫：${meta.scopeLabel}（${meta.pool.length.toLocaleString()} 字・${imgCnt} 圖）· ${meta.diffLabel}`;
   }
 
   function drawIndependentQuestion(pid) {
@@ -1992,7 +1982,7 @@
       document.getElementById(`b-p${pid}-fire-btn`).disabled = p.energy < 100 || b.finished;
       document.getElementById(`b-p${pid}-ult-btn`).disabled = p.energy < 200 || b.finished;
       const cEl = document.getElementById(`b-p${pid}-combo`);
-      if (p.combo >= 2) { cEl.textContent = `🔥${p.combo}`; cEl.classList.remove("hidden"); }
+      if (p.combo >= 2) { cEl.textContent = `${p.combo} 連擊`; cEl.classList.remove("hidden"); }
       else cEl.classList.add("hidden");
     });
   }
@@ -2027,13 +2017,13 @@
       },
     };
     document.getElementById("b-mode-pill").textContent = `${meta.scopeLabel} · ${meta.diffLabel}`;
-    document.getElementById("b-hp-p1-name").textContent = "🔥 " + p1Name;
-    document.getElementById("b-hp-p2-name").textContent = "⚡ " + p2Name;
+    document.getElementById("b-hp-p1-name").textContent = p1Name;
+    document.getElementById("b-hp-p2-name").textContent = p2Name;
     document.getElementById("b-hp-p1-max").textContent = maxHp;
     document.getElementById("b-hp-p2-max").textContent = maxHp;
     document.getElementById("b-p1-label").textContent = p1Name;
     document.getElementById("b-p2-label").textContent = p2Name;
-    document.getElementById("battle-feed").textContent = "🐉 像素雙龍對決開始！答對 5 題滿 100% 噴火，存滿 200% 轟出必中超級烈焰！";
+    document.getElementById("battle-feed").textContent = "對戰開始 · 100% 噴火、200% 必中大招";
 
     showBattlePanel("play");
     const arena = ensureDragonArena();
@@ -2047,7 +2037,7 @@
     battleClockId = setInterval(() => {
       if (!battle || battle.finished) return;
       const sec = Math.floor((Date.now() - battle.startTs) / 1000);
-      document.getElementById("b-clock-pill").textContent = `⏱️ ${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      document.getElementById("b-clock-pill").textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
     }, 500);
   }
 
@@ -2068,7 +2058,7 @@
       if (p.combo > p.maxCombo) p.maxCombo = p.combo;
       p.energy = Math.min(200, p.energy + 20);
       statusEl.className = "bp-status";
-      statusEl.textContent = p.energy >= 200 ? "☄️ 能量 200% MAX！立即放必中大招！" : p.energy >= 100 ? "🔥 噴火就緒！可噴火或憋 200%！" : `✅ 答對！能量 +20%（${p.energy}%）`;
+      statusEl.textContent = p.energy >= 200 ? "能量 200% · 可施放必中大招" : p.energy >= 100 ? "噴火就緒（100%），或繼續存滿 200%" : `答對 · 能量 +20%（${p.energy}%）`;
       updateBattleHUD();
       p.cooldownTimer = setTimeout(() => { if (!battle || battle.finished) return; p.locked = false; drawIndependentQuestion(pid); }, 240);
     } else {
@@ -2079,14 +2069,14 @@
       recordMistake(q.target.id, tag);
       saveProgress();
       statusEl.className = "bp-status cooldown";
-      statusEl.textContent = `❌ 答錯（正解：${q.target.word}）能量 -20% · 已收錄錯題黑堡`;
+      statusEl.textContent = `答錯（正解：${q.target.word}）能量 -20%`;
       document.getElementById(`b-p${pid}-pane`).classList.add("shake");
       setTimeout(() => document.getElementById(`b-p${pid}-pane`).classList.remove("shake"), 280);
       updateBattleHUD();
       p.cooldownTimer = setTimeout(() => {
         if (!battle || battle.finished) return;
         p.locked = false; statusEl.className = "bp-status";
-        statusEl.textContent = pid === 1 ? "鍵盤 A / S / D / F 或點擊作答" : "鍵盤 J / K / L / ; 或點擊作答";
+        statusEl.textContent = pid === 1 ? "A / S / D / F 或點擊作答" : "J / K / L / ; 或點擊作答";
         drawIndependentQuestion(pid);
       }, 1200);
     }
@@ -2104,8 +2094,8 @@
       def.hp = Math.max(0, def.hp - dmg);
       SFX.ult(); unlockBadge("ult_blast");
       if (dragonArena) dragonArena.triggerUltimate(pid, dmg);
-      triggerClashFX("fx-ult", `☄️ ${atk.name} 必中超級烈焰！狂轟 -${dmg} HP！`);
-      feed.textContent = `☄️ 【必中大招】${atk.name} 釋放 200% 超級烈焰！無視格擋與啞火，重創 ${def.name} -${dmg} HP！`;
+      triggerClashFX("fx-ult", `${atk.name} 大招 -${dmg} HP`);
+      feed.textContent = `大招｜${atk.name} 超級烈焰命中 ${def.name} -${dmg} HP`;
     } else {
       if (atk.energy < 100) return;
       atk.energy -= 100; atk.fires += 1;
@@ -2113,19 +2103,19 @@
       if (roll < 0.15) {
         atk.misfires += 1; SFX.misfire();
         if (dragonArena) dragonArena.triggerMisfire(pid);
-        triggerClashFX("fx-misfire", `💨 啞火！${atk.name} 噴出一團黑煙！`);
-        feed.textContent = `💨 【啞火】${atk.name} 的巨龍噴火咳嗽冒黑煙，造成 0 點傷害！`;
+        triggerClashFX("fx-misfire", `啞火 · ${atk.name}`);
+        feed.textContent = `啞火｜${atk.name} 攻擊失敗（0 傷害）`;
       } else if (roll < 0.35) {
         def.blocked += 1; SFX.block();
         if (dragonArena) dragonArena.triggerBlock(pid);
-        triggerClashFX("fx-block", `🛡️ 完美格擋！${def.name} 展開能量護盾！`);
-        feed.textContent = `🛡️ 【完美格擋】${def.name} 的巨龍展開六角能量護盾，彈開了火球！`;
+        triggerClashFX("fx-block", `${def.name} 格擋`);
+        feed.textContent = `格擋｜${def.name} 擋下火球`;
       } else {
         const crit = atk.combo >= 5; const dmg = crit ? 160 : 120;
         def.hp = Math.max(0, def.hp - dmg); SFX.fire();
         if (dragonArena) dragonArena.triggerFireHit(pid, dmg, crit);
-        triggerClashFX(pid === 1 ? "fx-fire-p1" : "fx-fire-p2", `${crit ? "💥 暴擊噴火！" : "🔥 噴火命中！"} ${def.name} -${dmg} HP！`);
-        feed.textContent = `${crit ? "💥 【連擊暴擊】" : "🔥 【噴火命中】"}${atk.name} 吐出烈焰重擊 ${def.name}，扣減 ${dmg} HP！`;
+        triggerClashFX(pid === 1 ? "fx-fire-p1" : "fx-fire-p2", `${crit ? "暴擊 " : ""}${def.name} -${dmg} HP`);
+        feed.textContent = `${crit ? "暴擊｜" : "命中｜"}${atk.name} 擊中 ${def.name} -${dmg} HP`;
       }
     }
     updateBattleHUD();
@@ -2145,19 +2135,19 @@
     if (!winnerId) winnerId = p1.hp > p2.hp ? 1 : p2.hp > p1.hp ? 2 : 0;
 
     progress.battlesCompleted += 1; addXP(60); checkAutoBadges(); saveProgress();
-    document.getElementById("br-winner-title").textContent = winnerId === 1 ? `👑 ${p1.name} K.O. 獲勝！` : winnerId === 2 ? `👑 ${p2.name} K.O. 獲勝！` : "🤝 勢均力敵・平手！";
-    document.getElementById("br-subtitle").textContent = `對戰耗時 ${Math.floor(sec / 60)} 分 ${sec % 60} 秒 · 獲得 +60 經驗值`;
+    document.getElementById("br-winner-title").textContent = winnerId === 1 ? `${p1.name} 獲勝` : winnerId === 2 ? `${p2.name} 獲勝` : "平手";
+    document.getElementById("br-subtitle").textContent = `對戰 ${Math.floor(sec / 60)} 分 ${sec % 60} 秒 · +60 XP`;
     document.getElementById("br-p1-card").classList.toggle("winner", winnerId === 1);
     document.getElementById("br-p2-card").classList.toggle("winner", winnerId === 2);
 
     const fmt = (p) => {
       const t = p.correct + p.wrong; const a = t ? Math.round((p.correct / t) * 100) : 0;
-      return `答對 ${p.correct}/${t}（${a}%）· 最高 ${p.maxCombo} 連擊<br/>🔥 噴火 ${p.fires}（💨啞火 ${p.misfires}）· ☄️大招 ${p.ults} · 🛡️格擋 ${p.blocked}`;
+      return `答對 ${p.correct}/${t}（${a}%）· 最高 ${p.maxCombo} 連擊<br/>噴火 ${p.fires}（啞火 ${p.misfires}）· 大招 ${p.ults} · 格擋 ${p.blocked}`;
     };
-    document.getElementById("br-p1-name").textContent = "🔥 " + p1.name;
+    document.getElementById("br-p1-name").textContent = p1.name;
     document.getElementById("br-p1-hp").textContent = `${p1.hp} / ${b.maxHp} HP`;
     document.getElementById("br-p1-stats").innerHTML = fmt(p1);
-    document.getElementById("br-p2-name").textContent = "⚡ " + p2.name;
+    document.getElementById("br-p2-name").textContent = p2.name;
     document.getElementById("br-p2-hp").textContent = `${p2.hp} / ${b.maxHp} HP`;
     document.getElementById("br-p2-stats").innerHTML = fmt(p2);
 
@@ -2195,7 +2185,7 @@
     if (mgrPage > totalPages) mgrPage = totalPages;
     const pageRows = rows.slice((mgrPage - 1) * MGR_PAGE_SIZE, mgrPage * MGR_PAGE_SIZE);
 
-    document.getElementById("mgr-count-info").textContent = `顯示 ${rows.length.toLocaleString()} 筆（國中 ${vocabDB.length.toLocaleString()} 字＋高中 ${hsExtraDB.length.toLocaleString()} 字＝共 ${(vocabDB.length + hsExtraDB.length).toLocaleString()} 字 · 官方唯讀）`;
+    document.getElementById("mgr-count-info").textContent = `顯示 ${rows.length.toLocaleString()} / ${(vocabDB.length + hsExtraDB.length).toLocaleString()} 筆`;
     document.getElementById("mgr-page-info").textContent = `${mgrPage} / ${totalPages}`;
 
     const tbody = document.getElementById("mgr-tbody");
@@ -2211,14 +2201,14 @@
           <td><strong>${escapeHtml(w.zh)}</strong></td>
           <td>
             <span class="pill ${isHS ? "pill-theme" : w.floor <= 10 ? "pill-green" : "pill-blue"}">${isHS ? "高中 Lv." + w.hs_level : w.floor + "階"}</span>
-            <div class="muted-text" style="font-size:0.74rem;margin-top:2px;">${isHS ? "星界高中" : "會考 " + (w.exam_freq || 0) + " 次"}</div>
+            <div class="muted-text" style="font-size:0.74rem;margin-top:2px;">${isHS ? "高中" : "會考 " + (w.exam_freq || 0) + " 次"}</div>
           </td>
           <td>${escapeHtml(w.theme)}</td>
           <td class="tbl-example">${w.example_en ? `<div>${escapeHtml(w.example_en)}</div>` : `<span style="color:var(--ink-light)">尚無例句</span>`}${w.example_zh ? `<div style="color:var(--ink-light)">${escapeHtml(w.example_zh)}</div>` : ""}</td>
           <td>
             <div class="tbl-actions">
               <button class="btn btn-ghost btn-xs" data-speak="${escapeHtml(w.word)}" type="button" title="朗讀發音">🔊</button>
-              <button class="btn btn-danger-soft btn-xs" data-report="${w.id}" type="button" title="回報單字錯誤">🐛 回報</button>
+              <button class="btn btn-danger-soft btn-xs" data-report="${w.id}" type="button" title="回報錯誤">回報</button>
             </div>
           </td>
         </tr>`;
@@ -2232,7 +2222,7 @@
     if (!wordObj) return;
     reportingWord = wordObj;
     const isHS = isHsWord(wordObj);
-    const realmText = isHS ? `高中星界 Level ${wordObj.hs_level || ""}` : `國中第 ${wordObj.floor || 1} 階`;
+    const realmText = isHS ? `高中 Level ${wordObj.hs_level || ""}` : `國中第 ${wordObj.floor || 1} 階`;
     document.getElementById("rep-word-summary").innerHTML = `
       <div class="rep-ws-top">
         <strong>${escapeHtml(wordObj.word)}</strong>
@@ -2240,8 +2230,8 @@
         <span>${escapeHtml(wordObj.zh)}</span>
         <span class="pill ${isHS ? "pill-theme" : "pill-green"}" style="margin-left:auto;">${escapeHtml(realmText)}</span>
       </div>
-      <div class="rep-ws-meta">編號 #${wordObj.id} · 主題：${escapeHtml(wordObj.theme || "")}</div>
-      ${wordObj.example_en ? `<div class="rep-ws-ex">例句：${escapeHtml(wordObj.example_en)}${wordObj.example_zh ? `<br/>翻譯：${escapeHtml(wordObj.example_zh)}` : ""}</div>` : ""}`;
+      <div class="rep-ws-meta">#${wordObj.id} · ${escapeHtml(wordObj.theme || "")}</div>
+      ${wordObj.example_en ? `<div class="rep-ws-ex">${escapeHtml(wordObj.example_en)}${wordObj.example_zh ? `<br/>${escapeHtml(wordObj.example_zh)}` : ""}</div>` : ""}`;
     document.getElementById("rep-type").value = "中文釋義有誤";
     document.getElementById("rep-detail").value = "";
     document.getElementById("report-modal").classList.remove("hidden");
@@ -2281,7 +2271,7 @@
     const lines = [fields.join(","), ...vocabDB.map((w) => fields.map((f) => esc(w[f])).join(","))];
     const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vocab_master.csv"; a.click();
-    showToast("已匯出 vocab_master.csv 參考檔", "success");
+    showToast("已匯出 vocab_master.csv", "success");
   }
 
   // ---------- Keyboard Shortcuts ----------
@@ -2333,7 +2323,7 @@
       soundEnabled = !soundEnabled;
       localStorage.setItem(STORAGE_SOUND_KEY, soundEnabled ? "on" : "off");
       renderHeaderStats();
-      showToast(soundEnabled ? "🔊 音效已開啟" : "🔇 音效已靜音");
+      showToast(soundEnabled ? "音效已開啟" : "音效已靜音");
     });
 
     document.getElementById("btn-dismiss-decay").addEventListener("click", () => {
@@ -2379,13 +2369,13 @@
     document.getElementById("btn-toggle-insights").addEventListener("click", (e) => {
       const dr = document.getElementById("insights-drawer");
       const open = dr.classList.toggle("hidden") === false;
-      e.currentTarget.textContent = open ? "📊 收合詳細統計" : "📊 成就與詳細統計";
+      e.currentTarget.textContent = open ? "收合統計" : "成就與統計";
     });
 
     document.getElementById("btn-export-progress").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(progress, null, 2)], { type: "application/json" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vocab_adventure_progress_v71.json"; a.click();
-      showToast("已下載進度備份檔", "success");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "vocab_adventure_progress.json"; a.click();
+      showToast("已下載進度檔", "success");
     });
     document.getElementById("input-import-progress").addEventListener("change", (e) => {
       const f = e.target.files[0]; if (!f) return;
@@ -2397,7 +2387,7 @@
             window.SaveSync.handleImportedProgress("匯入 JSON 備份", parsed);
           } else {
             replaceProgress(parsed);
-            showToast("進度還原成功！", "success");
+            showToast("進度已還原", "success");
           }
         } catch { showToast("備份檔格式錯誤"); }
       };
@@ -2441,14 +2431,14 @@
     document.getElementById("fc-mark-mastered").addEventListener("click", () => {
       if (!fcDeck[fcIdx]) return;
       const w = fcDeck[fcIdx]; markMastered(w.id); addXP(5); checkAutoBadges(); saveProgress(); SFX.correct();
-      showToast(`✅ 已掌握「${w.word}」(+5 XP)`, "success");
+      showToast(`已掌握「${w.word}」(+5 XP)`, "success");
       fcIdx = (fcIdx + 1) % fcDeck.length; renderCurrentFlashcard();
     });
     document.getElementById("fc-add-wrong").addEventListener("click", () => {
       if (!fcDeck[fcIdx]) return;
       const w = fcDeck[fcIdx];
       recordMistake(w.id, "字卡"); saveProgress();
-      showToast(`📌 已將「${w.word}」加入${isHsWord(w) ? "星界" : "國中"}錯題黑堡`);
+      showToast(`已將「${w.word}」加入${isHsWord(w) ? "高中" : "國中"}錯題黑堡`);
       renderCurrentFlashcard();
     });
 
@@ -2469,7 +2459,7 @@
       if (!battle) return;
       const next = battle.layout === "tablet" ? "desktop" : "tablet";
       applyBattleLayout(next);
-      showToast(next === "tablet" ? "📱 已切換平板上下對向（上方 180°）" : "💻 已切換電腦左右分割");
+      showToast(next === "tablet" ? "已切換上下對向（上方 180°）" : "已切換左右分割");
     });
     document.getElementById("b-p1-fire-btn").addEventListener("click", () => launchFireAttack(1, false));
     document.getElementById("b-p1-ult-btn").addEventListener("click", () => launchFireAttack(1, true));
@@ -2502,7 +2492,7 @@
       const url = `https://github.com/${REPORT_REPO}/issues/new?labels=vocab-bug&title=${encodeURIComponent(p.title)}&body=${encodeURIComponent(p.body)}`;
       window.open(url, "_blank", "noopener,noreferrer");
       closeReport();
-      showToast("🐙 已開啟預填好的 GitHub Issue 回報頁！送出後將自動通知作者信箱", "success");
+      showToast("已開啟 GitHub 回報頁", "success");
     });
     document.getElementById("rep-submit-email")?.addEventListener("click", () => {
       const p = buildErrorReportPayload();
@@ -2510,7 +2500,7 @@
       const mailUrl = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(p.title)}&body=${encodeURIComponent(p.body)}`;
       window.location.href = mailUrl;
       closeReport();
-      showToast(`📧 已為您準備好回報信件（收件人：${REPORT_EMAIL}）`, "success");
+      showToast(`已開啟回報信件（${REPORT_EMAIL}）`, "success");
     });
   }
 

@@ -2465,3 +2465,49 @@ body {
   .save-pill-tag { display: none; }
   .profile-save-pill { padding: 0.24rem 0.5rem; font-size: 0.74rem; }
 }
+
+/* v7.2 Collapsible Rules Accordion */
+.rules-collapse {
+  margin-top: 0.75rem;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #F8FAFC;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.84rem;
+  color: #334155;
+}
+.rules-collapse summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #1E293B;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rules-collapse summary::-webkit-details-marker { display: none; }
+.rules-collapse summary::after {
+  content: "展開";
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.rules-collapse[open] summary::after { content: "收合"; }
+.rules-collapse ul {
+  margin: 0.5rem 0 0.2rem;
+  padding-left: 1.15rem;
+  line-height: 1.6;
+}
+
+/* v7.2 Clean Text Emblem Typography */
+.rank-avatar { font-size: 1.25rem; font-weight: 900; color: #92400E; }
+.theme-icon { font-size: 0.95rem; font-weight: 900; color: #1E3A8A; }
+.badge-ico { font-size: 1.05rem; font-weight: 900; color: #92400E; }
+.result-trophy {
+  width: 60px; height: 60px; margin: 0 auto 0.55rem;
+  border-radius: 18px; background: var(--gold-soft); border: 2px solid #F2D27C;
+  display: grid; place-items: center;
+  font-size: 1.6rem; font-weight: 900; color: #92400E;
+}
+.clash-core { font-size: 0.72rem; font-weight: 900; color: #1E293B; letter-spacing: 0.02em; }
+

@@ -64,10 +64,10 @@
     const blocks = [];
 
     if (etym) {
-      const partsHtml = (etym.parts || []).map((p) => `<span class="etym-part-pill">${esc(p)}</span>`).join(`<span class="etym-plus">＋</span>`);
+      const partsHtml = (etym.parts || []).map((p) => `<span class="etym-part-pill">${esc(p)}</span>`).join(`<span class="etym-plus">+</span>`);
       blocks.push(`
         <div class="fck-block fck-etym">
-          <div class="fck-title">🧩 高中字源拆解 <code>${esc(etym.breakdown)}</code></div>
+          <div class="fck-title">字源拆解 <code>${esc(etym.breakdown)}</code></div>
           <div class="fck-parts">${partsHtml}</div>
           <div class="fck-desc">${esc(etym.origin_story)}</div>
         </div>`);
@@ -77,7 +77,7 @@
       const c = confs[0].group;
       blocks.push(`
         <div class="fck-block fck-conf">
-          <div class="fck-title">🔎 易混淆警戒：<strong>${esc(c.words)}</strong>（${esc(c.trap_type)}）</div>
+          <div class="fck-title">易混淆：<strong>${esc(c.words)}</strong>（${esc(c.trap_type)}）</div>
           <div class="fck-desc">${esc(c.memory_tip)}</div>
         </div>`);
     }
@@ -87,8 +87,8 @@
       const peers = s.group.words.filter((x) => normKey(x.word) !== k).slice(0, 4).map((x) => `${x.word}(${x.zh})`).join(" · ");
       blocks.push(`
         <div class="fck-block fck-syn">
-          <div class="fck-title">🎭 ${esc(s.group.icon)} ${esc(s.group.title)}｜<span class="fck-tag">${esc(s.item.tag)}</span></div>
-          <div class="fck-desc">${esc(s.item.diff)}${peers ? `<br/><span class="muted-text">同群比較：${esc(peers)}</span>` : ""}</div>
+          <div class="fck-title">${esc(s.group.title)} <span class="fck-tag">${esc(s.item.tag)}</span></div>
+          <div class="fck-desc">${esc(s.item.diff)}${peers ? `<br/><span class="muted-text">比較：${esc(peers)}</span>` : ""}</div>
         </div>`);
     }
 
@@ -101,13 +101,13 @@
     const esc = E().escapeHtml;
     const hints = [];
     const etym = etymByWord.get(k);
-    if (etym) hints.push(`🧩 <strong>${esc(etym.breakdown)}</strong>（${esc((etym.parts || []).join(" + "))}）`);
+    if (etym) hints.push(`字源 <strong>${esc(etym.breakdown)}</strong>`);
     const confs = confByWord.get(k);
-    if (confs && confs.length) hints.push(`🔎 易混淆：<strong>${esc(confs[0].group.words)}</strong>（${esc(confs[0].group.trap_type)}）`);
+    if (confs && confs.length) hints.push(`易混淆 <strong>${esc(confs[0].group.words)}</strong>`);
     const syns = synByWord.get(k);
-    if (syns && syns.length) hints.push(`🎭 同義差異［${esc(syns[0].item.tag)}］：${esc(syns[0].item.diff)}`);
+    if (syns && syns.length) hints.push(`同義 [${esc(syns[0].item.tag)}] ${esc(syns[0].item.diff)}`);
     if (!hints.length) return "";
-    return `<div class="err-know-hint">${hints.slice(0, 2).join(" ｜ ")}</div>`;
+    return `<div class="err-know-hint">${hints.slice(0, 2).join(" · ")}</div>`;
   }
 
   /* ------------------------------------------------------------------------
@@ -121,20 +121,20 @@
     const synCat = document.getElementById("lab-syn-cat");
     if (synCat && synCat.options.length === 0) {
       const cats = [...new Set(SYN.map((g) => g.category))];
-      synCat.innerHTML = `<option value="all">全部語意領域（${SYN.length} 組）</option>` +
-        cats.map((c) => `<option value="${c}">${c}（${SYN.filter((g) => g.category === c).length} 組）</option>`).join("");
+      synCat.innerHTML = `<option value="all">全部（${SYN.length} 組）</option>` +
+        cats.map((c) => `<option value="${c}">${c}（${SYN.filter((g) => g.category === c).length}）</option>`).join("");
     }
     const confCat = document.getElementById("lab-conf-cat");
     if (confCat && confCat.options.length === 0) {
       const cats = [...new Set(CONF.map((g) => g.category))];
-      confCat.innerHTML = `<option value="all">全部混淆類型（${CONF.length} 組）</option>` +
-        cats.map((c) => `<option value="${c}">${c}（${CONF.filter((g) => g.category === c).length} 組）</option>`).join("");
+      confCat.innerHTML = `<option value="all">全部（${CONF.length} 組）</option>` +
+        cats.map((c) => `<option value="${c}">${c}（${CONF.filter((g) => g.category === c).length}）</option>`).join("");
     }
     const etymFam = document.getElementById("lab-etym-fam");
     if (etymFam && etymFam.options.length === 0) {
       const fams = [...new Set(ETYM.map((e) => e.root_family))].sort();
-      etymFam.innerHTML = `<option value="all">全部字根／構詞家族（${ETYM.length} 字）</option>` +
-        fams.map((f) => `<option value="${f}">${f}（${ETYM.filter((e) => e.root_family === f).length} 字）</option>`).join("");
+      etymFam.innerHTML = `<option value="all">全部家族（${ETYM.length} 字）</option>` +
+        fams.map((f) => `<option value="${f}">${f}（${ETYM.filter((e) => e.root_family === f).length}）</option>`).join("");
     }
   }
 
@@ -167,14 +167,14 @@
         g.words.some((w) => w.word.toLowerCase().includes(q) || w.zh.toLowerCase().includes(q) || w.diff.toLowerCase().includes(q));
     });
 
-    document.getElementById("lab-syn-count").textContent = `顯示 ${list.length} / ${SYN.length} 組同義詞群`;
+    document.getElementById("lab-syn-count").textContent = `${list.length} / ${SYN.length} 組`;
     const grid = document.getElementById("lab-syn-grid");
-    if (!list.length) { grid.innerHTML = `<div class="muted-text" style="padding:1rem;">找不到符合關鍵字的同義詞群。</div>`; return; }
+    if (!list.length) { grid.innerHTML = `<div class="muted-text" style="padding:1rem;">無符合項目</div>`; return; }
 
     grid.innerHTML = list.map((g) => `
       <article class="lab-card syn-card">
         <div class="lab-card-head">
-          <div class="lab-card-title"><span>${esc(g.icon)}</span><strong>${esc(g.title)}</strong></div>
+          <div class="lab-card-title"><strong>${esc(g.title)}</strong></div>
           <span class="pill pill-theme">${esc(g.category)}</span>
         </div>
         <p class="lab-card-overview">${esc(g.nuance_overview)}</p>
@@ -211,14 +211,14 @@
         g.items.some((it) => it.zh.toLowerCase().includes(q) || it.note.toLowerCase().includes(q));
     });
 
-    document.getElementById("lab-conf-count").textContent = `顯示 ${list.length} / ${CONF.length} 組易混淆拼字`;
+    document.getElementById("lab-conf-count").textContent = `${list.length} / ${CONF.length} 組`;
     const grid = document.getElementById("lab-conf-grid");
-    if (!list.length) { grid.innerHTML = `<div class="muted-text" style="padding:1rem;">找不到符合條件的易混淆字組。</div>`; return; }
+    if (!list.length) { grid.innerHTML = `<div class="muted-text" style="padding:1rem;">無符合項目</div>`; return; }
 
     grid.innerHTML = list.map((g) => `
       <article class="lab-card conf-card">
         <div class="lab-card-head">
-          <div class="lab-card-title"><strong>🔎 ${esc(g.words)}</strong></div>
+          <div class="lab-card-title"><strong>${esc(g.words)}</strong></div>
           <span class="pill pill-orange">${esc(g.trap_type)}</span>
         </div>
         <div class="conf-items-row">
@@ -232,7 +232,7 @@
               <div class="conf-item-note">${esc(it.note || it.zh)}</div>
             </div>`).join("")}
         </div>
-        <div class="conf-tip-box">💡 ${esc(g.memory_tip)}</div>
+        <div class="conf-tip-box">${esc(g.memory_tip)}</div>
       </article>`).join("");
 
     bindLabCardButtons(grid);
@@ -257,11 +257,11 @@
     if (etymPage > totalPages) etymPage = totalPages;
     const pageRows = list.slice((etymPage - 1) * ETYM_PAGE_SIZE, etymPage * ETYM_PAGE_SIZE);
 
-    document.getElementById("lab-etym-count").textContent = `顯示 ${list.length} / ${ETYM.length} 個精選透明可拆解高中單字`;
+    document.getElementById("lab-etym-count").textContent = `${list.length} / ${ETYM.length} 字`;
     document.getElementById("lab-etym-page-info").textContent = `${etymPage} / ${totalPages}`;
 
     const grid = document.getElementById("lab-etym-grid");
-    if (!pageRows.length) { grid.innerHTML = `<div class="muted-text" style="padding:1rem;">找不到符合條件的高中字源單字。</div>`; return; }
+    if (!pageRows.length) { grid.innerHTML = `<div class="muted-text" style="padding:1rem;">無符合項目</div>`; return; }
 
     grid.innerHTML = pageRows.map((e) => `
       <article class="lab-card etym-card">
@@ -271,16 +271,16 @@
             <span class="syn-zh">${esc(e.zh)}</span>
             <button class="btn btn-ghost btn-xs" data-lab-speak="${esc(e.word)}" type="button">🔊</button>
           </div>
-          <span class="pill pill-theme">高中 Lv.${esc(e.hs_level)}</span>
+          <span class="pill pill-theme">Lv.${esc(e.hs_level)}</span>
         </div>
         <div class="etym-formula-row">
           <code class="etym-breakdown">${esc(e.breakdown)}</code>
           <span class="etym-origin-pill">${esc(e.origin_lang)}</span>
         </div>
         <div class="fck-parts">
-          ${(e.parts || []).map((p) => `<span class="etym-part-pill">${esc(p)}</span>`).join(`<span class="etym-plus">＋</span>`)}
+          ${(e.parts || []).map((p) => `<span class="etym-part-pill">${esc(p)}</span>`).join(`<span class="etym-plus">+</span>`)}
         </div>
-        <p class="lab-card-overview" style="margin-top:0.45rem;">📖 ${esc(e.origin_story)}</p>
+        <p class="lab-card-overview" style="margin-top:0.45rem;">${esc(e.origin_story)}</p>
       </article>`).join("");
 
     bindLabCardButtons(grid);
@@ -308,14 +308,14 @@
       const opts = E().shuffle([target, ...distractors]);
       return {
         mode: "syn",
-        badge: `🎭 ${g.title}`,
-        prompt: `在「${g.title}」同義群中，哪一個單字最符合以下語氣與細微差異？`,
-        clue: `🏷️ ${target.tag}｜${target.diff}（詞性：${target.pos}）`,
+        badge: g.title,
+        prompt: "選出最符合以下語氣差異的單字：",
+        clue: `[${target.tag}] ${target.diff}（${target.pos}）`,
         options: opts.map((o) => ({ label: o.word, sub: o.pos, isCorrect: o.word === target.word, wordObj: E().getWordById(o.id) })),
         correctIdx: opts.findIndex((o) => o.word === target.word),
         targetWord: target.word,
         targetId: target.id,
-        explain: `✅ <strong>${target.word}</strong>（${target.zh}）：${target.diff}｜${g.nuance_overview}`,
+        explain: `<strong>${target.word}</strong>（${target.zh}）：${target.diff}`,
       };
     });
   }
@@ -325,7 +325,6 @@
     return groups.map((g) => {
       const target = g.items[Math.floor(Math.random() * g.items.length)];
       const sameItems = g.items.filter((x) => x.word !== target.word);
-      // Add extra confusable distractors if pair only has 2 items so user always gets 2-4 crisp options
       const extras = sameItems.length >= 3 ? [] : E().shuffle(
         CONF.filter((o) => o.pair_id !== g.pair_id).flatMap((o) => o.items)
       ).filter((x) => x.word !== target.word && !sameItems.some((s) => s.word === x.word)).slice(0, Math.max(0, 3 - sameItems.length));
@@ -334,17 +333,15 @@
       const cloze = fullWord?.example_en ? E().makeClozeSentence(fullWord.word, fullWord.example_en) : { matched: false };
       return {
         mode: "conf",
-        badge: `🔎 陷阱類型：${g.trap_type}`,
-        prompt: cloze.matched
-          ? `請小心易混淆拼字（${g.words}），選出最適合填入句子的正確拼法：`
-          : `小心易混淆拼字（${g.words}）！哪一個拼法對應以下釋義？`,
-        clue: cloze.matched ? cloze.html : `🎯 ${target.note || target.zh}`,
+        badge: g.trap_type,
+        prompt: cloze.matched ? `填入正確拼字（${g.words}）：` : `選出對應拼字（${g.words}）：`,
+        clue: cloze.matched ? cloze.html : (target.note || target.zh),
         isHtmlClue: cloze.matched,
         options: opts.map((o) => ({ label: o.word, sub: o.pos || "", isCorrect: o.word === target.word })),
         correctIdx: opts.findIndex((o) => o.word === target.word),
         targetWord: target.word,
         targetId: target.id,
-        explain: `✅ <strong>${target.word}</strong>（${target.note || target.zh}）｜💡 ${g.memory_tip}`,
+        explain: `<strong>${target.word}</strong>（${target.note || target.zh}）· ${g.memory_tip}`,
       };
     });
   }
@@ -356,15 +353,15 @@
       const opts = E().shuffle([e, ...others]);
       return {
         mode: "etym",
-        badge: `🧩 ${e.origin_lang} · 高中 Lv.${e.hs_level}`,
-        prompt: `根據以下「字根／字首／字尾」拆解與字源演變，選出對應的高中單字：`,
-        clue: `🧩 ${(e.parts || []).join(" ＋ ")}<br/><small style="color:var(--ink-muted)">📖 ${E().escapeHtml(e.origin_story)}</small>`,
+        badge: `高中 Lv.${e.hs_level}`,
+        prompt: "依字根拆解選出對應單字：",
+        clue: `${(e.parts || []).join(" + ")}<br/><small style="color:var(--ink-muted)">${E().escapeHtml(e.origin_story)}</small>`,
         isHtmlClue: true,
         options: opts.map((o) => ({ label: o.word, sub: o.zh, isCorrect: o.word === e.word })),
         correctIdx: opts.findIndex((o) => o.word === e.word),
         targetWord: e.word,
         targetId: e.id,
-        explain: `✅ <strong>${e.word}</strong>（${e.zh}）＝ <code>${e.breakdown}</code>｜${e.origin_story}`,
+        explain: `<strong>${e.word}</strong>（${e.zh}）= <code>${e.breakdown}</code>`,
       };
     });
   }
@@ -374,12 +371,12 @@
     if (mode === "syn") qs = buildSynQuizQuestions();
     else if (mode === "conf") qs = buildConfQuizQuestions();
     else qs = buildEtymQuizQuestions();
-    if (!qs.length) { E().showToast("目前沒有足夠題目"); return; }
+    if (!qs.length) { E().showToast("題目數量不足"); return; }
 
     const titles = {
-      syn: "🎭 同義詞程度辨析特訓",
-      conf: "🔎 易混淆拼字排雷戰",
-      etym: "🧩 高中字根字源解碼賽",
+      syn: "同義辨析測驗",
+      conf: "易混淆拼字測驗",
+      etym: "高中字源測驗",
     };
     labQuiz = { mode, title: titles[mode], questions: qs, idx: 0, correct: 0, answered: false };
     document.getElementById("lab-catalog-shell").classList.add("hidden");
@@ -394,8 +391,8 @@
     const q = s.questions[s.idx];
     s.answered = false;
 
-    document.getElementById("lq-progress").textContent = `第 ${s.idx + 1} / ${s.questions.length} 題`;
-    document.getElementById("lq-score").textContent = `答對 ${s.correct} 題`;
+    document.getElementById("lq-progress").textContent = `${s.idx + 1} / ${s.questions.length}`;
+    document.getElementById("lq-score").textContent = `對 ${s.correct} 題`;
     document.getElementById("lq-badge").textContent = q.badge;
     document.getElementById("lq-prompt").textContent = q.prompt;
     const clueEl = document.getElementById("lq-clue");
@@ -434,18 +431,18 @@
       s.correct += 1;
       E().SFX.correct();
       fb.classList.add("ok");
-      document.getElementById("lq-fb-main").textContent = "✅ 精準命中！";
+      document.getElementById("lq-fb-main").textContent = "答對";
     } else {
       E().SFX.wrong();
       fb.classList.add("bad");
       if (q.targetId) { E().recordMistake(q.targetId, s.title); E().saveProgress(); }
-      document.getElementById("lq-fb-main").textContent = `❌ 答錯了！已自動收錄至對應錯題黑堡`;
+      document.getElementById("lq-fb-main").textContent = "答錯，已收錄錯題";
     }
-    document.getElementById("lq-score").textContent = `答對 ${s.correct} 題`;
+    document.getElementById("lq-score").textContent = `對 ${s.correct} 題`;
     document.getElementById("lq-fb-extra").innerHTML = q.explain +
-      ` <button class="btn btn-ghost btn-xs" id="lq-speak-ans" type="button" style="margin-left:6px;">🔊 發音</button>`;
+      ` <button class="btn btn-ghost btn-xs" id="lq-speak-ans" type="button" style="margin-left:6px;">🔊</button>`;
     document.getElementById("lq-speak-ans")?.addEventListener("click", () => E().speakText(q.targetWord));
-    document.getElementById("btn-lq-next").textContent = s.idx + 1 >= s.questions.length ? "查看成績 🏆" : "下一題 →";
+    document.getElementById("btn-lq-next").textContent = s.idx + 1 >= s.questions.length ? "完成" : "下一題 →";
   }
 
   function nextLabQuizStep() {
@@ -458,7 +455,7 @@
       E().checkAutoBadges();
       E().saveProgress();
       E().SFX.win();
-      E().showToast(`🏆 ${s.title}完成！答對 ${s.correct}/${s.questions.length} 題，獲得 +${xp} XP！`, "badge");
+      E().showToast(`${s.title}完成：對 ${s.correct}/${s.questions.length}（+${xp} XP）`, "badge");
       document.getElementById("lab-quiz-stage").classList.add("hidden");
       document.getElementById("lab-catalog-shell").classList.remove("hidden");
       labQuiz = null;

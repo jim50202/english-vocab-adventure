@@ -249,11 +249,11 @@
     E().replaceProgress(target.progress);
     persistStore();
     renderSaveModal();
-    E().showToast(`👤 已切換至「${target.name}」的存檔進度！`, "success");
+    E().showToast(`已切換至「${target.name}」`, "success");
   }
 
   function createNewSlot(name, initialProg = null) {
-    const cleanName = String(name || "").trim().slice(0, 12) || `勇者 ${store.slots.length + 1}`;
+    const cleanName = String(name || "").trim().slice(0, 12) || `角色 ${store.slots.length + 1}`;
     const newId = "slot_" + Date.now().toString(36);
     const prog = initialProg ? JSON.parse(JSON.stringify(initialProg)) : E().defaultProgress();
     store.slots.push({ id: newId, name: cleanName, updatedAt: Date.now(), progress: prog });
@@ -266,19 +266,19 @@
   function renameSlot(slotId) {
     const slot = store.slots.find((s) => s.id === slotId);
     if (!slot) return;
-    const next = prompt("請輸入新的角色存檔名稱（最多 12 字）：", slot.name);
+    const next = prompt("輸入新名稱（最多 12 字）：", slot.name);
     if (!next || !next.trim()) return;
     slot.name = next.trim().slice(0, 12);
     slot.updatedAt = Date.now();
     persistStore();
     renderSaveModal();
-    E().showToast(`✏️ 已改名為「${slot.name}」`, "success");
+    E().showToast(`已改名為「${slot.name}」`, "success");
   }
 
   function deleteSlot(slotId) {
-    if (store.slots.length <= 1) { E().showToast("至少須保留 1 個角色存檔槽"); return; }
+    if (store.slots.length <= 1) { E().showToast("至少保留 1 個存檔槽"); return; }
     const slot = store.slots.find((s) => s.id === slotId);
-    if (!slot || !confirm(`確定要刪除本機角色「${slot.name}」的存檔嗎？`)) return;
+    if (!slot || !confirm(`確定刪除「${slot.name}」的存檔？`)) return;
     store.slots = store.slots.filter((s) => s.id !== slotId);
     if (store.activeSlotId === slotId) {
       store.activeSlotId = store.slots[0].id;
@@ -286,7 +286,7 @@
     }
     persistStore();
     renderSaveModal();
-    E().showToast(`🗑️ 已刪除角色「${slot.name}」`);
+    E().showToast(`已刪除「${slot.name}」`);
   }
 
   /* ------------------------------------------------------------------------
@@ -306,7 +306,6 @@
     const slot = getActiveSlot();
     const esc = E().escapeHtml;
 
-    // 1. Render Local Slots List
     const listEl = document.getElementById("save-slots-list");
     if (listEl) {
       listEl.innerHTML = store.slots.map((s) => {
@@ -316,15 +315,15 @@
           <div class="save-slot-card ${active ? "is-active" : ""}">
             <div class="save-slot-main">
               <div class="save-slot-title">
-                <strong>${active ? "✅ " : "👤 "}${esc(s.name)}</strong>
+                <strong>${esc(s.name)}</strong>
                 <span class="pill ${active ? "pill-green" : "pill-muted"}">Lv.${st.lvl} · ${st.xp} XP</span>
               </div>
-              <div class="save-slot-meta">國中 ${st.jhC}/14 鎮 · 高中 ${st.hsC}/16 鎮 · 錯題 國${st.jhW}/高${st.hsW} · 徽章 ${st.bdg}</div>
+              <div class="save-slot-meta">國中 ${st.jhC}/14 · 高中 ${st.hsC}/16 · 錯題 ${st.jhW}/${st.hsW}</div>
             </div>
             <div class="save-slot-btns">
               ${active ? `<span class="pill pill-blue">使用中</span>` : `<button class="btn btn-primary btn-xs" data-slot-use="${s.id}" type="button">切換</button>`}
-              <button class="btn btn-ghost btn-xs" data-slot-rename="${s.id}" type="button" title="重新命名">✏️</button>
-              ${store.slots.length > 1 ? `<button class="btn btn-danger-soft btn-xs" data-slot-del="${s.id}" type="button" title="刪除存檔槽">🗑️</button>` : ""}
+              <button class="btn btn-ghost btn-xs" data-slot-rename="${s.id}" type="button">改名</button>
+              ${store.slots.length > 1 ? `<button class="btn btn-danger-soft btn-xs" data-slot-del="${s.id}" type="button">刪除</button>` : ""}
             </div>
           </div>`;
       }).join("");
@@ -334,7 +333,6 @@
       listEl.querySelectorAll("[data-slot-del]").forEach((b) => b.addEventListener("click", () => deleteSlot(b.dataset.slotDel)));
     }
 
-    // 2. Render Live QR Code, Bookmarkable Resume Link & Full Transfer Code
     const fullCode = encodeSave(slot.name, slot.progress, 50, 100);
     const fullUrl = `${buildShareBaseUrl()}?save=${encodeURIComponent(fullCode)}`;
     const qrPack = buildQrSafeSaveUrl(slot.name, slot.progress);
@@ -346,8 +344,8 @@
     const qrNote = document.getElementById("save-qr-note");
     if (qrNote) {
       qrNote.textContent = qrPack.trimmed
-        ? "※ 你的錯題／熟記清單較龐大，QR Code 已保留核心城鎮與近期錯題；若要 100% 完整搬家請點右側複製連結或下載 JSON。"
-        : "用手機相機掃描即可在新裝置／其他瀏覽器直接開啟並接續進度！";
+        ? "資料量較大，QR 保留核心進度；完整備份請用連結或 JSON。"
+        : "掃描 QR 即可於其他裝置接續。";
     }
 
     const linkInp = document.getElementById("save-link-input");
@@ -370,14 +368,14 @@
     const esc = E().escapeHtml;
     return `
       <h4>${title}</h4>
-      <div class="cmp-name">👤 ${esc(name)}</div>
+      <div class="cmp-name">${esc(name)}</div>
       <div class="cmp-grid">
         <div><span>等級 / XP</span><strong>Lv.${st.lvl} (${st.xp})</strong></div>
-        <div><span>國中佔領</span><strong>${st.jhC} / 14 鎮</strong></div>
-        <div><span>高中星界</span><strong>${st.hsC} / 16 鎮</strong></div>
-        <div><span>錯題黑堡</span><strong>國 ${st.jhW} / 高 ${st.hsW}</strong></div>
-        <div><span>成就徽章</span><strong>${st.bdg} / ${E().BADGES.length}</strong></div>
-        <div><span>掌握單字</span><strong>${st.mastered} 字</strong></div>
+        <div><span>國中佔領</span><strong>${st.jhC} / 14</strong></div>
+        <div><span>高中星界</span><strong>${st.hsC} / 16</strong></div>
+        <div><span>國 / 高錯題</span><strong>${st.jhW} / ${st.hsW}</strong></div>
+        <div><span>成就</span><strong>${st.bdg} / ${E().BADGES.length}</strong></div>
+        <div><span>已掌握</span><strong>${st.mastered} 字</strong></div>
       </div>`;
   }
 
@@ -395,21 +393,14 @@
     pendingImport = { name: importName, progress: importProg, fromUrl };
     const curSlot = getActiveSlot();
 
-    document.getElementById("cmp-incoming-card").innerHTML = renderCompareCard("📥 準備繼承的進度", importName, importProg);
-    document.getElementById("cmp-local-card").innerHTML = renderCompareCard("💻 本機目前存檔", curSlot.name, curSlot.progress);
+    document.getElementById("cmp-incoming-card").innerHTML = renderCompareCard("匯入進度", importName, importProg);
+    document.getElementById("cmp-local-card").innerHTML = renderCompareCard("本機目前存檔", curSlot.name, curSlot.progress);
     document.getElementById("save-modal")?.classList.add("hidden");
     document.getElementById("save-compare-modal")?.classList.remove("hidden");
   }
 
   function handleIncomingSaveData(importName, importProg, fromUrl = false) {
-    const curSlot = getActiveSlot();
-    if (!hasMeaningfulProgress(curSlot.progress)) {
-      // Local slot is fresh/empty -> still show clear confirmation OR directly offer clean apply!
-      // Showing comparison modal ensures user always sees what they imported and can keep/rename cleanly.
-      openCompareModal(importName, importProg, fromUrl);
-    } else {
-      openCompareModal(importName, importProg, fromUrl);
-    }
+    openCompareModal(importName, importProg, fromUrl);
   }
 
   function copyInputText(inputId, toastMsg) {
@@ -426,25 +417,25 @@
     document.getElementById("save-modal-close")?.addEventListener("click", () => document.getElementById("save-modal")?.classList.add("hidden"));
 
     document.getElementById("btn-save-add-slot")?.addEventListener("click", () => {
-      const name = prompt("請輸入新角色存檔名稱（例如：801-小明）：", `勇者 ${store.slots.length + 1}`);
+      const name = prompt("輸入新角色名稱：", `角色 ${store.slots.length + 1}`);
       if (!name || !name.trim()) return;
       createNewSlot(name.trim());
       renderSaveModal();
-      E().showToast(`✨ 已建立並切換至新角色槽「${name.trim().slice(0, 12)}」！`, "success");
+      E().showToast(`已建立角色「${name.trim().slice(0, 12)}」`, "success");
     });
 
     document.getElementById("btn-save-copy-link")?.addEventListener("click", () => {
-      copyInputText("save-link-input", "🔗 已複製「專屬續玩連結」！傳到手機或加入書籤即可跨裝置接續！");
+      copyInputText("save-link-input", "已複製續玩連結");
     });
     document.getElementById("btn-save-copy-code")?.addEventListener("click", () => {
-      copyInputText("save-code-input", "🔑 已複製「進度繼承碼」！可在任何瀏覽器貼上接續！");
+      copyInputText("save-code-input", "已複製繼承碼");
     });
 
     document.getElementById("btn-save-load-code")?.addEventListener("click", () => {
       const raw = document.getElementById("save-import-input")?.value.trim();
       const decoded = decodeSave(raw);
       if (!decoded) {
-        E().showToast("❌ 無法辨識此進度繼承碼或連結，請確認完整複製（開頭應為 AG7. 或含 ?save=）");
+        E().showToast("繼承碼或連結格式無效");
         return;
       }
       document.getElementById("save-import-input").value = "";
@@ -460,17 +451,16 @@
       r.onload = () => {
         try {
           const parsed = JSON.parse(r.result);
-          handleIncomingSaveData("JSON 備份檔", parsed, false);
-        } catch { E().showToast("❌ JSON 備份檔格式不正確"); }
+          handleIncomingSaveData("JSON 備份", parsed, false);
+        } catch { E().showToast("JSON 格式錯誤"); }
       };
       r.readAsText(f); e.target.value = "";
     });
 
-    // Comparison Modal buttons
     document.getElementById("btn-cmp-overwrite")?.addEventListener("click", () => {
       if (!pendingImport) return;
       const curSlot = getActiveSlot();
-      if (pendingImport.name && pendingImport.name !== "JSON 備份檔" && curSlot.name === "預設勇者") {
+      if (pendingImport.name && pendingImport.name !== "JSON 備份" && curSlot.name === "預設勇者") {
         curSlot.name = pendingImport.name;
       }
       curSlot.progress = JSON.parse(JSON.stringify(pendingImport.progress));
@@ -480,17 +470,17 @@
       if (pendingImport.fromUrl) cleanSaveParamFromUrl();
       pendingImport = null;
       document.getElementById("save-compare-modal")?.classList.add("hidden");
-      E().showToast(`✅ 已成功接續「${curSlot.name}」的進度！`, "badge");
+      E().showToast(`已套用「${curSlot.name}」進度`, "badge");
     });
 
     document.getElementById("btn-cmp-new-slot")?.addEventListener("click", () => {
       if (!pendingImport) return;
-      const slotName = pendingImport.name || `繼承勇者 ${store.slots.length + 1}`;
+      const slotName = pendingImport.name || `角色 ${store.slots.length + 1}`;
       createNewSlot(slotName, pendingImport.progress);
       if (pendingImport.fromUrl) cleanSaveParamFromUrl();
       pendingImport = null;
       document.getElementById("save-compare-modal")?.classList.add("hidden");
-      E().showToast(`➕ 已另存為新角色槽「${slotName}」並自動切換，原本機進度完整保留！`, "badge");
+      E().showToast(`已另存為「${slotName}」`, "badge");
     });
 
     const cancelCmp = () => {
@@ -506,13 +496,11 @@
     store = loadStore();
     const active = getActiveSlot();
     if (active) {
-      // Ensure app.js is synchronized with the active slot on boot
       E().replaceProgress(active.progress);
       updateHeaderProfileChip();
     }
     bindSaveSyncEvents();
 
-    // Check URL for ?save=AG7.xxxx deep-link transfer
     const params = new URLSearchParams(window.location.search);
     const saveParam = params.get("save");
     if (saveParam) {
@@ -521,16 +509,15 @@
         handleIncomingSaveData(decoded.name, decoded.progress, true);
         return;
       } else {
-        E().showToast("⚠️ 連結中的進度碼格式無效");
+        E().showToast("連結中的進度碼無效");
         cleanSaveParamFromUrl();
       }
     }
 
-    // Reassure returning players on browser reopen
     if (active && hasMeaningfulProgress(active.progress)) {
       const st = formatProgressSummaryLines(active.progress);
       setTimeout(() => {
-        E().showToast(`💾 已自動接續「${active.name}」進度（Lv.${st.lvl} · 國中 ${st.jhC}/14 鎮 · 高中 ${st.hsC}/16 鎮）`, "success");
+        E().showToast(`已接續「${active.name}」進度（Lv.${st.lvl} · 國中 ${st.jhC}/14 · 高中 ${st.hsC}/16）`, "success");
       }, 450);
     }
   }

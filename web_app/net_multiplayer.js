@@ -258,13 +258,13 @@
      ------------------------------------------------------------------------ */
   function createPeer(id = undefined) {
     if (typeof window.Peer !== "function") {
-      return { error: "PeerJS 函式庫尚未載入（若為離線環境請改用「同機對戰」或「AI 模擬對戰」；部署於 GitHub Pages 後即可直接跨裝置連線）" };
+      return { error: "PeerJS 尚未載入（離線環境請改用同機對戰或 AI 模擬）" };
     }
     try {
       const peer = id ? new window.Peer(id, { debug: 0 }) : new window.Peer({ debug: 0 });
       return { peer };
     } catch (err) {
-      return { error: `無法建立 WebRTC 節點：${err.message || err}` };
+      return { error: `無法建立連線：${err.message || err}` };
     }
   }
 
@@ -338,16 +338,16 @@
     roomCode2p = generateRoomCode(6);
     role2p = "host";
     render2pRoomCard(roomCode2p, false);
-    setOnlineStatus("⏳ 正在連線至 PeerJS 訊號伺服器建立房間…", "warn");
+    setOnlineStatus("正在建立房間…", "warn");
 
     const res = createPeer(ROOM_PREFIX_2P + roomCode2p);
     if (res.error) {
-      setOnlineStatus(`⚠️ ${res.error}`, "warn");
+      setOnlineStatus(res.error, "warn");
       return;
     }
     peer2p = res.peer;
     peer2p.on("open", () => {
-      setOnlineStatus(`✅ 房間 ${roomCode2p} 已就緒！請對手掃描 QR Code 或輸入房號加入`, "ok");
+      setOnlineStatus(`房間 ${roomCode2p} 已就緒，請對手掃描 QR 或輸入房號`, "ok");
     });
     peer2p.on("connection", (conn) => {
       if (conn2p && conn2p.open) { conn.close(); return; }
@@ -355,14 +355,14 @@
       bind2pDataChannel(conn);
     });
     peer2p.on("error", (err) => {
-      setOnlineStatus(`⚠️ 連線提示：${err.type || err.message}（若無法連外網可使用下方「AI 模擬跨裝置體驗」）`, "warn");
+      setOnlineStatus(`連線失敗：${err.type || err.message}（可改用 AI 模擬）`, "warn");
     });
   }
 
   function guestJoin2pRoom(codeOverride = "") {
     cleanup2pNetwork(false);
     const raw = (codeOverride || document.getElementById("b2p-join-code")?.value || "").trim().toUpperCase();
-    if (raw.length < 4) { E().showToast("請輸入 6 碼房間代碼"); return; }
+    if (raw.length < 4) { E().showToast("請輸入 6 碼房號"); return; }
     guestName2p = document.getElementById("b-online-nick")?.value.trim() || "蒼穹挑戰者";
     roomCode2p = raw;
     role2p = "guest";
@@ -373,18 +373,18 @@
     document.getElementById("b2p-qr-wrap").innerHTML = QRGen.toSvg(buildJoinUrl("join2p", raw), 140);
     document.getElementById("b2p-share-link").value = buildJoinUrl("join2p", raw);
     const startBtn = document.getElementById("btn-b2p-host-start");
-    if (startBtn) { startBtn.disabled = true; startBtn.textContent = "⏳ 等待房主開戰…"; }
+    if (startBtn) { startBtn.disabled = true; startBtn.textContent = "等待房主開戰…"; }
 
-    setOnlineStatus(`⏳ 正在連線至房間 ${raw}…`, "warn");
+    setOnlineStatus(`正在連線至房間 ${raw}…`, "warn");
     const res = createPeer();
-    if (res.error) { setOnlineStatus(`⚠️ ${res.error}`, "warn"); return; }
+    if (res.error) { setOnlineStatus(res.error, "warn"); return; }
     peer2p = res.peer;
     peer2p.on("open", () => {
       conn2p = peer2p.connect(ROOM_PREFIX_2P + raw, { reliable: true });
       bind2pDataChannel(conn2p);
     });
     peer2p.on("error", (err) => {
-      setOnlineStatus(`❌ 找不到房間 ${raw} 或網路受限（${err.type || err.message}）`, "err");
+      setOnlineStatus(`找不到房間 ${raw} 或網路受限（${err.type || err.message}）`, "err");
     });
   }
 
@@ -398,16 +398,16 @@
     conn.on("open", () => {
       if (role2p === "guest") {
         send2p({ type: "hello", name: guestName2p });
-        setOnlineStatus(`✅ 已連上房間 ${roomCode2p}！等待房主按下開戰…`, "ok");
+        setOnlineStatus(`已連上房間 ${roomCode2p}，等待房主開戰…`, "ok");
       }
     });
     conn.on("data", (msg) => handle2pMessage(msg));
     conn.on("close", () => {
       if (onlineBattle && !onlineBattle.finished) {
-        E().showToast("⚠️ 對手已斷線，提前結算本場對戰");
+        E().showToast("對手已斷線，提前結算本場對戰");
         finishOnlineBattle(role2p === "host" ? 1 : 2);
       } else {
-        setOnlineStatus("⚠️ 連線已中斷", "warn");
+        setOnlineStatus("連線已中斷", "warn");
         const startBtn = document.getElementById("btn-b2p-host-start");
         if (startBtn) startBtn.disabled = true;
       }
@@ -419,9 +419,9 @@
     if (role2p === "host") {
       if (msg.type === "hello") {
         guestName2p = String(msg.name || "蒼穹挑戰者").slice(0, 14);
-        setOnlineStatus(`🎮 對手「${guestName2p}」已進入房間！點擊下方開戰！`, "ok");
+        setOnlineStatus(`對手「${guestName2p}」已加入，可開始對戰`, "ok");
         const startBtn = document.getElementById("btn-b2p-host-start");
-        if (startBtn) { startBtn.disabled = false; startBtn.textContent = `⚔️ 與 ${guestName2p} 開戰！`; }
+        if (startBtn) { startBtn.disabled = false; startBtn.textContent = `與 ${guestName2p} 開戰`; }
         send2p({ type: "welcome", hostName: hostName2p });
       } else if (msg.type === "p2_progress") {
         if (!onlineBattle || onlineBattle.finished) return;
@@ -438,13 +438,13 @@
         if (!onlineBattle || onlineBattle.finished) return;
         resolveOnlineAttack(2, !!msg.isUltimate);
       } else if (msg.type === "request_rematch") {
-        E().showToast("🔄 對手請求再戰一場！立即重新開戰！", "success");
+        E().showToast("對手請求再戰，立即開始", "success");
         startOnlineBattleAsHost();
       }
     } else if (role2p === "guest") {
       if (msg.type === "welcome") {
         hostName2p = String(msg.hostName || "赤焰房主").slice(0, 14);
-        setOnlineStatus(`✅ 已進入「${hostName2p}」的房間！等待房主開戰…`, "ok");
+        setOnlineStatus(`已進入「${hostName2p}」的房間，等待開戰…`, "ok");
       } else if (msg.type === "match_start") {
         startOnlineBattleAsGuest(msg.config);
       } else if (msg.type === "state_sync") {
@@ -521,14 +521,14 @@
       },
     };
 
-    document.getElementById("b-mode-pill").textContent = `🌐 跨裝置連線 · ${cfg.scopeLabel}`;
-    document.getElementById("b-hp-p1-name").textContent = "🔥 " + cfg.p1Name + (localPid === 1 ? " (你)" : "");
-    document.getElementById("b-hp-p2-name").textContent = "⚡ " + cfg.p2Name + (localPid === 2 ? " (你)" : "");
+    document.getElementById("b-mode-pill").textContent = `跨裝置 · ${cfg.scopeLabel}`;
+    document.getElementById("b-hp-p1-name").textContent = cfg.p1Name + (localPid === 1 ? " (你)" : "");
+    document.getElementById("b-hp-p2-name").textContent = cfg.p2Name + (localPid === 2 ? " (你)" : "");
     document.getElementById("b-hp-p1-max").textContent = cfg.maxHp;
     document.getElementById("b-hp-p2-max").textContent = cfg.maxHp;
     document.getElementById("battle-feed").textContent = isSimAI
-      ? "🤖 跨裝置單畫面模式（AI 龍騎士連線模擬中）！你的專屬答題區在下方，滿 100% 噴火、200% 放必中大招！"
-      : "🌐 跨裝置雙龍對戰開打！每人各自用自己的裝置答題，畫面即時同步雙龍噴火！";
+      ? "跨裝置單畫面模式（AI 模擬中）· 滿 100% 噴火、200% 大招"
+      : "跨裝置對戰開始，各自在裝置上作答。";
 
     // Switch battle-stage to online single-pane mode!
     const stage = document.getElementById("battle-stage");
@@ -551,7 +551,7 @@
     onlineClockId = setInterval(() => {
       if (!onlineBattle || onlineBattle.finished) return;
       const sec = Math.floor((Date.now() - onlineBattle.startTs) / 1000);
-      document.getElementById("b-clock-pill").textContent = `⏱️ ${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      document.getElementById("b-clock-pill").textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
     }, 500);
 
     if (isSimAI) {
@@ -591,7 +591,7 @@
   function startSimOnlineBattle() {
     cleanup2pNetwork(false);
     hostName2p = document.getElementById("b-online-nick")?.value.trim() || "赤焰戰士";
-    guestName2p = "🤖 雲端蒼穹龍 (AI)";
+    guestName2p = "蒼穹龍 (AI)";
     role2p = "sim";
     const cfg = buildOnlineConfig();
     initOnlineBattleState(cfg, 1, true);
@@ -612,7 +612,7 @@
 
     const q = b.currentQ;
     const keys = ["A", "B", "C", "D"];
-    document.getElementById(`b-p${pid}-label`).textContent = `${b.players[pid].name}（本機作答區）`;
+    document.getElementById(`b-p${pid}-label`).textContent = `${b.players[pid].name}（本機）`;
     document.getElementById(`b-p${pid}-qtype`).textContent = q.qTypeLabel;
     document.getElementById(`b-p${pid}-prompt`).innerHTML = E().renderPromptHTML(q, false);
 
@@ -652,10 +652,10 @@
       p.energy = Math.min(200, p.energy + 20);
       statusEl.className = "bp-status";
       statusEl.textContent = p.energy >= 200
-        ? "☄️ 能量 200% MAX！立即施放必中超級烈焰！"
+        ? "能量 200% · 可施放必中大招"
         : p.energy >= 100
-          ? "🔥 噴火就緒！點擊下方噴火或存到 200%！"
-          : `✅ 答對！能量 +20%（${p.energy}%）`;
+          ? "噴火就緒（100%），或繼續存滿 200%"
+          : `答對 · 能量 +20%（${p.energy}%）`;
     } else {
       E().SFX.wrong();
       p.wrong += 1;
@@ -666,7 +666,7 @@
       E().recordMistake(q.target.id, "跨裝置雙人");
       E().saveProgress();
       statusEl.className = "bp-status cooldown";
-      statusEl.textContent = `❌ 答錯（正解：${q.target.word} ${q.target.zh}）能量 -20% · 已自動收錄錯題黑堡`;
+      statusEl.textContent = `答錯（正解：${q.target.word} ${q.target.zh}）能量 -20%`;
       const pane = document.getElementById(`b-p${pid}-pane`);
       pane.classList.add("shake");
       setTimeout(() => pane.classList.remove("shake"), 280);
@@ -683,7 +683,7 @@
       b.locked = false;
       if (!isRight) {
         statusEl.className = "bp-status";
-        statusEl.textContent = "點擊選項或按 A/S/D/F、1–4 作答 ｜ [E] 噴火 ｜ [Q] 200% 大招";
+        statusEl.textContent = "A/S/D/F 或 1–4 作答 · E 噴火 · Q 大招";
       }
       drawOnlineQuestion();
     }, isRight ? 240 : 1100);
@@ -716,22 +716,22 @@
       const dmg = atk.combo >= 5 ? 320 : 280;
       def.hp = Math.max(0, def.hp - dmg);
       E().unlockBadge("ult_blast");
-      fx = { type: "fx_event", kind: "ult", atkPid, dmg, feed: `☄️ 【必中大招】${atk.name} 釋放 200% 超級烈焰！重創 ${def.name} -${dmg} HP！`, fxCls: "fx-ult", fxText: `☄️ ${atk.name} 超級烈焰 -${dmg} HP！` };
+      fx = { type: "fx_event", kind: "ult", atkPid, dmg, feed: `大招｜${atk.name} 超級烈焰命中 ${def.name} -${dmg} HP`, fxCls: "fx-ult", fxText: `${atk.name} 大招 -${dmg} HP` };
     } else {
       if (atk.energy < 100) return;
       atk.energy -= 100; atk.fires += 1;
       const roll = Math.random();
       if (roll < 0.15) {
         atk.misfires += 1;
-        fx = { type: "fx_event", kind: "misfire", atkPid, dmg: 0, feed: `💨 【啞火】${atk.name} 的巨龍咳嗽冒黑煙，造成 0 點傷害！`, fxCls: "fx-misfire", fxText: `💨 啞火！${atk.name} 噴出黑煙！` };
+        fx = { type: "fx_event", kind: "misfire", atkPid, dmg: 0, feed: `啞火｜${atk.name} 攻擊失敗（0 傷害）`, fxCls: "fx-misfire", fxText: `啞火 · ${atk.name}` };
       } else if (roll < 0.35) {
         def.blocked += 1;
-        fx = { type: "fx_event", kind: "block", atkPid, dmg: 0, feed: `🛡️ 【完美格擋】${def.name} 的巨龍展開六角能量護盾彈開火球！`, fxCls: "fx-block", fxText: `🛡️ ${def.name} 完美格擋！` };
+        fx = { type: "fx_event", kind: "block", atkPid, dmg: 0, feed: `格擋｜${def.name} 擋下火球`, fxCls: "fx-block", fxText: `${def.name} 格擋` };
       } else {
         const crit = atk.combo >= 5;
         const dmg = crit ? 160 : 120;
         def.hp = Math.max(0, def.hp - dmg);
-        fx = { type: "fx_event", kind: "fire", atkPid, dmg, crit, feed: `${crit ? "💥 【連擊暴擊】" : "🔥 【噴火命中】"}${atk.name} 重擊 ${def.name} -${dmg} HP！`, fxCls: atkPid === 1 ? "fx-fire-p1" : "fx-fire-p2", fxText: `${crit ? "💥 暴擊噴火！" : "🔥 噴火命中！"} ${def.name} -${dmg} HP` };
+        fx = { type: "fx_event", kind: "fire", atkPid, dmg, crit, feed: `${crit ? "暴擊｜" : "命中｜"}${atk.name} 擊中 ${def.name} -${dmg} HP`, fxCls: atkPid === 1 ? "fx-fire-p1" : "fx-fire-p2", fxText: `${crit ? "暴擊 " : ""}${def.name} -${dmg} HP` };
       }
     }
 
@@ -811,12 +811,12 @@
     document.getElementById(`b-p${pid}-ult-btn`).disabled = me.energy < 200 || b.finished;
 
     const cEl = document.getElementById(`b-p${pid}-combo`);
-    if (me.combo >= 2) { cEl.textContent = `🔥${me.combo}`; cEl.classList.remove("hidden"); }
+    if (me.combo >= 2) { cEl.textContent = `${me.combo} 連擊`; cEl.classList.remove("hidden"); }
     else cEl.classList.add("hidden");
 
     const oppBar = document.getElementById("b-online-opp-bar");
     if (oppBar) {
-      oppBar.innerHTML = `<span>📡 對手即時狀態：<strong>${E().escapeHtml(opp.name)}</strong></span><span>❤️ ${opp.hp} HP</span><span>⚡ 能量 ${opp.energy}%</span><span>✅ 答對 ${opp.correct} 題</span>`;
+      oppBar.innerHTML = `<span>對手：<strong>${E().escapeHtml(opp.name)}</strong></span><span>HP ${opp.hp}</span><span>能量 ${opp.energy}%</span><span>答對 ${opp.correct} 題</span>`;
     }
   }
 
@@ -849,19 +849,19 @@
     E().saveProgress();
     E().SFX.win();
 
-    document.getElementById("br-winner-title").textContent = winnerId === 1 ? `👑 ${p1.name} K.O. 獲勝！` : winnerId === 2 ? `👑 ${p2.name} K.O. 獲勝！` : "🤝 勢均力敵・平手！";
-    document.getElementById("br-subtitle").textContent = `🌐 跨裝置對戰耗時 ${Math.floor(sec / 60)} 分 ${sec % 60} 秒 · 獲得 +70 經驗值`;
+    document.getElementById("br-winner-title").textContent = winnerId === 1 ? `${p1.name} 獲勝` : winnerId === 2 ? `${p2.name} 獲勝` : "平手";
+    document.getElementById("br-subtitle").textContent = `跨裝置對戰 ${Math.floor(sec / 60)} 分 ${sec % 60} 秒 · +70 XP`;
     document.getElementById("br-p1-card").classList.toggle("winner", winnerId === 1);
     document.getElementById("br-p2-card").classList.toggle("winner", winnerId === 2);
 
     const fmt = (p) => {
       const t = p.correct + p.wrong; const a = t ? Math.round((p.correct / t) * 100) : 0;
-      return `答對 ${p.correct}/${t}（${a}%）· 最高 ${p.maxCombo} 連擊<br/>🔥 噴火 ${p.fires}（💨啞火 ${p.misfires}）· ☄️大招 ${p.ults} · 🛡️格擋 ${p.blocked}`;
+      return `答對 ${p.correct}/${t}（${a}%）· 最高 ${p.maxCombo} 連擊<br/>噴火 ${p.fires}（啞火 ${p.misfires}）· 大招 ${p.ults} · 格擋 ${p.blocked}`;
     };
-    document.getElementById("br-p1-name").textContent = "🔥 " + p1.name;
+    document.getElementById("br-p1-name").textContent = p1.name;
     document.getElementById("br-p1-hp").textContent = `${p1.hp} / ${b.maxHp} HP`;
     document.getElementById("br-p1-stats").innerHTML = fmt(p1);
-    document.getElementById("br-p2-name").textContent = "⚡ " + p2.name;
+    document.getElementById("br-p2-name").textContent = p2.name;
     document.getElementById("br-p2-hp").textContent = `${p2.hp} / ${b.maxHp} HP`;
     document.getElementById("br-p2-stats").innerHTML = fmt(p2);
 
@@ -890,8 +890,8 @@
     document.getElementById("btn-b2p-copy-link")?.addEventListener("click", () => {
       const inp = document.getElementById("b2p-share-link");
       if (!inp || !inp.value) return;
-      navigator.clipboard?.writeText(inp.value).then(() => E().showToast("📋 已複製跨裝置邀請連結！", "success")).catch(() => {
-        inp.select(); document.execCommand("copy"); E().showToast("📋 已複製邀請連結！", "success");
+      navigator.clipboard?.writeText(inp.value).then(() => E().showToast("已複製邀請連結", "success")).catch(() => {
+        inp.select(); document.execCommand("copy"); E().showToast("已複製邀請連結", "success");
       });
     });
 
